@@ -35,7 +35,7 @@
 
 ### 要件ドキュメント(FR1)
 
-- [ ] Step 4: `docs/requirements.md` を更新する(FR1.1〜FR1.4)
+- [x] Step 4: `docs/requirements.md` を更新する(FR1.1〜FR1.4)
   - FR1 に、後から追加した機能を書き足す。項目は要件定義 FR1.1 のとおり。
   - FR1 の「Switch・Toggle」を「Switch」に直す。
   - FR9 には全ルートを書き、NFR7 には文言を上書きできる props の範囲を書く。
