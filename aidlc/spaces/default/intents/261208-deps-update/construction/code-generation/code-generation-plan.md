@@ -32,7 +32,7 @@
   - `eslint.config.js`: `ignores` に `.claude`・`aidlc`・`.obsolete` を追加する。
   - `.oxlintrc.json`: `ignorePatterns` に `.claude`・`aidlc`・`.obsolete` を追加する。
   - 既存のライセンスヘッダとコメントの書き方はそのまま残す。
-- [ ] Step 4: Step 3 の確認(FR6)
+- [x] Step 4: Step 3 の確認(FR6)
   - `npm run lint` と `npm run format:check` を実行し、3 ディレクトリのファイルが対象外になったことを確かめる。
 
 ### 依存の更新
