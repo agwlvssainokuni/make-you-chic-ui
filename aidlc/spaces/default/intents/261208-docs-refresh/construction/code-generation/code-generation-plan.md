@@ -23,7 +23,7 @@
 
 - [x] Step 1: 作業前の状態を記録する(NFR2・NFR3 の比較の基準)
   - `npm run format:check`、`npm run lint`、`npm run lint:css`、`npm test`(件数)、`npm run build`、`npm run sample-app:build` を実行し、結果を控える。
-- [ ] Step 2: 確認の手段を用意する(テスト実行の準備)
+- [x] Step 2: 確認の手段を用意する(テスト実行の準備)
   - `unit-test-instructions.md` に記録した確認コマンドが、作業前の状態で動くことを確かめる。
 
 ### ソースコメント(FR5)
