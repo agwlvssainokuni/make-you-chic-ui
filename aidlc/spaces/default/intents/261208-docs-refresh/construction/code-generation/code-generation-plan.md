@@ -50,7 +50,7 @@
 - [x] Step 6: 入力系コンポーネントの節を書く(FR2.1・FR2.2)
   - 対象は Button、FormField、TextInput、Textarea、Select、Checkbox、Switch、RadioGroup・Radio。
   - Button の loading 中のフォーカス保持、RadioGroup の `legend` / `lang` を含める。
-- [ ] Step 7: 表示系・フィードバック系の節を書く(FR2.1・FR2.2)
+- [x] Step 7: 表示系・フィードバック系の節を書く(FR2.1・FR2.2)
   - 対象は Avatar(`getInitials`)、Badge、Card、Icon、Alert、Toast(`useToast`)、Tooltip、Modal。
   - Modal の `size`・`initialFocusRef`・`closeLabel`・`closeOnBackdropClick`・`role="alertdialog"`、Alert の `dismissLabel` を含める。
 - [ ] Step 8: ナビゲーション・レイアウト系と Table の節を書く(FR2.1・FR2.2・FR2.6)

@@ -255,6 +255,224 @@ import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
 
 `Radio`は`RadioGroup`が内部で使う、ラジオボタン1つ分の部品です。`FormField`の中でラジオを1つだけ使う、まれな場合のために公開しています。`label: ReactNode`(必須)・`lang?: string`・`onChange?: (checked: boolean) => void`のほか、`name`・`value`・`checked`・`disabled`等の`<input type="radio">`の属性を受け取り、`ref`は`<input>`に渡ります。通常は`RadioGroup`を使ってください。
 
+### Avatar / getInitials
+
+`Avatar`は、人の画像を円形に表示します。`src`が未指定のとき、または画像を読み込めなかったときは、`name`から作ったイニシャルに切り替わります(このときは`role="img"`と`aria-label={name}`が付きます)。
+
+| prop   | 型                     | 既定   | 説明                                      |
+| ------ | ---------------------- | ------ | ----------------------------------------- |
+| `name` | `string`               | 必須   | 人名。イニシャルと、画像の`alt`の元になる |
+| `src`  | `string`               | —      | 画像のURL                                 |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 大きさ                                    |
+
+```tsx
+<Avatar name="山田 太郎" src={user.avatarUrl} size="lg" />
+```
+
+`getInitials(name: string): string`は、`Avatar`がイニシャルを作るのに使う関数です。空白で区切った先頭の2語から、それぞれ1文字目を取り出して大文字にし、つなげて返します(例: `getInitials('山田 太郎')`は`'山太'`、`getInitials('Taro Yamada')`は`'TY'`)。一覧の列など、`Avatar`の外で同じイニシャルを表示したいときに使えます。
+
+### Badge
+
+件数や短い状態を示す小さな印です。
+
+| prop       | 型                                                  | 既定        | 説明                                                       |
+| ---------- | --------------------------------------------------- | ----------- | ---------------------------------------------------------- |
+| `variant`  | `'primary' \| 'secondary' \| 'danger' \| 'success'` | `'primary'` | 色                                                         |
+| `count`    | `number`                                            | —           | 件数。`maxCount`を超えると`` `${maxCount}+` ``と表示します |
+| `maxCount` | `number`                                            | `99`        | 件数の上限                                                 |
+| `children` | `ReactNode`                                         | —           | `count`を指定しないときの内容(短い文字ラベル等)            |
+
+`count`も`children`も空のときは、文字のない小さな点(ドット)として表示します。
+
+```tsx
+<Badge variant="danger" count={unreadCount} />
+<Badge variant="success">新着</Badge>
+<Badge variant="danger" />
+```
+
+### Card
+
+関連する内容をまとめる、枠線と余白の付いた入れ物です。固有のpropsはなく、`className`・`style`・`children`等の`<div>`の属性をそのまま受け取ります。`ref`は`<div>`に渡ります。
+
+```tsx
+<Card>
+  <h2>基本情報</h2>
+  <p>…</p>
+</Card>
+```
+
+### Icon
+
+同梱のSVGアイコンを名前で描画します。使える名前は「[4. 使えるアイコン](#4-使えるアイコン)」を参照してください。
+
+| prop    | 型         | 既定 | 説明                                             |
+| ------- | ---------- | ---- | ------------------------------------------------ |
+| `name`  | `IconName` | 必須 | アイコンの名前                                   |
+| `size`  | `number`   | `20` | 幅と高さ(px)                                     |
+| `label` | `string`   | —    | 読み上げる名前。指定しなければ装飾として扱います |
+
+```tsx
+<Icon name="search" />
+<Icon name="warning" label="警告" size={24} />
+```
+
+1つ目は装飾として扱われ(`aria-hidden`)、2つ目は「警告」という名前の画像(`role="img"`)として読み上げられます。
+
+### Alert
+
+フォームのエラーのまとめなど、画面に表示し続ける通知です。`Toast`と異なり、自動では消えません。
+
+| prop           | 型             | 既定       | 説明                                                                      |
+| -------------- | -------------- | ---------- | ------------------------------------------------------------------------- |
+| `variant`      | `AlertVariant` | 必須       | `'info' \| 'success' \| 'warning' \| 'danger'`                            |
+| `title`        | `string`       | —          | 太字のタイトル                                                            |
+| `children`     | `ReactNode`    | 必須       | 本文                                                                      |
+| `onDismiss`    | `() => void`   | —          | 指定したときだけ、閉じるボタンを表示します                                |
+| `action`       | `AlertAction`  | —          | 本文の下のボタン。`AlertAction`は`{ label: string; onClick: () => void }` |
+| `dismissLabel` | `string`       | `'閉じる'` | 閉じるボタンの読み上げ文言                                                |
+
+- `variant`と同じ名前のアイコン(`info`・`success`・`warning`・`danger`)を、本文の左に表示します。
+- `danger`と`warning`は`role="alert"`(すぐに読み上げる)、`info`と`success`は`role="status"`(区切りのよいところで読み上げる)になります。
+- 閉じるボタンを押したときに`Alert`を消すのは、呼び出し側です(`onDismiss`の中で表示の状態を切り替えてください)。
+- `ref`はルートの`<div>`に渡ります。
+
+```tsx
+<Alert
+  variant="danger"
+  title="入力内容を確認してください"
+  onDismiss={() => setShowErrors(false)}
+  action={{ label: '最初のエラーへ移動', onClick: focusFirstError }}
+>
+  3件の項目にエラーがあります。
+</Alert>
+```
+
+### Toast / useToast
+
+画面の隅に一時的に表示する通知です。アプリのルートに`ToastProvider`を置き(「必須のセットアップ」を参照)、`useToast()`で表示します。
+
+```tsx
+function SaveButton() {
+  const toast = useToast()
+  async function handleSave() {
+    try {
+      await save()
+      toast.show({ message: '保存しました', variant: 'success' })
+    } catch {
+      toast.show({ message: '保存できませんでした', variant: 'danger', duration: 8000 })
+    }
+  }
+  return <Button onClick={handleSave}>保存</Button>
+}
+```
+
+`useToast()`は`ToastContextValue`(`{ show, dismiss }`)を返します。
+
+- `show(options: ShowToastOptions): string`: トーストを表示し、そのidを返します。`ShowToastOptions`は次のとおりです。
+  - `message: string`(必須): 表示する文言
+  - `variant?: ToastVariant`: `'info' | 'success' | 'warning' | 'danger'`。既定は`'info'`。同じ名前のアイコンを表示します
+  - `duration?: number`: 自動で消えるまでのミリ秒。既定は`4000`
+- `dismiss(id: string): void`: 指定したidのトーストを消します。
+
+トーストは新しいものほど上に積まれ、`role="status"` / `aria-live="polite"`の領域で読み上げられます。マウスを重ねている間は、自動で消えるまでの時間が止まります。閉じるボタンはありません。`ToastProvider`の外で`useToast()`を使った場合、`show`は何もせずに`''`を返し、開発時はコンソールに警告を出します。
+
+`ToastItem`型(`{ id; message; variant; duration }`)は`ToastProvider`の内部のキューの要素で、公開APIから返されることはありません。
+
+### Tooltip
+
+ボタン等にマウスを重ねたとき、またはフォーカスしたときに、補足の文言を表示します。
+
+| prop        | 型                 | 既定    | 説明                                     |
+| ----------- | ------------------ | ------- | ---------------------------------------- |
+| `content`   | `ReactNode`        | 必須    | 表示する内容(`role="tooltip"`)           |
+| `children`  | `ReactElement`     | 必須    | きっかけになる要素(1つだけ)              |
+| `placement` | `TooltipPlacement` | `'top'` | `'top' \| 'bottom' \| 'left' \| 'right'` |
+
+```tsx
+<Tooltip content="CSV形式でダウンロードします" placement="bottom">
+  <Button variant="ghost" aria-label="ダウンロード">
+    <Icon name="download" />
+  </Button>
+</Tooltip>
+```
+
+- マウスを重ねるか、フォーカスしてから300ミリ秒後に表示し、離れるか、Escapeキーで隠します。
+- 指定した向きで画面からはみ出す場合は反対側に切り替え、それでもはみ出す場合は画面内に詰めて表示します。
+- `children`の要素には、`ref`・`onMouseEnter`・`onMouseLeave`・`onFocus`・`onBlur`・`onKeyDown`・`aria-describedby`を付けます。**`children`に同じ名前のハンドラや`ref`を付けていても上書きされる**ため、それらが必要な場合は、要素を`<span>`等で包んでから`Tooltip`に渡してください。
+
+### Modal
+
+`document.body`の直下に描画する、ダイアログです。開いている間は、フォーカスがダイアログの中に閉じ込められます。
+
+| prop                   | 型                               | 既定       | 説明                                                 |
+| ---------------------- | -------------------------------- | ---------- | ---------------------------------------------------- |
+| `open`                 | `boolean`                        | 必須       | 表示するかどうか                                     |
+| `onClose`              | `() => void`                     | 必須       | 閉じるボタン・Escapeキー・背景のクリックで呼ばれます |
+| `title`                | `string`                         | 必須       | 見出し(ダイアログのアクセシブルネームになります)     |
+| `children`             | `ReactNode`                      | 必須       | 本文                                                 |
+| `size`                 | `'sm' \| 'md' \| 'lg'`           | `'md'`     | 幅                                                   |
+| `initialFocusRef`      | `RefObject<HTMLElement \| null>` | —          | 開いたときにフォーカスする要素                       |
+| `finalFocusRef`        | `RefObject<HTMLElement \| null>` | —          | 閉じた後にフォーカスを戻す要素                       |
+| `closeLabel`           | `string`                         | `'閉じる'` | 閉じるボタンの読み上げ文言                           |
+| `closeOnBackdropClick` | `boolean`                        | `true`     | 背景のクリックで閉じるかどうか                       |
+| `role`                 | `'dialog' \| 'alertdialog'`      | `'dialog'` | ダイアログの種類                                     |
+
+- `initialFocusRef`を指定しない場合は、ダイアログの中で最初にフォーカスできる要素(多くは閉じるボタン)にフォーカスします。
+- 入力途中の内容を失いやすいフォームなど、背景のクリックで閉じたくない場合は`closeOnBackdropClick={false}`にしてください。Escapeキーと閉じるボタンでは閉じます。
+- 削除の確認など、**破壊的・取り消せない操作の確認**には`role="alertdialog"`を指定してください。スクリーンリーダーに、すぐに応答が必要なダイアログであることが伝わります。
+
+```tsx
+const cancelRef = useRef<HTMLButtonElement>(null)
+
+<Modal
+  open={deleteOpen}
+  onClose={() => setDeleteOpen(false)}
+  title="ユーザーの削除"
+  size="sm"
+  role="alertdialog"
+  initialFocusRef={cancelRef}
+  closeOnBackdropClick={false}
+>
+  <p>山田 太郎さんを削除します。この操作は取り消せません。</p>
+  <Button ref={cancelRef} variant="secondary" onClick={() => setDeleteOpen(false)}>
+    キャンセル
+  </Button>
+  <Button variant="danger" onClick={handleDelete}>
+    削除する
+  </Button>
+</Modal>
+```
+
+#### 閉じた後のフォーカスの戻し先(Dropdownから開く場合)
+
+`Modal`を閉じると、既定では開く前にフォーカスのあった要素へ自動で戻ります。ただし`Dropdown`の項目から開いた場合、その項目は選択と同時にメニューごと閉じて文書から外れるため、戻す先がなくなることがあります。このようなケースでは`finalFocusRef`でアプリ側が戻す先を明示してください。
+
+`Dropdown`は`trigger`の要素の`ref`を自身のものに置き換えるため、`trigger`に付けた`ref`は設定されません(`Tooltip`の`children`も同じです)。戻す先には、`Dropdown`の外にある、閉じた後も残る要素を指定してください。次の例では、見出しに`tabIndex={-1}`を付けて、フォーカスを受け取れるようにしています。
+
+```tsx
+const headingRef = useRef<HTMLHeadingElement>(null)
+
+<h2 ref={headingRef} tabIndex={-1}>山田 太郎</h2>
+<Dropdown
+  trigger={<Button variant="secondary" size="sm">操作</Button>}
+  items={[{ label: '削除の確認', onClick: () => setConfirmOpen(true) }]}
+/>
+<Modal
+  open={confirmOpen}
+  onClose={() => setConfirmOpen(false)}
+  title="削除の確認"
+  finalFocusRef={headingRef}
+>
+  この操作は取り消せません。
+</Modal>
+```
+
+`finalFocusRef`を指定しない場合は、開く前にフォーカスのあった要素(文書内に存在する場合のみ)に戻り、どちらも無ければ何もしません。`Modal`を複数重ねた場合は、上の`Modal`を閉じると直下の`Modal`の中にフォーカスが戻ります。
+
+#### ModalStackProvider
+
+`ModalStackProvider`(「必須のセットアップ」を参照)は、開いている`Modal`を重なり順に管理し、最前面の`Modal`の外側(アプリ本体と、下にある`Modal`)に`inert`を付けます。フォーカスを閉じ込め、Escapeキーを受け付けるのは、最前面の`Modal`だけです。`ModalStackProvider`を置かない場合、各`Modal`は常に最前面として振る舞い、背景への`inert`は付きません(警告は出ません)。`Modal`を1つずつしか開かないアプリでは省略できます。
+
 ### Tableの例
 
 `data`propには**現在ページの行のみ**を渡してください(大量データ・サーバーサイドページネーションに対応するため、ページの切り出しは呼び出し側で行う方式を採用しています)。
@@ -397,29 +615,6 @@ import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
   menuStyle={{ maxWidth: 320 }}
 />
 ```
-
-### Modalの例(Dropdownから開く場合のフォーカス戻し)
-
-`Modal`を閉じると、既定では開く前にフォーカスのあった要素へ自動で戻ります。ただし`Dropdown`の項目から開いた場合、その項目は選択と同時にメニューごと閉じて文書から外れるため、戻す先がありません。このようなケースでは`finalFocusRef`でアプリ側が戻す先を明示してください(`Modal`を開いた元のボタンなど)。
-
-```tsx
-const menuTriggerRef = useRef<HTMLButtonElement>(null)
-
-<Dropdown
-  trigger={<Button ref={menuTriggerRef} variant="secondary" size="sm">操作</Button>}
-  items={[{ label: '削除の確認', onClick: () => setConfirmOpen(true) }]}
-/>
-<Modal
-  open={confirmOpen}
-  onClose={() => setConfirmOpen(false)}
-  title="削除の確認"
-  finalFocusRef={menuTriggerRef}
->
-  この操作は取り消せません。
-</Modal>
-```
-
-`finalFocusRef`を指定しない場合は、開く前にフォーカスのあった要素(文書内に存在する場合のみ)に戻り、どちらも無ければ何もしません。`Modal`を複数重ねた場合は、上の`Modal`を閉じると直下の`Modal`の中にフォーカスが戻ります。
 
 ### 画面パターンの参考実装
 
