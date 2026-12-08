@@ -911,7 +911,67 @@ const [expandedRowIds, setExpandedRowIds] = useState<Set<string>>(new Set())
 
 List View・Detail View・編集Modal・削除確認の組み合わせ方は、本リポジトリの`packages/sample-app/src/screen-patterns/`配下(`ListView`, `DetailView`, `EditUserModal`, `DeleteConfirmModal`)を参考にしてください。これらは配布パッケージには含まれない参考実装です。
 
-## 3. テーマ設定
+## 3. UI文言の上書き
+
+UIは日本語を前提としていますが、コンポーネントが内部に持つ文言は、すべて次のpropsで上書きできます(NFR7)。`labels`・`navLabels`・`topbarLabels`は`Partial`の型で、指定しなかったキーは既定の文言のまま使われます。
+
+| コンポーネント      | prop           | キー              | 型                                                                 | 既定の文言                                               |
+| ------------------- | -------------- | ----------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| `Table`             | `labels`       | `previousPage`    | `string`                                                           | `前へ`                                                   |
+|                     |                | `nextPage`        | `string`                                                           | `次へ`                                                   |
+|                     |                | `selectAllRows`   | `string`                                                           | `全ての行を選択`                                         |
+|                     |                | `selectRow`       | `string`                                                           | `この行を選択`                                           |
+|                     |                | `emptyStatus`     | `string`                                                           | `0件`(`totalCount`が0のとき)                             |
+|                     |                | `pageStatus`      | `(page: number, totalPages: number, totalCount: number) => string` | `` `${page} / ${totalPages}ページ(全${totalCount}件)` `` |
+|                     |                | `toggleRowDetail` | `string`                                                           | `詳細`(開閉ボタンと、開閉の列の見出しの読み上げ)         |
+| `AppShell`(Sidebar) | `navLabels`    | `navigationLabel` | `string`                                                           | `メインナビゲーション`                                   |
+|                     |                | `expandGroup`     | `(label: string) => string`                                        | `` `${label}を開く` ``                                   |
+|                     |                | `collapseGroup`   | `(label: string) => string`                                        | `` `${label}を閉じる` ``                                 |
+|                     |                | `containsCurrent` | `(label: string) => string`                                        | `` `${label}(現在のページを含む)` ``                     |
+| `AppShell`(Topbar)  | `topbarLabels` | `expandSidebar`   | `string`                                                           | `サイドバーを開く`                                       |
+|                     |                | `collapseSidebar` | `string`                                                           | `サイドバーを折り畳む`                                   |
+|                     |                | `userMenu`        | `(name: string) => string`                                         | `` `${name}のメニュー` ``                                |
+| `Modal`             | `closeLabel`   | —                 | `string`                                                           | `閉じる`                                                 |
+| `Alert`             | `dismissLabel` | —                 | `string`                                                           | `閉じる`                                                 |
+
+これ以外の利用者向けの文言は、コンポーネントの中に持たず、利用側が渡します(`Icon`の`label`、`Tabs`・`Table`の`aria-label`、各コンポーネントの見出しや本文など)。
+
+```tsx
+<AppShell
+  navSections={sections}
+  navLabels={{ navigationLabel: 'Main navigation', expandGroup: (label) => `Expand ${label}` }}
+  topbarLabels={{ collapseSidebar: 'Collapse sidebar', expandSidebar: 'Expand sidebar' }}
+>
+  {/* ... */}
+</AppShell>
+
+<Modal open={open} onClose={close} title="Confirm" closeLabel="Close">
+  …
+</Modal>
+```
+
+## 4. 使えるアイコン
+
+`Icon`の`name`(`IconName`型)に指定できるのは、次の24種です。
+
+| 種類       | 名前                                                                                |
+| ---------- | ----------------------------------------------------------------------------------- |
+| 操作       | `menu`・`close`・`check`・`search`・`edit`・`trash`・`download`・`settings`・`view` |
+| 向き       | `chevron-down`・`chevron-up`                                                        |
+| 状態・通知 | `info`・`success`・`warning`・`danger`・`bell`                                      |
+| 人・もの   | `user`・`users`・`home`・`list`・`mail`・`shield`・`table`・`folder`                |
+
+`label`の有無で、アイコンの扱いが変わります。
+
+- **`label`を指定しない場合**: 装飾として扱い、`aria-hidden`を付けて読み上げません。ボタンの文字の横に添えるなど、意味がほかの文字で伝わる場合に使います。
+- **`label`を指定した場合**: `role="img"`と`aria-label`を付け、意味のある画像として読み上げます。アイコンだけで意味を伝える場合に使います。
+- アイコンだけのボタンでは、`Icon`には`label`を付けず、ボタン自身に`aria-label`を付けてください(例: AppShellの節の「お知らせ」ボタン)。
+
+一覧にない名前を指定すると、何も描画せず、開発時はコンソールに警告を出します。
+
+ライブラリの中では、`chevron-down`/`chevron-up`(Select・Table・Sidebar)、`close`(Modal・Alert)、`check`(Checkbox)、`info`/`success`/`warning`/`danger`(Toast・Alert)、`menu`(Topbar)を使っています。
+
+## 5. テーマ設定
 
 `useTheme()`フックで現在のテーマ状態の参照・変更ができます。
 
@@ -935,13 +995,44 @@ function ThemeToggle() {
 | `fontFamily` | `'sans'` \| `'serif'`                             | ゴシック/明朝      |
 | `fontSize`   | `'sm'` \| `'md'` \| `'lg'`                        | 文字サイズスケール |
 
-状態は`localStorage`に自動永続化され、別タブでの変更も同期されます(`ThemeProvider`のマルチタブ同期機能)。
+`useTheme()`は、上の4軸の現在の値と、それぞれを変える`setTheme`・`setBrand`・`setFontFamily`・`setFontSize`を返します(戻り値の型は`ThemeContextValue`、4軸の値だけの型は`ThemeState`。各軸の型は`ThemeMode`・`ThemeBrand`・`ThemeFontFamily`・`ThemeFontSize`)。`ThemeProvider`の外で呼んだ場合は、エラーにせず既定値(`theme: 'light'`、`brand: 'blue'`、`fontFamily: 'sans'`、`fontSize: 'md'`)を返し、各setterは何もしません(開発時はコンソールに警告を出します)。
+
+### 保存と初期値
+
+状態は`localStorage`に自動永続化され、別タブでの変更も同期されます(`ThemeProvider`のマルチタブ同期機能)。軸ごとに、次のキーに保存されます。
+
+| 軸           | `localStorage`のキー        |
+| ------------ | --------------------------- |
+| `theme`      | `design-system-theme`       |
+| `brand`      | `design-system-brand`       |
+| `fontFamily` | `design-system-font-family` |
+| `fontSize`   | `design-system-font-size`   |
+
+初めて開いたとき(保存された値がないとき、または有効な値でないとき)の値は、次のとおりです。
+
+- `theme`: OSやブラウザの設定(`prefers-color-scheme`)に従います。ダークの設定なら`'dark'`、それ以外は`'light'`です。
+- `brand`・`fontFamily`・`fontSize`: 既定値(`'blue'`・`'sans'`・`'md'`)です。
+
+`localStorage`を使えない環境(ブラウザのプライベートモード等)では、保存せずに、その画面を開いている間だけ設定を保ちます。
+
+### `<html>`の属性
+
+`ThemeProvider`は、現在の状態を`<html>`要素の`data-*`属性に反映します。各コンポーネントのCSSは、この属性で色やフォントを切り替えます。
+
+| 軸           | 属性               | 値                                     |
+| ------------ | ------------------ | -------------------------------------- |
+| `theme`      | `data-theme`       | `dark`(ライトのときは属性を付けません) |
+| `brand`      | `data-brand`       | `blue` / `green` / `purple` / `orange` |
+| `fontFamily` | `data-font-family` | `sans` / `serif`                       |
+| `fontSize`   | `data-font-size`   | `sm` / `md` / `lg`                     |
+
+`ThemeProvider`を置かない場合は属性が付かないため、ライト・blue・ゴシック・標準の文字サイズで表示されます。
 
 ### アクセシビリティ(WCAG 2.1 AA コントラスト)
 
 Button/Badgeのprimaryバリアント、Avatarの頭文字、Alertのdangerバリアント、FormFieldのエラー文言・必須マークについて、4ブランド(blue/green/orange/purple)×ライト/ダークの全組み合わせでテキストコントラスト比4.5:1以上(AA)を満たすよう、内部でテキスト色を自動的に出し分けています(例: green/orangeブランドのprimaryボタンは白文字ではなく濃色文字になります)。利用側で個別にオーバーライドする必要はありません。検証には`packages/make-you-chic-ui/src/theme/contrast.test.ts`のトークン単体テストを使用しています。
 
-## 4. スタイルカスタマイズの指針
+## 6. スタイルカスタマイズの指針
 
 `className`/`style`を受け付けるかどうかと、それが付く要素は、コンポーネントによって異なります。`className`は、各コンポーネントが持つ`mycui-*`クラスに追加されます(置き換えではありません)。
 
@@ -968,13 +1059,13 @@ Button/Badgeのprimaryバリアント、Avatarの頭文字、Alertのdangerバ�
 
 複数要素の並び(flex/grid)を伴う画面固有のレイアウトについて、本デザインシステムは汎用レイアウトコンポーネント(`<Stack>`/`<Grid>`等)を意図的に提供しません。理由や具体的な書き方は[`docs/skills/layout-css/SKILL.md`](skills/layout-css/SKILL.md)にAI Coding Agent向けSkillとしてまとめてあります。利用側プロジェクトでAI(Claude Code等)にレイアウト実装を任せる場合は、`docs/skills/layout-css/`ディレクトリを利用側プロジェクトの`.claude/skills/`にコピーしてください(Skillはプロジェクトスコープのため、自動的には共有されません)。
 
-## 5. Node.js不要のHTML版デモ / サンプルアプリケーション
+## 7. Node.js不要のHTML版デモ / サンプルアプリケーション
 
 `html-demo/`配下には、Node.js環境がなくてもブラウザで直接開けるデザイン確認用のデモページがあります(`html-demo/index.html`がトップページ)。React環境を用意する前のデザインレビューや、非エンジニアとの見た目共有に活用してください。ただし、これらは配布パッケージには含まれず、参考実装のみです。
 
-実際にReactで動くアプリケーションとしての確認は`packages/sample-app/`(`npm run dev`で起動)を参照してください。コンポーネントカタログページ、List/Detail View + 編集/削除の操作フローページ、テーマ設定パネルの3画面を`AppShell`のSidebarから行き来できます(FR9)。こちらも配布パッケージには含まれません。
+実際にReactで動くアプリケーションとしての確認は`packages/sample-app/`(`npm run dev`で起動)を参照してください。コンポーネントカタログページ、ユーザー管理(List/Detail View + 編集/削除の操作フロー)、テーマ設定パネルを`AppShell`のSidebarから行き来できます。また、`AppShell`の外に置いたログイン画面(`/login`)もあります(FR9)。こちらも配布パッケージには含まれません。
 
-## 6. 既知の制約・今後の課題
+## 8. 既知の制約・今後の課題
 
 - **本番運用には未対応**: 本リポジトリはプロトタイプ位置づけであり、npm発行やCI/CDパイプラインは今回のスコープ外です
 - **レスポンシブはデスクトップのみ**: タブレット・モバイル幅への最適化は行っていません(NFR9)。デスクトップブラウザのウィンドウ幅の伸縮のみに対応します

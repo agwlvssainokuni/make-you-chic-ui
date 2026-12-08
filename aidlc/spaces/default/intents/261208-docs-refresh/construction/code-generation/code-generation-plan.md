@@ -56,7 +56,7 @@
 - [x] Step 8: ナビゲーション・レイアウト系と Table の節を書く(FR2.1・FR2.2・FR2.6)
   - 対象は Tabs、Dropdown(`href`・`placement`・キーボード操作)、AppShell(`useAppShell`、`onClick` によるルーター連携、折り畳み状態の localStorage キー)、Table。
   - Table には、ソート、行選択、セル編集(`editable` / `editComponent` / `getValue` / `DefaultCellEditor`)、行の開閉、`labels`、列幅の調整、`aria-label` を含める。
-- [ ] Step 9: 横断的な節を書く(FR2.4・FR2.5・FR2.6)
+- [x] Step 9: 横断的な節を書く(FR2.4・FR2.5・FR2.6)
   - 「UI 文言の上書き」: 文言を上書きできる props と既定の文言の表。
   - 「使えるアイコン」: 24 種の名前と、`label` の扱い。
   - テーマ節: localStorage のキー名、初回は `prefers-color-scheme` に従うこと、`<html>` の `data-*` 属性。
