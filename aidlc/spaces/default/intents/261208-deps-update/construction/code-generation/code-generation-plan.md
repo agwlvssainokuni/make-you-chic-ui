@@ -37,7 +37,7 @@
 
 ### 依存の更新
 
-- [ ] Step 5: メジャー更新 4 件のリリースノートを確認する(FR2)
+- [x] Step 5: メジャー更新 4 件のリリースノートを確認する(FR2)
   - @testing-library/jest-dom 8、jsdom 31、stylelint 18、stylelint-config-standard 41 について、破壊的な変更を確認する。
   - 確認する点: 対応する Node の版、マッチャの登録方法と型拡張、削除・変更されたルール。
   - 必要な修正を洗い出し、`code-summary.md` に記録する。
