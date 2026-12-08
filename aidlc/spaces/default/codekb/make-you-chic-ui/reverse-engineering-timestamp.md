@@ -3,16 +3,16 @@
 ## Run Record
 
 - Date: 2026-12-09
-- Commit: a4b6e3bc6232cfd2225cfa26fec94fc288afbcd8
-- 実施内容: 依存ライブラリ最新化(deps-update)の完了後、古くなった知識ベースを作り直すためのリポジトリ全体(`./`)のフルリスキャン。9 ファイルをすべて置き換え、範囲は今回のスキャンだけから記録した。`node_modules/`・`dist/`・`coverage/`・`reference/` などのビルド出力・依存、および AI-DLC 自身の `.claude/`・`aidlc/` は開いていない。`html-demo/`・`.idea/`・`.obsolete/` は概観のみ。テスト・ビルド・lint は実行せず、deps-update の Build and Test の記録を引用した。
+- Commit: 496fccb26b6b9a3b3678ed92bae745f800de6623
+- 実施内容: インテント「ドキュメントの最新化」(docs-refresh)のためのリポジトリ全体(`./`)のフルリスキャン。9 ファイルをすべて置き換え、範囲は今回のスキャンだけから記録した。公開 API(`packages/make-you-chic-ui/src/index.ts` の全エクスポートと全 props)、docs、html-demo の各ページを重点的に読んだ。`node_modules/`・`dist/`・`coverage/` などのビルド出力・依存、および AI-DLC 自身の `.claude/`・`aidlc/` は開いていない。`.idea/` は概観のみ。テスト・ビルド・lint は実行せず、deps-update の Build and Test の記録を引用した。
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
 kind: full
-intent: deps-update
-fingerprint: 1e9d582bbc380c7dbadb4f9e68d00464b8fe8b19
+intent: docs-refresh
+fingerprint: 335807f2953d56332774213e07c771e6f4f50536
 analyzed:
   paths:
     - ./
@@ -46,7 +46,5 @@ analyzed:
     - Table
 shallow:
   paths:
-    - html-demo/
     - .idea/
-    - .obsolete/
 ```
