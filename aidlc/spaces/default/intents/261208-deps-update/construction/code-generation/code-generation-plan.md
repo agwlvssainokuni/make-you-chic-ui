@@ -63,7 +63,7 @@
 - [x] Step 9: jest-dom 8・jsdom 31 への追従を実装する(FR2.1・FR2.2)
   - Step 5 で見つけた破壊的な変更に合わせて、テスト基盤を修正する。対象は、両パッケージの `vitest.setup.ts`、`vitest.config.ts`、`packages/make-you-chic-ui/src/types/vitest-axe-matchers.d.ts`。
   - 修正が不要な場合は、何もしない。
-- [ ] Step 10: Step 9 のテストを実行する(FR2.1・FR2.2、NFR1)
+- [x] Step 10: Step 9 のテストを実行する(FR2.1・FR2.2、NFR1)
   - `npm run test -w make-you-chic-ui` と `npm run test -w sample-app` を実行する。
   - 失敗したテストは、テストの意図を変えずに修正する。
   - テスト数が Step 1 の基準を下回らないことを確かめる。
