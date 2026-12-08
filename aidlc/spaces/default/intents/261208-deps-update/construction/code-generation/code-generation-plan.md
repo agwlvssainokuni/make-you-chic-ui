@@ -51,7 +51,7 @@
   - `node_modules`(ルートと各パッケージ)と `package-lock.json` を削除する。
   - `npm install` を実行する。
   - peer 依存の警告やエラーが出たら、内容を記録する。
-- [ ] Step 8: 解決結果を確かめる(FR4.2・FR5.1・FR8.2)
+- [x] Step 8: 解決結果を確かめる(FR4.2・FR5.1・FR8.2)
   - `npm ls minimatch`: すべて 11.0.8 以上であること。
   - `npm ls cross-spawn`: 7.1.0 より新しいこと。
   - `npm audit`: 0 件であること。
