@@ -67,7 +67,7 @@
   - `npm run test -w make-you-chic-ui` と `npm run test -w sample-app` を実行する。
   - 失敗したテストは、テストの意図を変えずに修正する。
   - テスト数が Step 1 の基準を下回らないことを確かめる。
-- [ ] Step 11: stylelint 18・stylelint-config-standard 41 への追従を実装する(FR2.3)
+- [x] Step 11: stylelint 18・stylelint-config-standard 41 への追従を実装する(FR2.3)
   - `npm run lint:css` を実行し、新しいルールでの違反を、見た目を変えない範囲で修正する。
   - 必要なら `.stylelintrc.json` も修正する。ただし、ルールを無効にして通すことはしない。
   - 見た目に影響する修正が必要な場合は、作業を止めて人に確認する。
