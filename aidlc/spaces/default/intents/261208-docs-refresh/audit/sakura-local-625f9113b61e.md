@@ -1214,3 +1214,46 @@
 **Answer Mode**: guide (reused from requirements-analysis)
 
 ---
+
+## Stage Skip
+**Timestamp**: 2026-12-08T22:41:38Z
+**Event**: STAGE_SKIPPED
+**Stage**: observability-setup
+**Reason**: Nothing runs as a service: a client-side UI library, demo app and static HTML demo with no deployed environment, so no monitoring, dashboards, alarms or tracing need configuring for a documentation update.
+**Skip Kind**: conditional-runtime
+
+---
+
+## Phase Completion
+**Timestamp**: 2026-12-08T22:41:38Z
+**Event**: PHASE_COMPLETED
+**From phase**: operation
+**To phase**: (end)
+**Stages completed**: 7
+
+---
+
+## Phase Verification
+**Timestamp**: 2026-12-08T22:41:38Z
+**Event**: PHASE_VERIFIED
+**Phase boundary**: operation → end
+
+---
+
+## Workflow Completion
+**Timestamp**: 2026-12-08T22:41:38Z
+**Event**: WORKFLOW_COMPLETED
+**Scope**: express
+**Details**: Scope: express, final stage observability-setup skipped
+**Reason**: Nothing runs as a service: a client-side UI library, demo app and static HTML demo with no deployed environment, so no monitoring, dashboards, alarms or tracing need configuring for a documentation update.
+**Tokens In**: 556
+**Tokens Out**: 298363
+**Cache Read**: 94817886
+**Cache Write**: 1436245
+**Cost USD**: 34.21
+**By Model**: opus-5-5=34.21
+**By Agent**: main=16.47; aidlc-developer-agent=17.74
+**Tokens By Model**: opus-5-5=556/298.4k/94.8M/1.4M
+**Tokens By Agent**: main=180/55.8k/48.9M/697.1k; aidlc-developer-agent=376/242.5k/45.9M/739.2k
+
+---
