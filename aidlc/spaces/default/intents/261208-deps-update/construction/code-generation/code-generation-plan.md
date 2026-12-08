@@ -47,7 +47,7 @@
   - typescript は `^6.0.3` のまま据え置く。
   - ルートの `overrides.minimatch` を削除する。`overrides` が空になる場合は、キーごと削除する。
   - ライブラリの peerDependencies(react・react-dom の `^19.0.0`)は変更しない。
-- [ ] Step 7: クリーンインストールする(FR8.1)
+- [x] Step 7: クリーンインストールする(FR8.1)
   - `node_modules`(ルートと各パッケージ)と `package-lock.json` を削除する。
   - `npm install` を実行する。
   - peer 依存の警告やエラーが出たら、内容を記録する。
