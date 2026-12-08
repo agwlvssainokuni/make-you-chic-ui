@@ -60,7 +60,7 @@
 
 ### メジャー更新への追従
 
-- [ ] Step 9: jest-dom 8・jsdom 31 への追従を実装する(FR2.1・FR2.2)
+- [x] Step 9: jest-dom 8・jsdom 31 への追従を実装する(FR2.1・FR2.2)
   - Step 5 で見つけた破壊的な変更に合わせて、テスト基盤を修正する。対象は、両パッケージの `vitest.setup.ts`、`vitest.config.ts`、`packages/make-you-chic-ui/src/types/vitest-axe-matchers.d.ts`。
   - 修正が不要な場合は、何もしない。
 - [ ] Step 10: Step 9 のテストを実行する(FR2.1・FR2.2、NFR1)
