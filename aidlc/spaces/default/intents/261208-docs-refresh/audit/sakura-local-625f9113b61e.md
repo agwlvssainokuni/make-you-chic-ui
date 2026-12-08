@@ -1042,3 +1042,139 @@
 **Answer Mode**: guide (reused from requirements-analysis)
 
 ---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T22:39:14Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/build-instructions.md
+**Context**: construction > build-and-test > build-instructions.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T22:39:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/test-results.md
+**Context**: construction > build-and-test > test-results.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T22:39:32Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/cross-unit-traceability.md
+**Context**: construction > build-and-test > cross-unit-traceability.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T22:39:43Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/build-and-test-summary.md
+**Context**: construction > build-and-test > build-and-test-summary.md
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-08T22:39:44Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: build-and-test
+**Next Stage**: deployment-pipeline
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/build-instructions.md=not-run; required-sections@aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/build-and-test-summary.md=not-run; required-sections@aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/test-results.md=not-run; required-sections@aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/cross-unit-traceability.md=not-run; upstream-coverage@aidlc/spaces/default/intents/261208-docs-refresh/construction/build-and-test/build-instructions.md=not-run
+**Open Decisions**: 0
+**Question Id**: 331ef12d
+**Question Type**: gate
+**Question Chat**: d606ba18-be18-4e1f-90a8-201070e752f5
+**Question Shows**: sha256:bc9446067eb5f8c3ff59e01ef68b58125c223d36152b50bd0d17bee868a02c13
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T22:41:07Z
+**Event**: HUMAN_TURN
+**Session**: d606ba18-be18-4e1f-90a8-201070e752f5
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 21cb4511
+**Open Questions**: 331ef12d
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T22:41:07Z
+**Event**: QUESTION_REPLIED
+**Session**: d606ba18-be18-4e1f-90a8-201070e752f5
+**Question**: ビルドとテスト（Build and Test）が終わりました。どう進めますか？
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-08T22:41:10Z
+**Event**: GATE_APPROVED
+**Stage**: build-and-test
+**User Input**: Approve
+**Person Reply**: Approve
+**Message Id**: 21cb4511
+**Brief Digest**: none
+**Git Name**: agwlvssainokuni
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-08T22:41:10Z
+**Event**: STAGE_COMPLETED
+**Stage**: build-and-test
+**Validation Basis**: {"graphContract":"sha256:1aed809bd5f1f235d6ab1b1495c41997dd8cc201478d4991c474c4f1638a2b55","inputs":[{"artifact":"code-generation-plan","contentHash":"sha256:5699de5ab76aaf93ed67beb673202194a3723f8f6515a356e3c388649115241b","instanceCount":1,"presentCount":1,"producer":"code-generation","required":true,"structureHash":"sha256:a544256ebeea935fe0e518e875c0e83d241bed4afb9b92df751986e5d28b6ac4"},{"artifact":"code-summary","contentHash":"sha256:41f58d52b51928b6a8e626a3ee4af62f55379b6fa1120cfeb2251944d44e341e","instanceCount":1,"presentCount":1,"producer":"code-generation","required":true,"structureHash":"sha256:521988d2587b305a51b400524f3baecffc5b3846ceb92f872401bd9fd3b8e939"},{"artifact":"unit-test-instructions","contentHash":"sha256:6206c130e96b6c5c52924081a082358893ba4db17d597e7099d8c89ffcf198b3","instanceCount":1,"presentCount":1,"producer":"code-generation","required":true,"structureHash":"sha256:b491b687a43c89359bc468df296b0c2daec2f0d83b87b96475ff9cc1a9ed1e2c"}],"outputs":[{"artifact":"build-and-test-summary","contentHash":"sha256:ccfedeccf0e3f11d1263cec814acc9b91a8c0e12048bd8158038c9b10e1200ae","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:6a5535eb29b432b644f9fa1bed2474c480efd2358981abae87cebe36a94d90b5"},{"artifact":"build-instructions","contentHash":"sha256:f918096eb076c5ff962dc9e28a6abec8167b87466ff2a9ddc976de0385e55c3d","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:647b972da392494e93bbd80a008095a1c663f326e0b9f8b142ddd6c1c646ad92"},{"artifact":"build-test-results","contentHash":"sha256:71afe8049c5c7f799778bc0b079c7dc061569a8e64de614696f8e6e2fa4b1107","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:b6a43aded07906a7e421fa3d8c7bfd1e33f33426f0860cd93e4e2bc2982a54b8"},{"artifact":"cross-unit-traceability","contentHash":"sha256:5e89c6c3f38a8cf538ae89c1e711427336109bf8c8b2a93caccdd166e56b67d4","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:d37f0afff1f6350819cb505b54329aba48a779bc7e9efd1db8a605d3bfc7e309"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Build and Test approved by gate
+**Tokens In**: 48
+**Tokens Out**: 11167
+**Cache Read**: 12042560
+**Cache Write**: 597786
+**Cost USD**: 7.41
+**By Model**: opus-5-5=7.41
+**By Agent**: main=7.41
+**Tokens By Model**: opus-5-5=48/11.2k/12M/597.8k
+**Tokens By Agent**: main=48/11.2k/12M/597.8k
+
+---
+
+## Phase Completion
+**Timestamp**: 2026-12-08T22:41:10Z
+**Event**: PHASE_COMPLETED
+**From phase**: construction
+**To phase**: operation
+**Stages completed**: 7
+
+---
+
+## Phase Verification
+**Timestamp**: 2026-12-08T22:41:10Z
+**Event**: PHASE_VERIFIED
+**Phase boundary**: construction → operation
+
+---
+
+## Phase Start
+**Timestamp**: 2026-12-08T22:41:10Z
+**Event**: PHASE_STARTED
+**Phase**: operation
+**Scope**: express
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-08T22:41:10Z
+**Event**: STAGE_STARTED
+**Stage**: deployment-pipeline
+**Agent**: aidlc-pipeline-deploy-agent
+**Answer Mode**: guide (reused from requirements-analysis)
+
+---
