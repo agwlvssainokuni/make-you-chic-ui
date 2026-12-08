@@ -67,7 +67,7 @@
 
 ### README(FR3)
 
-- [ ] Step 11: `README.md` を更新する(FR3.1〜FR3.4)
+- [x] Step 11: `README.md` を更新する(FR3.1〜FR3.4)
   - 「特徴」に主な機能を書き足す。
   - 必要な Node のバージョンを書く。
   - lint の対象の説明を直す。
