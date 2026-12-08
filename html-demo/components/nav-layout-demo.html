@@ -23,13 +23,30 @@
     <link rel="stylesheet" href="../assets/semantic.css" />
     <link rel="stylesheet" href="../assets/fonts.css" />
     <style>
-      /* AppShell */
+      /* Icon (mirrors components/Icon/Icon.css; stroke settings set here
+         instead of on each SVG shape, see icon-demo.html) */
+      .mycui-icon {
+        display: inline-block;
+        flex-shrink: 0;
+        color: currentcolor;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* AppShell (mirrors components/AppShell/AppShell.css) */
       .mycui-app-shell {
         display: grid;
-        grid-template-columns: var(--sidebar-width) 1fr;
-        grid-template-rows: var(--topbar-height) 1fr;
-        grid-template-areas: 'sidebar topbar' 'sidebar content';
+        grid-template:
+          'sidebar topbar' var(--topbar-height)
+          'sidebar content' 1fr
+          / var(--sidebar-width) 1fr;
         min-height: 100vh;
+        background: var(--color-bg);
+        transition: grid-template-columns 0.15s ease;
       }
       .mycui-app-shell.collapsed {
         grid-template-columns: var(--sidebar-width-collapsed) 1fr;
@@ -38,6 +55,10 @@
         grid-area: sidebar;
         background: var(--color-sidebar-bg);
         padding: var(--space-4) var(--space-2);
+        overflow: hidden auto;
+      }
+      .mycui-sidebar[hidden] {
+        display: none;
       }
       .mycui-sidebar-nav-list {
         list-style: none;
@@ -47,36 +68,193 @@
         flex-direction: column;
         gap: var(--space-1);
       }
-      .mycui-sidebar-nav-link {
+      .mycui-sidebar-nav-list-nested {
+        margin-top: var(--space-1);
+      }
+      .mycui-sidebar-nav-list-nested[hidden] {
+        display: none;
+      }
+      .mycui-sidebar-section + .mycui-sidebar-section {
+        margin-top: var(--space-4);
+      }
+      .mycui-sidebar-section-heading {
+        margin: 0 0 var(--space-1);
+        padding: var(--space-2) var(--space-3);
+        font-family: var(--font-family-active);
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-sidebar-text-muted);
+      }
+      .mycui-sidebar-nav-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+        min-width: 0;
+        padding-left: calc(var(--space-2) + var(--sidebar-item-depth, 0) * var(--space-4));
+        border-radius: var(--radius-md);
+      }
+      .mycui-sidebar-nav-link,
+      .mycui-sidebar-nav-label-static {
         display: flex;
         align-items: center;
         gap: var(--space-2);
+        min-width: 0;
+        flex: 1;
+        width: 100%;
         padding: var(--space-2) var(--space-3);
         border-radius: var(--radius-md);
-        color: var(--color-sidebar-text);
         text-decoration: none;
+        font-family: var(--font-family-active);
         font-size: var(--font-size-sm);
+      }
+      .mycui-sidebar-nav-link {
+        background: none;
+        border: none;
+        color: var(--color-sidebar-text);
+        cursor: pointer;
+        text-align: left;
+      }
+      .mycui-sidebar-nav-label-static {
+        color: var(--color-sidebar-text-muted);
+        cursor: default;
+      }
+      .mycui-sidebar-nav-label {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .mycui-sidebar-nav-link:hover {
+        background: rgb(255 255 255 / 10%);
+      }
+      .mycui-sidebar-nav-link:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-sidebar-nav-link.current,
+      .mycui-sidebar-nav-link.contains-current {
+        background: var(--color-sidebar-active-bg);
+        border-left: 3px solid var(--color-sidebar-active-border);
+        padding-left: calc(var(--space-3) - 3px);
+        font-weight: 600;
+      }
+      .mycui-sidebar-nav-toggle {
+        flex-shrink: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: var(--space-1);
+        border-radius: var(--radius-sm);
+        color: var(--color-sidebar-text);
+        display: inline-flex;
+      }
+      .mycui-sidebar-nav-toggle:hover {
+        background: rgb(255 255 255 / 10%);
+      }
+      .mycui-sidebar-nav-toggle:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
       }
       .mycui-topbar {
         grid-area: topbar;
         display: flex;
         align-items: center;
+        gap: var(--space-2);
         padding: 0 var(--space-4);
         background: var(--color-surface);
         border-bottom: 1px solid var(--color-border);
       }
-      .mycui-topbar-collapse-button {
+      .mycui-topbar-collapse-button,
+      .mycui-topbar-user-trigger {
         background: none;
         border: none;
         cursor: pointer;
         padding: var(--space-1);
+        border-radius: var(--radius-sm);
+        color: var(--color-text);
+        display: inline-flex;
+      }
+      .mycui-topbar-collapse-button:hover,
+      .mycui-topbar-user-trigger:hover {
+        background: var(--color-surface-hover);
+      }
+      .mycui-topbar-collapse-button:focus-visible,
+      .mycui-topbar-user-trigger:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-topbar-logo {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .mycui-topbar-spacer {
+        flex: 1;
       }
       .mycui-app-shell-content {
         grid-area: content;
         padding: var(--space-4);
+        overflow-y: auto;
       }
 
-      /* Tabs */
+      /* Avatar (mirrors components/Avatar/Avatar.css, md size only) */
+      .mycui-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--color-primary-subtle);
+        color: var(--color-primary-subtle-text);
+        font-family: var(--font-family-active);
+        font-weight: var(--font-weight-semibold);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .mycui-avatar.size-md {
+        width: 36px;
+        height: 36px;
+        font-size: var(--font-size-md);
+      }
+
+      /* Button (mirrors components/Button/Button.css, the variants used here) */
+      .mycui-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        font-family: var(--font-family-active);
+        font-weight: var(--font-weight-medium);
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mycui-button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-button.size-sm {
+        font-size: var(--font-size-sm);
+        padding: var(--space-1) var(--space-3);
+      }
+      .mycui-button.variant-secondary {
+        background: var(--color-surface);
+        color: var(--color-text);
+        border-color: var(--color-border);
+      }
+      .mycui-button.variant-secondary:hover {
+        background: var(--color-surface-hover);
+      }
+      .mycui-button.variant-ghost {
+        background: transparent;
+        color: var(--color-text);
+      }
+      .mycui-button.variant-ghost:hover {
+        background: var(--color-surface-hover);
+      }
+
+      /* Tabs (mirrors components/Tabs/Tabs.css) */
       .mycui-tabs-list {
         display: flex;
         gap: var(--space-1);
@@ -87,120 +265,621 @@
         background: none;
         border: none;
         border-bottom: 2px solid transparent;
+        font-family: var(--font-family-active);
         font-size: var(--font-size-md);
+        font-weight: var(--font-weight-medium);
         color: var(--color-text-muted);
         cursor: pointer;
       }
       .mycui-tab.active {
-        color: var(--color-primary);
+        color: var(--color-primary-emphasis-text);
         border-bottom-color: var(--color-primary);
       }
       .mycui-tab-panel {
         padding: var(--space-4) 0;
       }
 
-      /* Dropdown */
+      /* Dropdown (mirrors components/Dropdown/Dropdown.css) */
       .mycui-dropdown-menu {
-        position: absolute;
+        position: fixed;
+        z-index: 2500;
         min-width: 160px;
+        max-width: calc(100vw - 2 * var(--space-4));
         background: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
         padding: var(--space-1);
-        display: none;
-      }
-      .mycui-dropdown-wrap {
-        position: relative;
-        display: inline-block;
-      }
-      .mycui-dropdown-wrap.open .mycui-dropdown-menu {
-        display: block;
       }
       .mycui-dropdown-item {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-family-active);
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+        box-sizing: border-box;
+      }
+      .mycui-dropdown-item:hover:not([data-disabled='true']),
+      .mycui-dropdown-item:focus-within:not([data-disabled='true']) {
+        background: var(--color-surface-hover);
+      }
+      .mycui-dropdown-item[data-disabled='true'] {
+        cursor: not-allowed;
+      }
+      .mycui-dropdown-item-control {
         display: block;
         width: 100%;
         text-align: left;
         background: none;
         border: none;
-        padding: var(--space-2) var(--space-3);
+        margin: 0;
+        padding: 0;
+        font: inherit;
+        color: var(--color-text);
+        text-decoration: none;
+        cursor: inherit;
+      }
+      .mycui-dropdown-item-control:focus-visible {
+        outline: none;
+      }
+      .mycui-dropdown-item-control[aria-disabled='true'] {
+        color: var(--color-text-muted);
+      }
+      .mycui-dropdown-item-label {
+        overflow-wrap: anywhere;
+      }
+      .mycui-dropdown-item-description {
+        color: var(--color-text-muted);
         font-size: var(--font-size-sm);
-        cursor: pointer;
+        overflow-wrap: anywhere;
+      }
+
+      /* Demo-only: the React version positions the menu with a computed
+         position: fixed. This static demo anchors it under its trigger. */
+      .demo-dropdown-anchor {
+        position: relative;
+        display: inline-block;
+      }
+      .demo-dropdown-anchor .mycui-dropdown-menu {
+        position: absolute;
+        top: calc(100% + var(--space-1));
+        left: 0;
+        width: max-content;
+        max-width: 280px;
+      }
+      .demo-dropdown-anchor.placement-bottom-end .mycui-dropdown-menu {
+        left: auto;
+        right: 0;
+      }
+      .mycui-dropdown-menu[hidden] {
+        display: none;
+      }
+      /* Demo-only: icon sizes the React version passes as <Icon size> (width/height
+         attributes): 18px for sidebar items, 14px for group toggles, 20px in the topbar. */
+      .mycui-sidebar-nav-link .mycui-icon,
+      .mycui-sidebar-nav-label-static .mycui-icon {
+        width: 18px;
+        height: 18px;
+      }
+      .mycui-sidebar-nav-toggle .mycui-icon {
+        width: 14px;
+        height: 14px;
+      }
+      .mycui-topbar .mycui-icon {
+        width: 20px;
+        height: 20px;
+      }
+      .demo-logo {
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-primary-emphasis-text);
+      }
+      .demo-topbar-start {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+      }
+      .demo-note {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+      }
+      .demo-section {
+        margin-top: var(--space-6);
+      }
+      .demo-section h2 {
+        font-size: var(--font-size-md);
+        color: var(--color-text-muted);
       }
     </style>
   </head>
   <body>
     <div class="mycui-app-shell" id="app-shell">
-      <nav class="mycui-sidebar">
+      <!-- Sidebar (expanded): navSections with headings, nested groups and the current item -->
+      <nav class="mycui-sidebar" id="sidebar-expanded" aria-label="メインナビゲーション">
         <ul class="mycui-sidebar-nav-list">
-          <li>
-            <a class="mycui-sidebar-nav-link" href="#" aria-label="ダッシュボード"
-              >📊 ダッシュボード</a
-            >
+          <li class="mycui-sidebar-section">
+            <h2 id="nav-heading-business" class="mycui-sidebar-section-heading">業務</h2>
+            <ul class="mycui-sidebar-nav-list" aria-labelledby="nav-heading-business">
+              <li>
+                <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 0">
+                  <a
+                    class="mycui-sidebar-nav-link"
+                    href="#"
+                    aria-label="ダッシュボード"
+                    title="ダッシュボード"
+                  >
+                    <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12l9-9 9 9M5 10v11h14V10" />
+                      <path d="M9 21v-6h6v6" />
+                    </svg>
+                    <span class="mycui-sidebar-nav-label">ダッシュボード</span>
+                  </a>
+                </div>
+              </li>
+              <li>
+                <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 0">
+                  <span class="mycui-sidebar-nav-label-static" title="ユーザー管理">
+                    <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                    </svg>
+                    <span class="mycui-sidebar-nav-label">ユーザー管理</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="mycui-sidebar-nav-toggle"
+                    aria-expanded="true"
+                    aria-controls="nav-group-users"
+                    aria-label="ユーザー管理を閉じる"
+                    data-label="ユーザー管理"
+                  >
+                    <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 15l6-6 6 6" />
+                    </svg>
+                  </button>
+                </div>
+                <ul
+                  id="nav-group-users"
+                  class="mycui-sidebar-nav-list mycui-sidebar-nav-list-nested"
+                >
+                  <li>
+                    <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 1">
+                      <a
+                        class="mycui-sidebar-nav-link current"
+                        href="#"
+                        aria-label="一覧"
+                        aria-current="page"
+                        title="一覧"
+                      >
+                        <span class="mycui-sidebar-nav-label">一覧</span>
+                      </a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 1">
+                      <a class="mycui-sidebar-nav-link" href="#" aria-label="ロール" title="ロール">
+                        <span class="mycui-sidebar-nav-label">ロール</span>
+                      </a>
+                    </div>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 0">
+                  <a class="mycui-sidebar-nav-link" href="#" aria-label="設定" title="設定">
+                    <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3" />
+                      <path
+                        d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"
+                      />
+                    </svg>
+                    <span class="mycui-sidebar-nav-label">設定</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="mycui-sidebar-nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="nav-group-settings"
+                    aria-label="設定を開く"
+                    data-label="設定"
+                  >
+                    <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+                </div>
+                <ul
+                  id="nav-group-settings"
+                  class="mycui-sidebar-nav-list mycui-sidebar-nav-list-nested"
+                  hidden
+                >
+                  <li>
+                    <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 1">
+                      <a class="mycui-sidebar-nav-link" href="#" aria-label="通知" title="通知">
+                        <span class="mycui-sidebar-nav-label">通知</span>
+                      </a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 1">
+                      <span class="mycui-sidebar-nav-label-static" title="アクセス制御">
+                        <span class="mycui-sidebar-nav-label">アクセス制御</span>
+                      </span>
+                      <button
+                        type="button"
+                        class="mycui-sidebar-nav-toggle"
+                        aria-expanded="false"
+                        aria-controls="nav-group-access"
+                        aria-label="アクセス制御を開く"
+                        data-label="アクセス制御"
+                      >
+                        <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </button>
+                    </div>
+                    <ul
+                      id="nav-group-access"
+                      class="mycui-sidebar-nav-list mycui-sidebar-nav-list-nested"
+                      hidden
+                    >
+                      <li>
+                        <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 2">
+                          <a
+                            class="mycui-sidebar-nav-link"
+                            href="#"
+                            aria-label="ロール定義"
+                            title="ロール定義"
+                          >
+                            <span class="mycui-sidebar-nav-label">ロール定義</span>
+                          </a>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 2">
+                          <a
+                            class="mycui-sidebar-nav-link"
+                            href="#"
+                            aria-label="監査ログ"
+                            title="監査ログ"
+                          >
+                            <span class="mycui-sidebar-nav-label">監査ログ</span>
+                          </a>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
           </li>
-          <li><a class="mycui-sidebar-nav-link" href="#" aria-label="ユーザー">👤 ユーザー</a></li>
+          <li class="mycui-sidebar-section">
+            <h2 id="nav-heading-admin" class="mycui-sidebar-section-heading">管理</h2>
+            <ul class="mycui-sidebar-nav-list" aria-labelledby="nav-heading-admin">
+              <li>
+                <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 0">
+                  <a class="mycui-sidebar-nav-link" href="#" aria-label="レポート" title="レポート">
+                    <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <path d="M3 9h18M9 9v12M15 9v12" />
+                    </svg>
+                    <span class="mycui-sidebar-nav-label">レポート</span>
+                  </a>
+                </div>
+              </li>
+              <li>
+                <div class="mycui-sidebar-nav-row" style="--sidebar-item-depth: 0">
+                  <a class="mycui-sidebar-nav-link" href="#" aria-label="ファイル" title="ファイル">
+                    <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"
+                      />
+                    </svg>
+                    <span class="mycui-sidebar-nav-label">ファイル</span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </li>
         </ul>
       </nav>
+
+      <!-- Sidebar (collapsed): top-level icons only. "ユーザー管理" contains the current page,
+           so it shows the contains-current indicator. -->
+      <nav
+        class="mycui-sidebar collapsed"
+        id="sidebar-collapsed"
+        aria-label="メインナビゲーション"
+        hidden
+      >
+        <ul class="mycui-sidebar-nav-list">
+          <li class="mycui-sidebar-section">
+            <ul class="mycui-sidebar-nav-list">
+              <li>
+                <a
+                  class="mycui-sidebar-nav-link"
+                  href="#"
+                  aria-label="ダッシュボード"
+                  title="ダッシュボード"
+                >
+                  <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12l9-9 9 9M5 10v11h14V10" />
+                    <path d="M9 21v-6h6v6" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mycui-sidebar-nav-link contains-current"
+                  aria-label="ユーザー管理(現在のページを含む)"
+                  title="ユーザー管理"
+                  data-expand-group="nav-group-users"
+                >
+                  <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                  </svg>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="mycui-sidebar-nav-link"
+                  aria-label="設定"
+                  title="設定"
+                  data-expand-group="nav-group-settings"
+                >
+                  <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"
+                    />
+                  </svg>
+                </button>
+              </li>
+            </ul>
+          </li>
+          <li class="mycui-sidebar-section">
+            <ul class="mycui-sidebar-nav-list">
+              <li>
+                <a class="mycui-sidebar-nav-link" href="#" aria-label="レポート" title="レポート">
+                  <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18M9 9v12M15 9v12" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="mycui-sidebar-nav-link" href="#" aria-label="ファイル" title="ファイル">
+                  <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
       <header class="mycui-topbar">
+        <!-- logo slot -->
+        <div class="mycui-topbar-logo"><span class="demo-logo">Sample</span></div>
         <button
           class="mycui-topbar-collapse-button"
           id="sidebar-toggle"
           type="button"
           aria-label="サイドバーを折り畳む"
         >
-          ☰
+          <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
-        <div style="flex: 1"></div>
-        <div class="mycui-dropdown-wrap" id="user-menu-wrap">
+        <!-- topbarStart slot -->
+        <span class="demo-topbar-start">ワークスペース: 本番環境</span>
+        <div class="mycui-topbar-spacer"></div>
+        <!-- topbarEnd slot -->
+        <button class="mycui-button variant-ghost size-sm" type="button" aria-label="お知らせ">
+          <svg class="mycui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9z" />
+            <path d="M13.73 21a2 2 0 01-3.46 0" />
+          </svg>
+        </button>
+        <!-- user menu (Dropdown, placement bottom-end) -->
+        <div class="demo-dropdown-anchor placement-bottom-end" data-dropdown>
           <button
             type="button"
-            id="user-menu-trigger"
+            class="mycui-topbar-user-trigger"
+            aria-label="山田 太郎のメニュー"
             aria-haspopup="true"
             aria-expanded="false"
-            style="background: none; border: none; cursor: pointer"
+            data-dropdown-trigger
           >
-            👤 山田 太郎
+            <div class="mycui-avatar size-md" role="img" aria-label="山田 太郎">山太</div>
           </button>
-          <div class="mycui-dropdown-menu" role="menu">
-            <button class="mycui-dropdown-item" role="menuitem" type="button">プロフィール</button>
-            <button class="mycui-dropdown-item" role="menuitem" type="button">ログアウト</button>
+          <div class="mycui-dropdown-menu" role="menu" tabindex="-1" hidden>
+            <div class="mycui-dropdown-item">
+              <a
+                href="#"
+                role="menuitem"
+                tabindex="-1"
+                class="mycui-dropdown-item-control"
+                aria-labelledby="user-menu-item-0-label"
+              >
+                <span class="mycui-dropdown-item-label" id="user-menu-item-0-label"
+                  >プロフィール</span
+                >
+              </a>
+            </div>
+            <div class="mycui-dropdown-item">
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="mycui-dropdown-item-control"
+                aria-labelledby="user-menu-item-1-label"
+              >
+                <span class="mycui-dropdown-item-label" id="user-menu-item-1-label"
+                  >ログアウト</span
+                >
+              </button>
+            </div>
           </div>
         </div>
       </header>
+
       <main class="mycui-app-shell-content">
         <h1 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold)">
-          Tabs デモ
+          ナビゲーション・レイアウト系デモ
         </h1>
-        <div class="mycui-tabs-list" role="tablist" aria-label="詳細セクション">
-          <button class="mycui-tab active" role="tab" aria-selected="true" type="button">
-            基本情報
-          </button>
-          <button class="mycui-tab" role="tab" aria-selected="false" type="button">
-            アクセス権限
-          </button>
-        </div>
-        <div class="mycui-tab-panel" role="tabpanel">
-          <p>基本情報の内容がここに表示されます。</p>
-        </div>
+        <p class="demo-note">
+          左のサイドバーは、見出し付きのN階層メニューです。開閉ボタンで入れ子の項目を開閉できます。現在地(「ユーザー管理」の「一覧」)には左線と太字の印が付きます。上のバーの左のボタンでサイドバーを畳むと、アイコンだけの表示になり、現在地を含む「ユーザー管理」に同じ印が付きます。上のバーには、logo(左端の「Sample」)・topbarStart(折り畳みボタンの右)・topbarEnd(お知らせボタン)の位置に例を置いています。
+        </p>
+
+        <section class="demo-section">
+          <h2>Dropdown</h2>
+          <div class="demo-dropdown-anchor" data-dropdown>
+            <button
+              class="mycui-button variant-secondary size-sm"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              data-dropdown-trigger
+            >
+              操作
+            </button>
+            <div class="mycui-dropdown-menu" role="menu" tabindex="-1" hidden>
+              <div class="mycui-dropdown-item">
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="mycui-dropdown-item-control"
+                  aria-labelledby="action-menu-item-0-label"
+                >
+                  <span class="mycui-dropdown-item-label" id="action-menu-item-0-label">編集</span>
+                </button>
+              </div>
+              <div class="mycui-dropdown-item" data-disabled="true">
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  aria-disabled="true"
+                  class="mycui-dropdown-item-control"
+                  aria-labelledby="action-menu-item-1-label"
+                  aria-describedby="action-menu-item-1-desc"
+                >
+                  <span class="mycui-dropdown-item-label" id="action-menu-item-1-label"
+                    >管理者の印を外す</span
+                  >
+                </button>
+                <span class="mycui-dropdown-item-description" id="action-menu-item-1-desc"
+                  >自分自身の印は外せません</span
+                >
+              </div>
+              <div class="mycui-dropdown-item">
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="mycui-dropdown-item-control"
+                  aria-labelledby="action-menu-item-2-label"
+                  aria-describedby="action-menu-item-2-desc"
+                >
+                  <span class="mycui-dropdown-item-label" id="action-menu-item-2-label"
+                    >ロックを解除</span
+                  >
+                </button>
+                <span class="mycui-dropdown-item-description" id="action-menu-item-2-desc"
+                  >パスワードの再設定メールを送ります</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <h2>Tabs</h2>
+          <div class="mycui-tabs-list" role="tablist" aria-label="詳細セクション">
+            <button class="mycui-tab active" role="tab" aria-selected="true" type="button">
+              基本情報
+            </button>
+            <button class="mycui-tab" role="tab" aria-selected="false" type="button">
+              アクセス権限
+            </button>
+          </div>
+          <div class="mycui-tab-panel" role="tabpanel">
+            <p>基本情報の内容がここに表示されます。</p>
+          </div>
+        </section>
       </main>
     </div>
 
     <script>
-      document.getElementById('sidebar-toggle').addEventListener('click', function () {
-        document.getElementById('app-shell').classList.toggle('collapsed')
+      var CHEVRON_DOWN = 'M6 9l6 6 6-6'
+      var CHEVRON_UP = 'M6 15l6-6 6 6'
+      var appShell = document.getElementById('app-shell')
+      var sidebarExpanded = document.getElementById('sidebar-expanded')
+      var sidebarCollapsed = document.getElementById('sidebar-collapsed')
+      var sidebarToggle = document.getElementById('sidebar-toggle')
+
+      function setCollapsed(collapsed) {
+        appShell.classList.toggle('collapsed', collapsed)
+        sidebarExpanded.hidden = collapsed
+        sidebarCollapsed.hidden = !collapsed
+        sidebarToggle.setAttribute(
+          'aria-label',
+          collapsed ? 'サイドバーを開く' : 'サイドバーを折り畳む',
+        )
+      }
+
+      function setGroupExpanded(button, expanded) {
+        var label = button.getAttribute('data-label')
+        button.setAttribute('aria-expanded', String(expanded))
+        button.setAttribute('aria-label', label + (expanded ? 'を閉じる' : 'を開く'))
+        button.querySelector('path').setAttribute('d', expanded ? CHEVRON_UP : CHEVRON_DOWN)
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded
+      }
+
+      sidebarToggle.addEventListener('click', function () {
+        setCollapsed(!appShell.classList.contains('collapsed'))
       })
 
-      var userMenuWrap = document.getElementById('user-menu-wrap')
-      var userMenuTrigger = document.getElementById('user-menu-trigger')
-      userMenuTrigger.addEventListener('click', function () {
-        var isOpen = userMenuWrap.classList.toggle('open')
-        userMenuTrigger.setAttribute('aria-expanded', String(isOpen))
+      document.querySelectorAll('.mycui-sidebar-nav-toggle').forEach(function (button) {
+        button.addEventListener('click', function () {
+          setGroupExpanded(button, button.getAttribute('aria-expanded') !== 'true')
+        })
       })
-      document.addEventListener('click', function (e) {
-        if (!userMenuWrap.contains(e.target)) {
-          userMenuWrap.classList.remove('open')
-          userMenuTrigger.setAttribute('aria-expanded', 'false')
-        }
+
+      // Collapsed rail: selecting a group opens the sidebar and expands that group.
+      document.querySelectorAll('[data-expand-group]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          setCollapsed(false)
+          var groupId = button.getAttribute('data-expand-group')
+          var toggle = sidebarExpanded.querySelector('[aria-controls="' + groupId + '"]')
+          setGroupExpanded(toggle, true)
+        })
+      })
+
+      document.querySelectorAll('[data-dropdown]').forEach(function (anchor) {
+        var trigger = anchor.querySelector('[data-dropdown-trigger]')
+        var menu = anchor.querySelector('.mycui-dropdown-menu')
+        trigger.addEventListener('click', function () {
+          menu.hidden = !menu.hidden
+          trigger.setAttribute('aria-expanded', String(!menu.hidden))
+        })
+        document.addEventListener('mousedown', function (event) {
+          if (!anchor.contains(event.target)) {
+            menu.hidden = true
+            trigger.setAttribute('aria-expanded', 'false')
+          }
+        })
       })
     </script>
   </body>
