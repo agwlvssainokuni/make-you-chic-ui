@@ -83,7 +83,7 @@
 - [x] Step 13: アイコンと Button を直す(FR4.2・FR4.6)
   - アイコン一覧ページに 24 種すべてを表示する。SVG は React 版の `components/Icon/icons` と同じ形にする。
   - Button に ghost・lg・loading(スピナー)を加える。
-- [ ] Step 14: Alert と Toast を直す(FR4.7・FR4.8)
+- [x] Step 14: Alert と Toast を直す(FR4.7・FR4.8)
   - Alert に、4 バリアント・タイトル・アイコン・閉じるボタン・アクションを加える。
   - Toast に、4 バリアントとアイコンを加える。
 - [ ] Step 15: Dropdown と AppShell を直す(FR4.3・FR4.4)
