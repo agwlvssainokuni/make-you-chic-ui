@@ -32,7 +32,7 @@
         gap: var(--space-4);
       }
 
-      /* Button */
+      /* Button (mirrors components/Button/Button.css) */
       .mycui-button {
         display: inline-flex;
         align-items: center;
@@ -43,25 +43,86 @@
         border-radius: var(--radius-md);
         border: 1px solid transparent;
         cursor: pointer;
-        font-size: var(--font-size-md);
-        padding: var(--space-2) var(--space-4);
+        white-space: nowrap;
       }
       .mycui-button:focus-visible {
         outline: none;
         box-shadow: var(--focus-ring);
       }
-      .mycui-button:disabled {
+      .mycui-button:disabled,
+      .mycui-button[aria-disabled='true'] {
         cursor: not-allowed;
         opacity: 0.6;
+      }
+      .mycui-button.size-sm {
+        font-size: var(--font-size-sm);
+        padding: var(--space-1) var(--space-3);
+      }
+      .mycui-button.size-md {
+        font-size: var(--font-size-md);
+        padding: var(--space-2) var(--space-4);
+      }
+      .mycui-button.size-lg {
+        font-size: var(--font-size-lg);
+        padding: var(--space-3) var(--space-6);
       }
       .mycui-button.variant-primary {
         background: var(--color-primary);
         color: var(--color-primary-text);
       }
+      .mycui-button.variant-primary:hover:not(:disabled, [aria-disabled='true']) {
+        background: var(--color-primary-hover);
+        color: var(--color-primary-hover-text);
+      }
+      .mycui-button.variant-primary:active:not(:disabled, [aria-disabled='true']) {
+        background: var(--color-primary-active);
+        color: var(--color-primary-hover-text);
+      }
       .mycui-button.variant-secondary {
         background: var(--color-surface);
         color: var(--color-text);
         border-color: var(--color-border);
+      }
+      .mycui-button.variant-secondary:hover:not(:disabled, [aria-disabled='true']) {
+        background: var(--color-surface-hover);
+      }
+      .mycui-button.variant-danger {
+        background: var(--color-danger);
+        color: #fff;
+      }
+      .mycui-button.variant-danger:hover:not(:disabled, [aria-disabled='true']) {
+        background: var(--color-danger-hover);
+      }
+      .mycui-button.variant-ghost {
+        background: transparent;
+        color: var(--color-text);
+      }
+      .mycui-button.variant-ghost:hover:not(:disabled, [aria-disabled='true']) {
+        background: var(--color-surface-hover);
+      }
+      .mycui-button-spinner {
+        width: 1em;
+        height: 1em;
+        border: 2px solid currentcolor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: mycui-button-spin 0.6s linear infinite;
+      }
+      @keyframes mycui-button-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .demo-button-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .demo-section-title {
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-semibold);
+        margin: var(--space-2) 0 0;
       }
 
       /* FormField */
@@ -179,9 +240,36 @@
         >
       </div>
 
-      <div>
-        <button class="mycui-button variant-primary" type="button">保存</button>
-        <button class="mycui-button variant-secondary" type="button">キャンセル</button>
+      <div class="demo-button-row">
+        <button class="mycui-button variant-primary size-md" type="button">保存</button>
+        <button class="mycui-button variant-secondary size-md" type="button">キャンセル</button>
+      </div>
+
+      <h2 class="demo-section-title">Button のバリエーション</h2>
+      <div class="demo-button-row">
+        <button class="mycui-button variant-primary size-md" type="button">primary</button>
+        <button class="mycui-button variant-secondary size-md" type="button">secondary</button>
+        <button class="mycui-button variant-danger size-md" type="button">danger</button>
+        <button class="mycui-button variant-ghost size-md" type="button">ghost</button>
+      </div>
+      <div class="demo-button-row">
+        <button class="mycui-button variant-primary size-sm" type="button">sm</button>
+        <button class="mycui-button variant-primary size-md" type="button">md</button>
+        <button class="mycui-button variant-primary size-lg" type="button">lg</button>
+      </div>
+      <div class="demo-button-row">
+        <button
+          class="mycui-button variant-primary size-md"
+          type="button"
+          aria-disabled="true"
+          aria-busy="true"
+        >
+          <span class="mycui-button-spinner" aria-hidden="true"></span>
+          保存中
+        </button>
+        <button class="mycui-button variant-secondary size-md" type="button" disabled>
+          disabled
+        </button>
       </div>
     </div>
   </body>

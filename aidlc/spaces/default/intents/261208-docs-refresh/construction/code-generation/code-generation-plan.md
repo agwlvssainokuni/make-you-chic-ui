@@ -80,7 +80,7 @@
   - primary ボタンなどの直書きの色(`#fff`)をトークンに置き換える。
   - 全ページのタイトルと見出しを `make-you-chic-ui` に変える。
   - green・orange ブランドで、primary ボタンの文字がトークンの色になることを確かめる。
-- [ ] Step 13: アイコンと Button を直す(FR4.2・FR4.6)
+- [x] Step 13: アイコンと Button を直す(FR4.2・FR4.6)
   - アイコン一覧ページに 24 種すべてを表示する。SVG は React 版の `components/Icon/icons` と同じ形にする。
   - Button に ghost・lg・loading(スピナー)を加える。
 - [ ] Step 14: Alert と Toast を直す(FR4.7・FR4.8)
