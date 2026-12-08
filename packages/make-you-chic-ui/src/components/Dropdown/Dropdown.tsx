@@ -169,7 +169,8 @@ export function Dropdown({
                 close(true)
               }
               const labelId = `${id}-item-${index}-label`
-              const descriptionId = item.description !== undefined ? `${id}-item-${index}-desc` : undefined
+              const descriptionId =
+                item.description !== undefined ? `${id}-item-${index}-desc` : undefined
               const label = (
                 <span className="mycui-dropdown-item-label" id={labelId}>
                   {item.label}
@@ -234,7 +235,11 @@ export function Dropdown({
                 )
 
               return (
-                <div key={item.label} className="mycui-dropdown-item" data-disabled={item.disabled || undefined}>
+                <div
+                  key={item.label}
+                  className="mycui-dropdown-item"
+                  data-disabled={item.disabled || undefined}
+                >
                   {control}
                   {item.description !== undefined && (
                     <span className="mycui-dropdown-item-description" id={descriptionId}>

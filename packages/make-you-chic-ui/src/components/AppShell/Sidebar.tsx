@@ -123,9 +123,7 @@ export function Sidebar({
     const isExpanded = expandedIdsState.has(item.id)
     const groupId = `${sidebarId}-group-${item.id}`
     const rowStyle = { '--sidebar-item-depth': depth } as React.CSSProperties
-    const linkClassName = item.current
-      ? 'mycui-sidebar-nav-link current'
-      : 'mycui-sidebar-nav-link'
+    const linkClassName = item.current ? 'mycui-sidebar-nav-link current' : 'mycui-sidebar-nav-link'
 
     return (
       <li key={item.id}>
@@ -218,7 +216,9 @@ export function Sidebar({
               ? 'mycui-sidebar-nav-link contains-current'
               : 'mycui-sidebar-nav-link'
           }
-          aria-label={showsContainsCurrent ? resolvedLabels.containsCurrent(item.label) : item.label}
+          aria-label={
+            showsContainsCurrent ? resolvedLabels.containsCurrent(item.label) : item.label
+          }
           title={item.label}
           onClick={() => {
             setCollapsed(false)

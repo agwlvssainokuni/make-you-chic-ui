@@ -70,7 +70,8 @@ const ENGLISH_TABLE_LABELS: Partial<TableLabels> = {
   selectAllRows: 'Select all rows',
   selectRow: 'Select row',
   emptyStatus: 'No results',
-  pageStatus: (page, totalPages, totalCount) => `Page ${page} of ${totalPages} (${totalCount} total)`,
+  pageStatus: (page, totalPages, totalCount) =>
+    `Page ${page} of ${totalPages} (${totalCount} total)`,
   toggleRowDetail: 'Details',
 }
 

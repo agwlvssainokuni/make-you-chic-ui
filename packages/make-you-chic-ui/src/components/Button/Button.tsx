@@ -32,7 +32,16 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
  * element when it becomes disabled - it just ignores activation.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'primary', size = 'md', loading = false, disabled, className, children, onClick, ...rest },
+  {
+    variant = 'primary',
+    size = 'md',
+    loading = false,
+    disabled,
+    className,
+    children,
+    onClick,
+    ...rest
+  },
   ref,
 ) {
   const classes = ['mycui-button', `variant-${variant}`, `size-${size}`, className]

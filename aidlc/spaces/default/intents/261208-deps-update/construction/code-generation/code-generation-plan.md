@@ -76,10 +76,11 @@
 
 ### 全体の検証
 
-- [ ] Step 13: 静的検査とビルドを実行する(NFR2・NFR3・NFR5)
+- [x] Step 13: 静的検査とビルドを実行する(NFR2・NFR3・NFR5)
   - `npm run lint`、`npm run format:check`、`npm run build`、`npm run sample-app:build` をすべて成功させる。
   - ライブラリの `dist/` に `.d.ts` が出力されていることを確かめる。
   - `git diff --stat` で、`src/` 配下の変更がメジャー更新への追従に限られていることを確かめる。
+  - (追加、人の判断による)更新前から残っていた format:check の差分 12 ファイルを `npm run format` で整形する。中身は行の折り返しだけで、動作は変わらない。整形した後に、format:check・lint・lint:css・テスト・両ビルド・`npm audit` を確かめ直す。`src/` の変更は、この整形とメジャー更新への追従に限られる。
 - [ ] Step 14: 記録を整える(FR3.2、トレーサビリティ)
   - `code-summary.md` に次を記録する: 更新前後の版の一覧、TypeScript を据え置いた理由、minimatch override を削除した結果、Step 1 と Step 13 の結果の比較。
   - コミットメッセージの案には、TypeScript を据え置いた理由と、override を削除した理由を含める。

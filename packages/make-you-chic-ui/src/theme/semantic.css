@@ -114,7 +114,11 @@
      60% of --color-sidebar-text blended into --color-sidebar-bg keeps
      ~6.5:1 (light) / ~6.7:1 (dark) contrast, comfortably above AA (WCAG AA
      contrast audit, Sidebar N-level menu follow-up). */
-  --color-sidebar-text-muted: color-mix(in srgb, var(--color-sidebar-text) 60%, var(--color-sidebar-bg));
+  --color-sidebar-text-muted: color-mix(
+    in srgb,
+    var(--color-sidebar-text) 60%,
+    var(--color-sidebar-bg)
+  );
   --color-overlay: rgb(0 0 0 / 40%);
   --color-tooltip-bg: var(--gray-900);
   --color-tooltip-text: #fff;

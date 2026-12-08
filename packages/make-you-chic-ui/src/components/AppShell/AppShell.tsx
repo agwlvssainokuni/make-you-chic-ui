@@ -21,7 +21,12 @@ import {
   APPSHELL_COLLAPSED_STORAGE_KEY,
   type AppShellContextValue,
 } from './AppShellContext'
-import { Sidebar, type AppShellNavItem, type SidebarNavSection, type SidebarLabels } from './Sidebar'
+import {
+  Sidebar,
+  type AppShellNavItem,
+  type SidebarNavSection,
+  type SidebarLabels,
+} from './Sidebar'
 import { Topbar, type AppShellUser, type TopbarLabels } from './Topbar'
 import type { MenuItem } from '../Dropdown'
 

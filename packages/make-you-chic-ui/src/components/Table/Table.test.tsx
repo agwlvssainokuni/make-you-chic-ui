@@ -173,7 +173,8 @@ describe('Table', () => {
           selectAllRows: 'Select all rows',
           selectRow: 'Select row',
           emptyStatus: 'No results',
-          pageStatus: (page, totalPages, totalCount) => `Page ${page} of ${totalPages} (${totalCount})`,
+          pageStatus: (page, totalPages, totalCount) =>
+            `Page ${page} of ${totalPages} (${totalCount})`,
         }}
       />,
     )

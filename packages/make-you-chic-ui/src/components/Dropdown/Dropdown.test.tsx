@@ -201,7 +201,10 @@ describe('Dropdown', () => {
     render(
       <Dropdown
         trigger={<button>メニュー</button>}
-        items={[{ label: 'プロフィール', onClick: vi.fn() }, { label: '削除', disabled: true, onClick: vi.fn() }]}
+        items={[
+          { label: 'プロフィール', onClick: vi.fn() },
+          { label: '削除', disabled: true, onClick: vi.fn() },
+        ]}
       />,
     )
     await userEvent.click(screen.getByTestId('dropdown-trigger'))
@@ -231,7 +234,9 @@ describe('Dropdown', () => {
       />,
     )
     await userEvent.click(screen.getByTestId('dropdown-trigger'))
-    expect(screen.getByRole('menuitem', { name: '削除' })).toBe(screen.getByTestId('dropdown-item-0'))
+    expect(screen.getByRole('menuitem', { name: '削除' })).toBe(
+      screen.getByTestId('dropdown-item-0'),
+    )
   })
 
   it('has no detectable accessibility violations with disabled items and descriptions', async () => {

@@ -57,9 +57,7 @@ describe('RadioGroup', () => {
   })
 
   it('renders as a fieldset/legend and exposes the legend as the accessible name when legend is provided', () => {
-    render(
-      <RadioGroup name="perm" options={options} defaultValue="read" legend="アクセス権限" />,
-    )
+    render(<RadioGroup name="perm" options={options} defaultValue="read" legend="アクセス権限" />)
     const group = screen.getByRole('group', { name: 'アクセス権限' })
     expect(group.tagName).toBe('FIELDSET')
   })

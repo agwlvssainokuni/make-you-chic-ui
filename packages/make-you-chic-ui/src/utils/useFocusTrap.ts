@@ -38,7 +38,12 @@ export interface UseFocusTrapOptions {
  * B). Does not itself manage a modal stack — see ModalStackContext for
  * multi-modal coordination.
  */
-export function useFocusTrap({ containerRef, active, initialFocusRef, onDeactivate }: UseFocusTrapOptions): void {
+export function useFocusTrap({
+  containerRef,
+  active,
+  initialFocusRef,
+  onDeactivate,
+}: UseFocusTrapOptions): void {
   useEffect(() => {
     if (!active) return
     const container = containerRef.current

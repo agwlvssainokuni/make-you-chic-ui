@@ -347,7 +347,11 @@ describe('AppShell', () => {
 
     it('has no detectable accessibility violations with nested sections, a current item, and a group-only item', async () => {
       const { container } = render(
-        <AppShell navSections={sections} navExpandedIds={new Set(['users'])} user={{ name: '山田 太郎' }}>
+        <AppShell
+          navSections={sections}
+          navExpandedIds={new Set(['users'])}
+          user={{ name: '山田 太郎' }}
+        >
           <p>本文</p>
         </AppShell>,
       )
@@ -404,6 +408,6 @@ describe('AppShell', () => {
       </AppShell>,
     )
     expect(screen.getByTestId('sidebar-toggle')).toHaveAccessibleName('Collapse sidebar')
-    expect(screen.getByTestId('dropdown-trigger')).toHaveAccessibleName('山田 太郎\'s menu')
+    expect(screen.getByTestId('dropdown-trigger')).toHaveAccessibleName("山田 太郎's menu")
   })
 })

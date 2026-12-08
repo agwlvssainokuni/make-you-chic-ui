@@ -265,7 +265,11 @@ import { Button, FormField, TextInput, Table, AppShell } from '<パッケージ�
 
 ```tsx
 <Dropdown
-  trigger={<Button variant="secondary" size="sm">操作</Button>}
+  trigger={
+    <Button variant="secondary" size="sm">
+      操作
+    </Button>
+  }
   items={[
     { label: '管理者の印を外す', disabled: true, description: '自分自身の印は外せません' },
     { label: 'ロックを解除', onClick: openResetDialog },
@@ -277,7 +281,11 @@ import { Button, FormField, TextInput, Table, AppShell } from '<パッケージ�
 
 ```tsx
 <Dropdown
-  trigger={<Button variant="secondary" size="sm">作業ロール</Button>}
+  trigger={
+    <Button variant="secondary" size="sm">
+      作業ロール
+    </Button>
+  }
   items={roleItems}
   menuStyle={{ maxWidth: 320 }}
 />
