@@ -47,7 +47,7 @@
   - 冒頭の前提に、必要な Node のバージョン(22.22.2 以上)を書く。
   - パッケージ名を `make-you-chic-ui` に統一し、見出しを直す。
   - 「全コンポーネントは className/style を受け付けます」を、実際に受け付けるコンポーネントと、付く要素の表に置き換える。
-- [ ] Step 6: 入力系コンポーネントの節を書く(FR2.1・FR2.2)
+- [x] Step 6: 入力系コンポーネントの節を書く(FR2.1・FR2.2)
   - 対象は Button、FormField、TextInput、Textarea、Select、Checkbox、Switch、RadioGroup・Radio。
   - Button の loading 中のフォーカス保持、RadioGroup の `legend` / `lang` を含める。
 - [ ] Step 7: 表示系・フィードバック系の節を書く(FR2.1・FR2.2)

@@ -137,21 +137,123 @@ import '@fontsource/noto-serif-jp/japanese-700.css'
 import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
 ```
 
-### Buttonの例
+以降の節では、コンポーネントごとに使い方の例と主なpropsを示します。表の「既定」欄の「—」は既定値なし、「必須」は省略できないpropを表します。props名・型は`make-you-chic-ui`が公開する型定義(`ButtonProps`等)と同じです。
+
+### Button
+
+| prop      | 型                                                | 既定        | 説明                                                                                                                |
+| --------- | ------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| `variant` | `'primary' \| 'secondary' \| 'danger' \| 'ghost'` | `'primary'` | 見た目の種類                                                                                                        |
+| `size`    | `'sm' \| 'md' \| 'lg'`                            | `'md'`      | 大きさ                                                                                                              |
+| `loading` | `boolean`                                         | `false`     | スピナーを表示し、クリックを無視します                                                                              |
+| その他    | `<button>`のHTML属性                              | —           | `disabled`・`onClick`・`type`等は`<button>`にそのまま渡ります。`type`の既定は`'button'`です(`submit`ではありません) |
 
 ```tsx
 <Button variant="primary" size="md" onClick={() => console.log('clicked')}>
   保存
 </Button>
+
+<Button variant="primary" loading={saving} onClick={handleSave}>
+  保存
+</Button>
 ```
 
-### FormField + TextInputの例
+`loading`中のボタンは`disabled`にはせず、`aria-disabled="true"`と`aria-busy="true"`を付けてクリックを無視します。ブラウザによっては、フォーカスのある要素が`disabled`になるとフォーカスが外れるため、保存処理中にキーボード操作の位置が失われないようにしています。`ref`は`<button>`に渡ります。
+
+### FormFieldと入力コンポーネント(TextInput / Textarea / Select / Checkbox / Switch)
+
+`FormField`は入力コンポーネント1つを包み、ラベル・補助テキスト・エラー文言を付けます。中の入力コンポーネントには、`id`(`<label htmlFor>`との紐付け)・`aria-describedby`(補助テキストまたはエラー文言)・`aria-invalid`が自動で付きます。
 
 ```tsx
-<FormField label="名前" required error={errors.name}>
+<FormField label="名前" required error={errors.name} helperText="姓と名の間は空白で区切ります">
   <TextInput value={name} onChange={setName} />
 </FormField>
 ```
+
+| prop (`FormField`) | 型          | 既定 | 説明                                                                           |
+| ------------------ | ----------- | ---- | ------------------------------------------------------------------------------ |
+| `label`            | `string`    | 必須 | ラベル文言                                                                     |
+| `error`            | `string`    | —    | エラー文言。指定するとエラー状態になり、文言は`role="alert"`で読み上げられます |
+| `helperText`       | `string`    | —    | 補助テキスト。`error`がないときだけ表示されます                                |
+| `required`         | `boolean`   | —    | 必須マーク`*`を表示します(見た目のみで、入力値の検証は行いません)              |
+| `children`         | `ReactNode` | 必須 | 入力コンポーネント1つ                                                          |
+
+入力コンポーネントは、イベントではなく**値そのもの**を`onChange`に渡します。`value`(`checked`)を渡すと制御コンポーネント、渡さなければ`defaultValue`(`defaultChecked`)を初期値とする非制御コンポーネントになります。いずれも`forwardRef`に対応し、`ref`は中の`<input>` / `<textarea>` / `<select>`に渡ります。
+
+| コンポーネント | 値のprops                                                                                             | 固有のprops                                                                         | 備考                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `TextInput`    | `value?: string`、`defaultValue?: string`(既定`''`)、`onChange?: (value: string) => void`             | —                                                                                   | 1行入力。`type`の既定は`'text'`                               |
+| `Textarea`     | 同上                                                                                                  | `rows?: number`(既定`3`)                                                            | 複数行入力。縦方向にリサイズできます                          |
+| `Select`       | 同上                                                                                                  | `options: SelectOption[]`(必須。`SelectOption`は`{ label: string; value: string }`) | ネイティブの`<select>`に、chevronのアイコンを重ねて表示します |
+| `Checkbox`     | `checked?: boolean`、`defaultChecked?: boolean`(既定`false`)、`onChange?: (checked: boolean) => void` | `label?: string`                                                                    | `label`は、`FormField`を使わずに横に並べる簡易ラベルです      |
+| `Switch`       | 同上                                                                                                  | `label?: string`                                                                    | `<input type="checkbox" role="switch">`として描画します       |
+
+```tsx
+<FormField label="種別">
+  <Select
+    options={[
+      { label: '一般', value: 'general' },
+      { label: '管理者', value: 'admin' },
+    ]}
+    value={kind}
+    onChange={setKind}
+  />
+</FormField>
+
+<FormField label="備考" helperText="200文字以内">
+  <Textarea value={note} onChange={setNote} rows={5} />
+</FormField>
+
+<Checkbox label="利用規約に同意する" checked={agreed} onChange={setAgreed} />
+<Switch label="通知を受け取る" defaultChecked onChange={(checked) => saveSetting(checked)} />
+```
+
+### RadioGroup / Radio
+
+`RadioGroup`は、選択肢を配列(`options`)で受け取って、ラジオボタンの組を描画します。
+
+| prop           | 型                        | 既定 | 説明                                                                             |
+| -------------- | ------------------------- | ---- | -------------------------------------------------------------------------------- |
+| `name`         | `string`                  | 必須 | 各ラジオの`name`(ブラウザ標準の矢印キーでの移動に使われます)                     |
+| `options`      | `RadioGroupOption[]`      | 必須 | 選択肢。`RadioGroupOption`は`{ label: ReactNode; value: string; lang?: string }` |
+| `value`        | `string`                  | —    | 指定すると制御コンポーネント                                                     |
+| `defaultValue` | `string`                  | `''` | 非制御のときの初期値                                                             |
+| `onChange`     | `(value: string) => void` | —    | 選ばれた選択肢の`value`を通知します                                              |
+| `disabled`     | `boolean`                 | —    | すべての選択肢を押せなくします                                                   |
+| `legend`       | `ReactNode`               | —    | 組の名前。指定すると`<fieldset>` + `<legend>`で描画します                        |
+
+`legend`の有無で、使う場面を分けてください。
+
+- **単独で使う場合**: `legend`を指定します。組の名前は`<fieldset>`/`<legend>`で読み上げられます。
+- **`FormField`の中で使う場合**: `legend`は指定しません。`role="radiogroup"`の`<div>`で描画され、`FormField`の`label`・エラー文言と紐付きます。
+
+選択肢の`lang`には、そのラベルの言語タグ(BCP 47)を指定できます。周りと異なる言語のラベル(例: 言語の選択肢で、各言語の名前をその言語で書く場合)を、スクリーンリーダーが正しい発音で読み上げられるようにするためのものです。
+
+```tsx
+<RadioGroup
+  name="language"
+  legend="表示言語"
+  options={[
+    { label: '日本語', value: 'ja' },
+    { label: 'English', value: 'en', lang: 'en' },
+  ]}
+  value={language}
+  onChange={setLanguage}
+/>
+
+<FormField label="優先度" error={errors.priority}>
+  <RadioGroup
+    name="priority"
+    options={[
+      { label: '高', value: 'high' },
+      { label: '低', value: 'low' },
+    ]}
+    defaultValue="low"
+  />
+</FormField>
+```
+
+`Radio`は`RadioGroup`が内部で使う、ラジオボタン1つ分の部品です。`FormField`の中でラジオを1つだけ使う、まれな場合のために公開しています。`label: ReactNode`(必須)・`lang?: string`・`onChange?: (checked: boolean) => void`のほか、`name`・`value`・`checked`・`disabled`等の`<input type="radio">`の属性を受け取り、`ref`は`<input>`に渡ります。通常は`RadioGroup`を使ってください。
 
 ### Tableの例
 
