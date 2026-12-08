@@ -137,7 +137,7 @@ import '@fontsource/noto-serif-jp/japanese-700.css'
 import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
 ```
 
-以降の節では、コンポーネントごとに使い方の例と主なpropsを示します。表の「既定」欄の「—」は既定値なし、「必須」は省略できないpropを表します。props名・型は`make-you-chic-ui`が公開する型定義(`ButtonProps`等)と同じです。
+以降の節では、コンポーネントごとに使い方の例と主なpropsを示します。表の「既定」欄の「—」は既定値なし、「必須」は省略できないpropを表します。props名・型は`make-you-chic-ui`が公開する型定義と同じです。各コンポーネントのpropsの型は「コンポーネント名 + `Props`」の名前でexportされています(`ButtonProps`・`FormFieldProps`・`TextInputProps`・`TextareaProps`・`SelectProps`・`CheckboxProps`・`SwitchProps`・`RadioGroupProps`・`RadioProps`・`AvatarProps`・`BadgeProps`・`CardProps`・`IconProps`・`AlertProps`・`ModalProps`・`TooltipProps`・`TabsProps`・`DropdownProps`・`AppShellProps`・`TableProps`・`ThemeProviderProps`)。`ToastProvider`と`ModalStackProvider`のpropsの型はexportされていません(どちらも`children`だけを受け取ります)。
 
 ### Button
 
