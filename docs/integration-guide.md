@@ -1,15 +1,20 @@
-# 組み込みガイド — Web UI デザインシステム
+# 組み込みガイド — make-you-chic-ui
 
-このガイドは、他プロジェクト(MasterMeister等)でこのデザインシステムをWEB UIの部品として利用する際の手順をまとめたものです。
+このガイドは、他プロジェクト(MasterMeister等)でこのデザインシステム(パッケージ名`make-you-chic-ui`)をWEB UIの部品として利用する際の手順をまとめたものです。
 
 > **本リポジトリの位置づけ**: 本プロジェクトは検証・サンプル用のプロトタイプです(`docs/requirements.md`参照)。本番プロジェクトへの移植を前提としており、npm registryへの発行は行っていません。ライセンスはリポジトリ直下の`LICENSE`(Apache License 2.0)に従います。
 
 ## 1. インストール・セットアップ
 
+### 前提となる環境
+
+- **Node.js**: 22.22.2以上(22系は22.22.2以上、24系は24.15.0以上、または26以上)。本リポジトリで`npm install`・`npm run build`を実行するときに必要です(テスト・lintに使う開発ツールがこのバージョンを要求します)。
+- **React**: 利用側プロジェクトに`react` / `react-dom`の19系が必要です(後述の「必須の依存ライブラリ」を参照)。
+
 npm発行は行っていないため、本リポジトリを利用側プロジェクトの依存として直接参照する形になります。将来npm registryへ発行する場合は、以下のようなコマンドに置き換わります。
 
 ```bash
-npm install <パッケージ名>
+npm install make-you-chic-ui
 ```
 
 **`src/`をコピーする方式は推奨しません**。`dist/`のビルド成果物(ESM/CJS/CSS/型定義一式)を利用側プロジェクトが素通しで消費できるようにするのがこのパッケージ構成の前提であり、`src/`にはテストファイル(`*.test.tsx`)等の非公開ファイルも含まれます。コピーすると、利用側で本リポジトリと同じビルド設定(Vite libraryモード・`vite-plugin-dts`・TypeScript設定)を再構築しない限りコンパイルできず、将来の更新も手動diff/マージが必要になります。
@@ -31,7 +36,7 @@ cd ../..
 npm install ./vendor/make-you-chic-ui/packages/make-you-chic-ui
 ```
 
-以降、`import { Button } from 'make-you-chic-ui'`のように、パッケージ名でそのままimportできます(`<パッケージ名>`はこの`make-you-chic-ui`を指します)。
+以降、`import { Button } from 'make-you-chic-ui'`のように、パッケージ名でそのままimportできます。
 
 **更新時の手順**:
 
@@ -83,8 +88,8 @@ npm install /path/to/make-you-chic-ui-0.0.0.tgz
 アプリケーションのルート(エントリポイント)で、以下の3つのProviderを組み合わせて配置してください。いずれも省略可能です(省略した場合の挙動は各コンポーネントのfail-soft設計により、開発時の警告のみでクラッシュはしません)。
 
 ```tsx
-import { ThemeProvider, ToastProvider, ModalStackProvider } from '<パッケージ名>'
-import '<パッケージ名>/style.css' // ビルド成果物のCSS(トークン・セマンティックトークン)。package.jsonのexportsで公開されたサブパス
+import { ThemeProvider, ToastProvider, ModalStackProvider } from 'make-you-chic-ui'
+import 'make-you-chic-ui/style.css' // ビルド成果物のCSS(トークン・セマンティックトークン)。package.jsonのexportsで公開されたサブパス
 
 function App() {
   return (
@@ -129,7 +134,7 @@ import '@fontsource/noto-serif-jp/japanese-700.css'
 すべてのコンポーネントは単一のバレルエクスポートから利用できます。
 
 ```tsx
-import { Button, FormField, TextInput, Table, AppShell } from '<パッケージ名>'
+import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
 ```
 
 ### Buttonの例
@@ -323,7 +328,7 @@ List View・Detail View・編集Modal・削除確認の組み合わせ方は、�
 `useTheme()`フックで現在のテーマ状態の参照・変更ができます。
 
 ```tsx
-import { useTheme } from '<パッケージ名>'
+import { useTheme } from 'make-you-chic-ui'
 
 function ThemeToggle() {
   const { theme, setTheme, brand, setBrand } = useTheme()
@@ -350,7 +355,22 @@ Button/Badgeのprimaryバリアント、Avatarの頭文字、Alertのdangerバ�
 
 ## 4. スタイルカスタマイズの指針
 
-全コンポーネントは`className`/`style`propsを受け付けます。ただし、以下を推奨します。
+`className`/`style`を受け付けるかどうかと、それが付く要素は、コンポーネントによって異なります。`className`は、各コンポーネントが持つ`mycui-*`クラスに追加されます(置き換えではありません)。
+
+| コンポーネント                                                     | `className`                                             | `style`                   |
+| ------------------------------------------------------------------ | ------------------------------------------------------- | ------------------------- |
+| `Button`                                                           | `<button>`                                              | `<button>`                |
+| `TextInput` / `Textarea` / `Select`                                | `<input>` / `<textarea>` / `<select>`                   | 同左                      |
+| `Checkbox`                                                         | `<input type="checkbox">`                               | `<input type="checkbox">` |
+| `Switch`                                                           | トラックの`<span>`(`mycui-switch-track`)                | `<input>`                 |
+| `Radio`                                                            | 円の`<span>`(`mycui-radio-circle`)                      | `<input type="radio">`    |
+| `FormField` / `RadioGroup` / `Avatar` / `Badge` / `Card` / `Alert` | ルート要素                                              | ルート要素                |
+| `Icon`                                                             | `<svg>`                                                 | `<svg>`                   |
+| `Dropdown`                                                         | 受け付けない(メニュー要素に付ける`menuClassName`を使う) | 受け付けない(`menuStyle`) |
+
+`Modal`・`Tooltip`・`Tabs`・`Table`・`AppShell`・`ThemeProvider`・`ToastProvider`・`ModalStackProvider`は、`className`も`style`も受け付けません。
+
+`className`/`style`を使う場合は、以下を推奨します。
 
 1. **まずは`variant`/`size`等の定義済みpropsを使う**。デザインシステムとしての一貫性が最も保たれます
 2. **レイアウト調整(margin、配置等)には`className`を使う**。トークンベースのCSS変数(`var(--space-*)`等)と組み合わせてください
