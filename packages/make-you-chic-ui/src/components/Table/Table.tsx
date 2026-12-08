@@ -91,7 +91,7 @@ export interface TableProps<T> {
 /**
  * Data grid with single-column sort, externally-paginated data, row
  * selection, drag-to-resize columns, and inline cell editing. See:
- * aidlc-docs/construction/unit6-table/functional-design/.
+ * .obsolete/aidlc-docs/construction/unit6-table/functional-design/.
  */
 export function Table<T>({
   columns,

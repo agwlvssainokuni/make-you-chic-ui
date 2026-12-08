@@ -87,7 +87,7 @@ export interface ThemeProviderProps {
  * Owns the theme4-axis state (theme/brand/fontFamily/fontSize), persists it
  * to localStorage, reflects it onto <html> data-* attributes, and keeps
  * multiple tabs in sync via the `storage` event. See:
- * aidlc-docs/construction/unit1-foundation/functional-design/business-logic-model.md
+ * .obsolete/aidlc-docs/construction/unit1-foundation/functional-design/business-logic-model.md
  */
 export function ThemeProvider({ children }: ThemeProviderProps): React.JSX.Element {
   const [state, setState] = useState<ThemeState>(readInitialState)

@@ -2,7 +2,7 @@
 
 このガイドは、他プロジェクト(MasterMeister等)でこのデザインシステムをWEB UIの部品として利用する際の手順をまとめたものです。
 
-> **本リポジトリの位置づけ**: 本プロジェクトは検証・サンプル用のプロトタイプです(`aidlc-docs/inception/requirements/requirements.md`参照)。本番プロジェクトへの移植を前提としており、npm registryへの発行は行っていません。ライセンスはリポジトリ直下の`LICENSE`(Apache License 2.0)に従います。
+> **本リポジトリの位置づけ**: 本プロジェクトは検証・サンプル用のプロトタイプです(`.obsolete/aidlc-docs/inception/requirements/requirements.md`参照)。本番プロジェクトへの移植を前提としており、npm registryへの発行は行っていません。ライセンスはリポジトリ直下の`LICENSE`(Apache License 2.0)に従います。
 
 ## 1. インストール・セットアップ
 
@@ -358,7 +358,7 @@ Button/Badgeのprimaryバリアント、Avatarの頭文字、Alertのdangerバ�
 
 ### 画面レイアウトの実装方針
 
-複数要素の並び(flex/grid)を伴う画面固有のレイアウトについて、本デザインシステムは汎用レイアウトコンポーネント(`<Stack>`/`<Grid>`等)を意図的に提供しません。理由や具体的な書き方は[`.claude/skills/layout-css/SKILL.md`](../.claude/skills/layout-css/SKILL.md)にAI Coding Agent向けSkillとしてまとめてあります。利用側プロジェクトでAI(Claude Code等)にレイアウト実装を任せる場合は、このディレクトリを利用側プロジェクトの`.claude/skills/`にコピーしてください(Skillはプロジェクトスコープのため、自動的には共有されません)。
+複数要素の並び(flex/grid)を伴う画面固有のレイアウトについて、本デザインシステムは汎用レイアウトコンポーネント(`<Stack>`/`<Grid>`等)を意図的に提供しません。理由や具体的な書き方は[`.obsolete/.claude/skills/layout-css/SKILL.md`](../.obsolete/.claude/skills/layout-css/SKILL.md)にAI Coding Agent向けSkillとしてまとめてあります。利用側プロジェクトでAI(Claude Code等)にレイアウト実装を任せる場合は、このディレクトリを利用側プロジェクトの`.claude/skills/`にコピーしてください(Skillはプロジェクトスコープのため、自動的には共有されません)。
 
 ## 5. Node.js不要のHTML版デモ / サンプルアプリケーション
 
