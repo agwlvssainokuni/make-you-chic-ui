@@ -473,36 +473,131 @@ const headingRef = useRef<HTMLHeadingElement>(null)
 
 `ModalStackProvider`(「必須のセットアップ」を参照)は、開いている`Modal`を重なり順に管理し、最前面の`Modal`の外側(アプリ本体と、下にある`Modal`)に`inert`を付けます。フォーカスを閉じ込め、Escapeキーを受け付けるのは、最前面の`Modal`だけです。`ModalStackProvider`を置かない場合、各`Modal`は常に最前面として振る舞い、背景への`inert`は付きません(警告は出ません)。`Modal`を1つずつしか開かないアプリでは省略できます。
 
-### Tableの例
+### Tabs
 
-`data`propには**現在ページの行のみ**を渡してください(大量データ・サーバーサイドページネーションに対応するため、ページの切り出しは呼び出し側で行う方式を採用しています)。
+タブの見出しと内容を配列(`items`)で受け取って描画します。
+
+| prop                 | 型                        | 既定 | 説明                                                     |
+| -------------------- | ------------------------- | ---- | -------------------------------------------------------- |
+| `items`              | `TabItem[]`               | 必須 | タブ。`TabItem`は`{ label: string; content: ReactNode }` |
+| `activeIndex`        | `number`                  | —    | 指定すると制御コンポーネント                             |
+| `defaultActiveIndex` | `number`                  | `0`  | 非制御のときの初期値                                     |
+| `onChange`           | `(index: number) => void` | —    | 選ばれたタブの位置を通知します                           |
+| `aria-label`         | `string`                  | —    | タブの並び(`role="tablist"`)の読み上げ名                 |
 
 ```tsx
-<Table
-  columns={[
-    { key: 'name', header: '名前', sortable: true },
-    { key: 'email', header: 'メールアドレス' },
+<Tabs
+  aria-label="ユーザー情報"
+  items={[
+    { label: '基本情報', content: <BasicInfo user={user} /> },
+    { label: 'アクセス権限', content: <Permissions user={user} /> },
   ]}
-  data={currentPageRows}
-  totalCount={totalRowCount}
-  getRowId={(row) => row.id}
-  page={page}
-  pageSize={pageSize}
-  onPageChange={setPage}
 />
 ```
 
-### AppShellの例
+キーボードでは、左右の矢印キー・Home・Endでタブを移動し、移動と同時にそのタブを選びます。選ばれているタブだけがTabキーで止まる位置になります。
 
-`AppShell`はアプリケーション全体を包む最上位のレイアウトです。全画面は`children`(Contentスロット)に描画します。
+### Dropdown
+
+ボタン等を押したときに開くメニューです。
+
+| prop            | 型                               | 既定             | 説明                                        |
+| --------------- | -------------------------------- | ---------------- | ------------------------------------------- |
+| `trigger`       | `ReactElement`                   | 必須             | メニューを開く要素(1つだけ)                 |
+| `items`         | `MenuItem[]`                     | 必須             | メニューの項目                              |
+| `placement`     | `'bottom-start' \| 'bottom-end'` | `'bottom-start'` | 開く位置(きっかけの要素の左端/右端に揃える) |
+| `menuClassName` | `string`                         | —                | メニュー要素に追加するクラス                |
+| `menuStyle`     | `CSSProperties`                  | —                | メニュー要素に追加するスタイル              |
+
+`MenuItem`の各項目は次のとおりです。
+
+| フィールド    | 型                                                         | 説明                                                                 |
+| ------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
+| `label`       | `string`(必須)                                             | 項目名。Reactのkeyにも使うため、メニューの中で重ならないようにします |
+| `href`        | `string`                                                   | 指定すると、項目を`<a href>`で描画します                             |
+| `onClick`     | `(event: React.MouseEvent \| React.KeyboardEvent) => void` | 項目を選んだときの処理                                               |
+| `disabled`    | `boolean`                                                  | 押せない項目にします                                                 |
+| `description` | `string`                                                   | 項目名の下に表示する説明文                                           |
+
+```tsx
+<Dropdown
+  trigger={
+    <Button variant="secondary" size="sm">
+      操作
+    </Button>
+  }
+  placement="bottom-end"
+  items={[
+    { label: '編集', onClick: openEditModal },
+    { label: '管理者の印を外す', disabled: true, description: '自分自身の印は外せません' },
+    { label: 'ロックを解除', onClick: openResetDialog },
+  ]}
+/>
+```
+
+- **押せない項目と説明文**: `disabled`の項目は、選んでも何も起きません(`aria-disabled="true"`)。ただし矢印キーでのフォーカス移動の対象には残ります(WAI-ARIAのメニューのパターンに従っています)。`description`は項目名の下に表示され、`aria-describedby`で項目に結ばれます。押せない理由を書くのに使えます。
+- **リンクの項目**: `href`を指定した項目は`<a href>`で描画され、選ぶと実際にそのURLへ移動します。react-router等でアプリの中で画面を切り替えたい場合は、`onClick`の中で`event.preventDefault()`を呼んで移動を止め、ルーターで遷移してください。`disabled`のリンクの項目には`href`が付きません。
+
+  ```tsx
+  const navigate = useNavigate()
+  const items: MenuItem[] = [
+    {
+      label: 'プロフィール',
+      href: '/profile',
+      onClick: (event) => {
+        event.preventDefault()
+        navigate('/profile')
+      },
+    },
+  ]
+  ```
+
+- **キーボード操作**: メニューを開くと先頭の項目にフォーカスします。下・上の矢印キーで前後の項目へ(端では反対の端へ)、Home・Endで先頭・末尾の項目へ移動し、Enterキー(ボタンの項目はSpaceキーも)で選びます。項目を選ぶか、Escapeキーを押すと、メニューを閉じてきっかけの要素にフォーカスを戻します。メニューの外をクリックしたときも閉じます。
+- **`trigger`の要素**: `Dropdown`は`trigger`の要素に`ref`・`onClick`・`aria-haspopup`・`aria-expanded`を付けます。`trigger`の要素に付けた`onClick`と`ref`は置き換えられます。
+- **メニューの幅**: メニュー要素(`.mycui-dropdown-menu`)は既定で、画面の幅から左右`var(--space-4)`ずつを引いた値を`max-width`とし、項目名が長い場合は折り返します。開く位置は、画面の下からはみ出す場合は上に切り替え、それでもはみ出す場合は画面内へ詰めて表示するため、375px幅の狭い画面でも横スクロールは発生しません。既定の余白・上限を変えたい場合は`menuClassName`/`menuStyle`でメニュー要素に直接スタイルを足せます(アプリ側で内部のクラス名に頼った上書きをする必要はありません)。
+
+  ```tsx
+  <Dropdown
+    trigger={
+      <Button variant="secondary" size="sm">
+        作業ロール
+      </Button>
+    }
+    items={roleItems}
+    menuStyle={{ maxWidth: 320 }}
+  />
+  ```
+
+### AppShell
+
+`AppShell`はアプリケーション全体を包む最上位のレイアウトで、Sidebar・Topbar・コンテンツ領域(`<main>`)を束ねます。全画面は`children`(Contentスロット)に描画します。Sidebar・Topbarを単独で使うことはできません。
+
+| prop                  | 型                           | 既定 | 説明                                                                  |
+| --------------------- | ---------------------------- | ---- | --------------------------------------------------------------------- |
+| `navItems`            | `AppShellNavItem[]`          | —    | Sidebarの平らなメニュー。`navSections`を指定すると使われません        |
+| `navSections`         | `SidebarNavSection[]`        | —    | Sidebarの見出し付きN階層メニュー                                      |
+| `navExpandedIds`      | `Set<string>`                | —    | 展開している項目のid(`navSections`のみ)。指定すると制御コンポーネント |
+| `onNavExpandedChange` | `(ids: Set<string>) => void` | —    | 展開状態の変化を通知します                                            |
+| `navLabels`           | `Partial<SidebarLabels>`     | —    | SidebarのUI文言の上書き                                               |
+| `user`                | `AppShellUser`               | —    | Topbarの右端に表示する利用者。`{ name: string; avatarSrc?: string }`  |
+| `userMenuItems`       | `MenuItem[]`                 | —    | 利用者のAvatarを押したときのメニュー。省略すると表示だけのAvatar      |
+| `logo`                | `ReactNode`                  | —    | Topbarの左端(折り畳みボタンの左)                                      |
+| `topbarStart`         | `ReactNode`                  | —    | Topbarの左寄せ領域(折り畳みボタンの右)                                |
+| `topbarEnd`           | `ReactNode`                  | —    | Topbarの右寄せ領域(ユーザーメニューの手前)                            |
+| `topbarLabels`        | `Partial<TopbarLabels>`      | —    | TopbarのUI文言の上書き                                                |
+| `children`            | `ReactNode`                  | 必須 | コンテンツ領域に描画する画面                                          |
 
 ```tsx
 <AppShell
-  navItems={[{ label: 'ダッシュボード', icon: 'menu', href: '/dashboard' }]}
+  navItems={[
+    { label: 'ダッシュボード', icon: 'home', href: '/dashboard' },
+    { label: 'ユーザー管理', icon: 'users', href: '/users' },
+  ]}
   user={{ name: currentUser.name, avatarSrc: currentUser.avatarUrl }}
   userMenuItems={[{ label: 'ログアウト', onClick: handleLogout }]}
+  logo={<img src="/logo.svg" alt="サービス名" height={24} />}
   topbarEnd={
-    <Button variant="ghost" onClick={openNotifications}>
+    <Button variant="ghost" aria-label="お知らせ" onClick={openNotifications}>
       <Icon name="bell" />
     </Button>
   }
@@ -512,6 +607,55 @@ const headingRef = useRef<HTMLHeadingElement>(null)
 ```
 
 > **注記**: `AppShell`は通知アイコン等の既製品は持ちません(FR1)。ただし`logo`(Topbar左端、折り畳みボタンの左。未指定なら何も描画されず従来の見た目のまま)/`topbarStart`(Topbar左寄せ領域、折り畳みボタンの右)/`topbarEnd`(Topbar右寄せ領域、ユーザーメニューの手前)の3つの拡張ポイントに任意の`ReactNode`を渡せます。通知アイコン等が必要な場合は、`Badge`/`Icon`/`Button`を組み合わせて`topbarEnd`に渡してください。
+
+`AppShellNavItem`(`navItems`の項目)は`{ label: string; icon?: IconName; href: string; onClick?: (event: React.MouseEvent) => void }`です。
+
+#### ルーターとの連携(`onClick`)
+
+Sidebarの項目は`<a href>`で描画されるため、そのままではブラウザが画面全体を読み込み直します。react-router等でアプリの中で画面を切り替える場合は、項目の`onClick`で`event.preventDefault()`を呼んで移動を止め、ルーターで遷移してください。`href`は残しておくと、新しいタブで開く操作やリンク先の表示がそのまま使えます。`packages/sample-app/src/App.tsx`の`AppShellLayout`が実装例です。
+
+```tsx
+function AppShellLayout() {
+  const navigate = useNavigate()
+
+  function go(path: string) {
+    return (event: React.MouseEvent) => {
+      event.preventDefault()
+      navigate(path)
+    }
+  }
+
+  return (
+    <AppShell
+      navItems={[
+        { label: 'カタログ', icon: 'list', href: '/catalog', onClick: go('/catalog') },
+        { label: 'ユーザー管理', icon: 'user', href: '/users', onClick: go('/users') },
+      ]}
+    >
+      <Outlet />
+    </AppShell>
+  )
+}
+```
+
+`navSections`の項目(`SidebarNavItem`)の`onClick`も同じように使えます。
+
+#### Sidebarの折り畳みと`useAppShell`
+
+Topbarの左のボタンでSidebarを畳むと、アイコンだけの細い表示になります。折り畳みの状態は`localStorage`のキー`design-system-appshell-collapsed`に`'true'`/`'false'`で保存され、次に開いたときも引き継がれます(`localStorage`が使えない環境では保存せずに動きます)。
+
+`useAppShell()`を使うと、`AppShell`の`children`の中から折り畳みの状態を読み書きできます。戻り値は`{ collapsed: boolean; toggleCollapsed: () => void; setCollapsed: (value: boolean) => void }`です。`AppShell`の外で呼んだ場合は、`collapsed: false`と、何もしない関数を返します(警告は出ません)。
+
+```tsx
+function FocusModeButton() {
+  const { collapsed, setCollapsed } = useAppShell()
+  return (
+    <Button variant="secondary" onClick={() => setCollapsed(!collapsed)}>
+      {collapsed ? 'メニューを表示' : '作業に集中する'}
+    </Button>
+  )
+}
+```
 
 #### サイドバーのN階層メニュー(`navSections`)
 
@@ -528,10 +672,19 @@ const headingRef = useRef<HTMLHeadingElement>(null)
           id: 'users',
           label: '利用者の管理',
           icon: 'user',
-          current: location.pathname.startsWith('/users'),
           children: [
-            { id: 'users-list', label: '一覧', href: '/users' },
-            { id: 'users-roles', label: 'ロール', href: '/users/roles' },
+            {
+              id: 'users-list',
+              label: '一覧',
+              href: '/users',
+              current: location.pathname === '/users',
+            },
+            {
+              id: 'users-roles',
+              label: 'ロール',
+              href: '/users/roles',
+              current: location.pathname === '/users/roles',
+            },
           ],
         },
       ],
@@ -551,8 +704,10 @@ const headingRef = useRef<HTMLHeadingElement>(null)
 </AppShell>
 ```
 
+- `SidebarNavSection`は`{ id: string; heading?: string; items: SidebarNavItem[] }`です。`heading`を省略すると見出しなしの組になり、`items`が空の組は描画されません。
+- `SidebarNavItem`は`{ id: string; label: string; icon?: IconName; href?: string; onClick?: (event: React.MouseEvent) => void; current?: boolean; children?: SidebarNavItem[] }`です。
 - 各項目の`id`は`expandedIds`・Reactキーに使う安定識別子です(`href`は無くてもよいため必須)。深さの上限は設けていません。
-- `current`は呼び出し側(ルーティング)が都度渡します。`aria-current="page"`に加え、色以外の表現(太字・左線)でも示されます。
+- `current`は呼び出し側(ルーティング)が、現在のページに当たる項目に都度渡します。`aria-current="page"`に加え、色以外の表現(太字・左線)でも示されます。印が付くのは`href`のある項目です。
 - `href`の無い項目(「移れないまとまり」)は押せない文字として表示され、開閉ボタンだけが操作できます。
 - `navExpandedIds`/`onNavExpandedChange`を省略すると、展開状態は内部で管理されます(画面遷移をまたいで保持したい場合や、現在地の祖先を自動展開したい場合は制御してください)。
 - 畳んだ状態(アイコンのみ)では第1階層のアイコンだけが表示され、まとまりを選ぶとサイドバーが開いてそのまとまりが展開されます。畳んだ状態で、現在の項目が子孫にある1段目のまとまりには、開いた状態の`current`と同じ左線の印が付き、アクセシブルネームにも`SidebarLabels.containsCurrent`(既定: `` `${label}(現在のページを含む)` ``)が反映されます。
@@ -584,35 +739,171 @@ const headingRef = useRef<HTMLHeadingElement>(null)
 </Routes>
 ```
 
-### Dropdownの例
+### Table
 
-`MenuItem`の`disabled`で項目を押せない形にでき、`description`で理由等の説明文を項目の下に添えられます(説明文は`aria-describedby`で項目に結ばれます)。`disabled`な項目も矢印キーでのフォーカス移動の対象になります(WAI-ARIA メニューパターン準拠)。
+ページ送り・並べ替え・行選択・セル編集・行の開閉・列幅の調整ができる表です。`Table`は`Table<T>`の形の型引数を持ち、`T`は行のデータの型です。
+
+`data`propには**現在ページの行のみ**を渡してください(大量データ・サーバーサイドページネーションに対応するため、ページの切り出しは呼び出し側で行う方式を採用しています)。並べ替えも同じく、`Table`は並べ替えの状態を通知するだけで、行を並べ替えるのは呼び出し側です。
 
 ```tsx
-<Dropdown
-  trigger={
-    <Button variant="secondary" size="sm">
-      操作
-    </Button>
-  }
-  items={[
-    { label: '管理者の印を外す', disabled: true, description: '自分自身の印は外せません' },
-    { label: 'ロックを解除', onClick: openResetDialog },
+<Table
+  aria-label="ユーザー一覧"
+  columns={[
+    { key: 'name', header: '名前', sortable: true },
+    { key: 'email', header: 'メールアドレス' },
   ]}
+  data={currentPageRows}
+  totalCount={totalRowCount}
+  getRowId={(row) => row.id}
+  page={page}
+  pageSize={pageSize}
+  onPageChange={setPage}
 />
 ```
 
-一覧(`.mycui-dropdown-menu`)は既定で画面の幅から左右`var(--space-4)`ずつを引いた値を`max-width`とし、項目名が長い場合は折り返します。位置の計算(`computeFloatingPosition`、`Tooltip`と共通)も、反対側へのフリップ後になお画面からはみ出す場合は画面内へ詰め直すため、375px幅の狭い画面でも横スクロールは発生しません。既定の余白・上限を変えたい場合は`menuClassName`/`menuStyle`で一覧の要素に直接スタイルを足せます(アプリ側で内部のクラス名に頼った上書きをする必要はありません)。
+| prop                | 型                                                           | 既定   | 説明                                   |
+| ------------------- | ------------------------------------------------------------ | ------ | -------------------------------------- |
+| `columns`           | `TableColumn<T>[]`                                           | 必須   | 列の定義                               |
+| `data`              | `T[]`                                                        | 必須   | 現在のページの行                       |
+| `totalCount`        | `number`                                                     | 必須   | 全件数(ページ数と件数の表示に使います) |
+| `getRowId`          | `(row: T) => string`                                         | 必須   | 行のid                                 |
+| `page`              | `number`                                                     | 必須   | 現在のページ(1から数えます)            |
+| `pageSize`          | `number`                                                     | 必須   | 1ページの件数                          |
+| `onPageChange`      | `(page: number) => void`                                     | 必須   | 「前へ」「次へ」で呼ばれます           |
+| `sortState`         | `SortState \| null`                                          | `null` | 現在の並べ替えの状態                   |
+| `onSortChange`      | `(state: SortState \| null) => void`                         | —      | 並べ替えの状態の変化を通知します       |
+| `selectedRowIds`    | `Set<string>`                                                | —      | 選択している行のid                     |
+| `onSelectionChange` | `(ids: Set<string>) => void`                                 | —      | 選択の変化を通知します                 |
+| `onCellEdit`        | `(rowId: string, columnKey: string, value: unknown) => void` | —      | セルの編集が確定したときに呼ばれます   |
+| `renderDetail`      | `(row: T) => ReactNode`                                      | —      | 行の下に表示する詳細                   |
+| `expandedRowIds`    | `Set<string>`                                                | —      | 詳細を開いている行のid                 |
+| `onExpandedChange`  | `(ids: Set<string>) => void`                                 | —      | 行の開閉の変化を通知します             |
+| `labels`            | `Partial<TableLabels>`                                       | —      | UI文言の上書き                         |
+| `aria-label`        | `string`                                                     | —      | 表の読み上げ名                         |
+
+`TableColumn<T>`(列の定義)は次のとおりです。
+
+| フィールド      | 型                                               | 既定                | 説明                                     |
+| --------------- | ------------------------------------------------ | ------------------- | ---------------------------------------- |
+| `key`           | `string`                                         | 必須                | 列のキー。既定では`row[key]`を表示します |
+| `header`        | `string`                                         | 必須                | 見出し                                   |
+| `sortable`      | `boolean`                                        | —                   | 見出しを並べ替えのボタンにします         |
+| `width`         | `number`                                         | —                   | 列の初期の幅(px)                         |
+| `render`        | `(row: T) => ReactNode`                          | —                   | セルの描画                               |
+| `editable`      | `boolean`                                        | —                   | セルをクリックして編集できるようにします |
+| `editComponent` | `ComponentType<CellEditComponentProps<unknown>>` | `DefaultCellEditor` | 編集に使う部品                           |
+| `getValue`      | `(row: T) => unknown`                            | `row[key]`          | 編集する値の取り出し方                   |
+
+#### 並べ替え
+
+`sortable: true`の列の見出しを押すと、並べ替えなし → 昇順 → 降順 → 並べ替えなし、の順に切り替わり、新しい状態が`onSortChange`に渡されます。`SortState`は`{ key: string; direction: SortDirection }`、`SortDirection`は`'asc' | 'desc' | null`です。見出しには`aria-sort`と、向きを示すchevronのアイコンが付きます。
 
 ```tsx
-<Dropdown
-  trigger={
-    <Button variant="secondary" size="sm">
-      作業ロール
-    </Button>
-  }
-  items={roleItems}
-  menuStyle={{ maxWidth: 320 }}
+const [sortState, setSortState] = useState<SortState | null>(null)
+
+const sortedRows = useMemo(() => {
+  if (!sortState || !sortState.direction) return allRows
+  const sign = sortState.direction === 'asc' ? 1 : -1
+  const key = sortState.key as keyof User
+  return [...allRows].sort((a, b) => String(a[key]).localeCompare(String(b[key])) * sign)
+}, [allRows, sortState])
+
+<Table
+  columns={columns}
+  data={sortedRows.slice((page - 1) * pageSize, page * pageSize)}
+  totalCount={sortedRows.length}
+  getRowId={(row) => row.id}
+  sortState={sortState}
+  onSortChange={setSortState}
+  page={page}
+  pageSize={pageSize}
+  onPageChange={setPage}
+/>
+```
+
+#### 行の選択
+
+`selectedRowIds`と`onSelectionChange`の両方を渡すと、先頭にチェックボックスの列が付きます。見出しのチェックボックスは**現在のページの行だけ**をまとめて選択・解除します(ほかのページで選んだ行はそのまま残ります)。ページの一部の行だけを選んでいるときは、見出しのチェックボックスが中間の状態(`indeterminate`)になります。
+
+```tsx
+const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set())
+
+<Table
+  {...tableProps}
+  selectedRowIds={selectedRowIds}
+  onSelectionChange={setSelectedRowIds}
+/>
+```
+
+#### セルの編集
+
+列に`editable: true`を指定すると、セルをクリックしてその場で編集できます。確定すると`onCellEdit(rowId, columnKey, value)`が呼ばれるので、呼び出し側でデータを更新してください。
+
+既定の編集部品`DefaultCellEditor`は、文字列用の1行入力です。
+
+- Enterキー、またはフォーカスが外れたとき(別のセルをクリックしたときを含む)に確定し、Escapeキーで取り消します。
+- 日本語入力の変換を確定するEnterキーでは、編集を確定しません。
+- 値は文字列として渡されるので、数値などに変換するのは呼び出し側です。
+
+文字列以外の値を編集する場合は、列の`editComponent`に独自の部品を渡します。部品は`CellEditComponentProps<V>`(`{ value: V; onCommit: (value: V) => void; onCancel: () => void }`)を受け取り、確定のときに`onCommit`、取り消しのときに`onCancel`を呼びます。`getValue`で、行から編集する値を取り出す方法を変えられます。
+
+```tsx
+function RoleEditor({ value, onCommit, onCancel }: CellEditComponentProps<unknown>) {
+  return (
+    <Select
+      autoFocus
+      aria-label="ロール"
+      options={roleOptions}
+      defaultValue={String(value)}
+      onChange={(next) => onCommit(next)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onCancel()
+      }}
+      onBlur={onCancel}
+    />
+  )
+}
+
+const columns: TableColumn<User>[] = [
+  { key: 'name', header: '名前', editable: true },
+  { key: 'role', header: 'ロール', editable: true, editComponent: RoleEditor },
+]
+```
+
+> **注記**: 編集中に別のセルをクリックすると、編集中の部品は、フォーカスが外れたときに自分で確定していなければ、確定しないまま閉じられます。独自の`editComponent`で入力途中の値を残したい場合は、フォーカスが外れたとき(`onBlur`)に`onCommit`を呼んでください。
+
+#### 行の開閉(詳細の表示)
+
+`renderDetail`・`expandedRowIds`・`onExpandedChange`の3つをそろえて渡すと、行の先頭に開閉ボタンの列が付き、開いた行の下に`renderDetail(row)`の内容を表示します。開閉ボタンには`aria-expanded`が付きます。
+
+```tsx
+const [expandedRowIds, setExpandedRowIds] = useState<Set<string>>(new Set())
+
+<Table
+  {...tableProps}
+  renderDetail={(row) => <UserSummary user={row} />}
+  expandedRowIds={expandedRowIds}
+  onExpandedChange={setExpandedRowIds}
+/>
+```
+
+#### 列幅の調整
+
+見出しの右端のつまみをドラッグすると、列の幅を変えられます(最小60px)。幅は`Table`の中で保持します。ドラッグ中は表を再描画せず、ドラッグを終えたときに幅を確定します。列の幅の合計が表示領域を超えた場合は、表が横にスクロールします。
+
+#### 文言の上書き(`labels`)とアクセシビリティ
+
+- `aria-label`で、表の読み上げ名を付けてください(1画面に表が複数ある場合は特に必要です)。
+- ページ送りのボタン・件数の表示・チェックボックスと開閉ボタンの読み上げ文言は、`labels`で上書きできます。キーと既定の文言は「[3. UI文言の上書き](#3-ui文言の上書き)」を参照してください。
+
+```tsx
+<Table
+  {...tableProps}
+  labels={{
+    previousPage: 'Previous',
+    nextPage: 'Next',
+    pageStatus: (page, totalPages, totalCount) => `${page} / ${totalPages} (${totalCount} items)`,
+  }}
 />
 ```
 

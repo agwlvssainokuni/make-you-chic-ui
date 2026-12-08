@@ -53,7 +53,7 @@
 - [x] Step 7: 表示系・フィードバック系の節を書く(FR2.1・FR2.2)
   - 対象は Avatar(`getInitials`)、Badge、Card、Icon、Alert、Toast(`useToast`)、Tooltip、Modal。
   - Modal の `size`・`initialFocusRef`・`closeLabel`・`closeOnBackdropClick`・`role="alertdialog"`、Alert の `dismissLabel` を含める。
-- [ ] Step 8: ナビゲーション・レイアウト系と Table の節を書く(FR2.1・FR2.2・FR2.6)
+- [x] Step 8: ナビゲーション・レイアウト系と Table の節を書く(FR2.1・FR2.2・FR2.6)
   - 対象は Tabs、Dropdown(`href`・`placement`・キーボード操作)、AppShell(`useAppShell`、`onClick` によるルーター連携、折り畳み状態の localStorage キー)、Table。
   - Table には、ソート、行選択、セル編集(`editable` / `editComponent` / `getValue` / `DefaultCellEditor`)、行の開閉、`labels`、列幅の調整、`aria-label` を含める。
 - [ ] Step 9: 横断的な節を書く(FR2.4・FR2.5・FR2.6)
