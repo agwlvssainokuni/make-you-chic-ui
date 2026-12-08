@@ -105,7 +105,7 @@
   - ドキュメント(`README.md`・`docs/`)内の相対リンクが、すべて実在するファイルを指す。
   - `.obsolete` への参照がない。
   - `git diff` で、`packages/*/src` の変更がコメント 2 か所だけであることを確かめる。
-- [ ] Step 19: 記録を整える(トレーサビリティ)
+- [x] Step 19: 記録を整える(トレーサビリティ)
   - `code-summary.md` と `traceability.json` を作る。
 
 ## 要件との対応
