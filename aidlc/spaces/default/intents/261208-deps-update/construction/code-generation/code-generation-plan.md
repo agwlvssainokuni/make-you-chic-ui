@@ -41,7 +41,7 @@
   - @testing-library/jest-dom 8、jsdom 31、stylelint 18、stylelint-config-standard 41 について、破壊的な変更を確認する。
   - 確認する点: 対応する Node の版、マッチャの登録方法と型拡張、削除・変更されたルール。
   - 必要な修正を洗い出し、`code-summary.md` に記録する。
-- [ ] Step 6: 3 つの package.json の宣言範囲を書き換える(FR1.1・FR1.2・FR1.3・FR2.1・FR2.2・FR2.3・FR3.1・FR4.1・FR7.1)
+- [x] Step 6: 3 つの package.json の宣言範囲を書き換える(FR1.1・FR1.2・FR1.3・FR2.1・FR2.2・FR2.3・FR3.1・FR4.1・FR7.1)
   - 範囲内の依存は、`^` の後をそれぞれの最新版にする。作業時点の最新版を `npm view <name> version` で確かめる。
   - jest-dom・jsdom・stylelint・stylelint-config-standard は、新しいメジャー版の最新にする。
   - typescript は `^6.0.3` のまま据え置く。
