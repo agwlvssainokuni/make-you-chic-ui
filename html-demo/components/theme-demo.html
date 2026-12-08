@@ -18,7 +18,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>テーマ機能デモ — 基盤ユニット</title>
+    <title>テーマ機能デモ — make-you-chic-ui</title>
     <link rel="stylesheet" href="../assets/tokens.css" />
     <link rel="stylesheet" href="../assets/semantic.css" />
     <link rel="stylesheet" href="../assets/fonts.css" />
@@ -70,6 +70,34 @@
         border: 1px solid var(--color-border);
         background: var(--color-surface);
       }
+
+      /* Button (primary only; mirrors components/Button/Button.css) */
+      .mycui-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        font-family: var(--font-family-active);
+        font-weight: var(--font-weight-medium);
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        font-size: var(--font-size-md);
+        padding: var(--space-2) var(--space-4);
+      }
+      .mycui-button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-button.variant-primary {
+        background: var(--color-primary);
+        color: var(--color-primary-text);
+      }
+      .mycui-button.variant-primary:hover {
+        background: var(--color-primary-hover);
+        color: var(--color-primary-hover-text);
+      }
     </style>
   </head>
   <body>
@@ -120,6 +148,10 @@
         <p>
           このパネルは選択したテーマ4軸に応じて配色・書体・文字サイズが変化します。別タブでこのページを開いて変更すると、他タブにも同期します。
         </p>
+        <p>
+          primaryボタンの文字色は、ブランドに応じて切り替わります(blue・purpleは白、green・orangeは濃い色)。
+        </p>
+        <button class="mycui-button variant-primary size-md" type="button">保存</button>
       </div>
     </div>
 

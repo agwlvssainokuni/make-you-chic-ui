@@ -13,15 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * Static mirror of src/theme/semantic.css for the Node.js-free HTML demo
- * (FR6). Keep in sync manually whenever the React version's tokens change.
+ * Static mirror of packages/make-you-chic-ui/src/theme/semantic.css for the
+ * Node.js-free HTML demo (FR6). Keep in sync manually whenever the React
+ * version's tokens change (same token names and values; see that file for
+ * the rationale behind each contrast-related token).
  */
+
+/* ---- Brand axis (data-brand): default = blue ---- */
 :root,
 :root[data-brand='blue'] {
   --brand-400: var(--blue-400);
   --brand-500: var(--blue-500);
   --brand-600: var(--blue-600);
   --brand-700: var(--blue-700);
+
+  /* Text on solid --color-primary fills: white for blue/purple, dark for
+     green/orange (WCAG AA). */
+  --color-primary-text: #fff;
+  --color-primary-emphasis-text: var(--brand-700);
+  --color-sidebar-active-border: var(--brand-400);
 }
 
 :root[data-brand='green'] {
@@ -29,6 +39,8 @@
   --brand-500: var(--green-brand-500);
   --brand-600: var(--green-brand-600);
   --brand-700: var(--green-brand-700);
+  --color-primary-text: var(--gray-900);
+  --color-sidebar-active-border: var(--brand-400);
 }
 
 :root[data-brand='purple'] {
@@ -36,6 +48,8 @@
   --brand-500: var(--purple-500);
   --brand-600: var(--purple-600);
   --brand-700: var(--purple-700);
+  --color-primary-text: #fff;
+  --color-sidebar-active-border: var(--brand-400);
 }
 
 :root[data-brand='orange'] {
@@ -43,8 +57,11 @@
   --brand-500: var(--orange-500);
   --brand-600: var(--orange-600);
   --brand-700: var(--orange-700);
+  --color-primary-text: var(--gray-900);
+  --color-sidebar-active-border: var(--brand-400);
 }
 
+/* ---- Theme axis (data-theme): default = light ---- */
 :root {
   --color-primary: var(--brand-500);
   --color-primary-hover: var(--brand-600);
@@ -52,6 +69,7 @@
   --color-danger: var(--red-500);
   --color-danger-hover: var(--red-600);
   --color-success: var(--green-600);
+  --color-success-text: var(--gray-900);
   --color-warning: var(--orange-500);
   --color-text: var(--gray-700);
   --color-text-muted: var(--gray-500);
@@ -63,6 +81,12 @@
   --color-bg: #fafafa;
   --color-sidebar-bg: var(--gray-900);
   --color-sidebar-text: var(--gray-100);
+  --color-sidebar-active-bg: color-mix(in srgb, #fff 14%, var(--color-sidebar-bg));
+  --color-sidebar-text-muted: color-mix(
+    in srgb,
+    var(--color-sidebar-text) 60%,
+    var(--color-sidebar-bg)
+  );
   --color-overlay: rgb(0 0 0 / 40%);
   --color-tooltip-bg: var(--gray-900);
   --color-tooltip-text: #fff;
@@ -71,6 +95,10 @@
   --color-warning-subtle-bg: #fef3c7;
   --color-warning-subtle-text: #92400e;
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--brand-500) 40%, transparent);
+  --color-primary-subtle-text: var(--brand-700);
+  --color-danger-subtle-text: var(--red-600);
+  --color-danger-text: var(--color-danger);
+  --color-primary-hover-text: #fff;
 }
 
 :root[data-theme='dark'] {
@@ -89,8 +117,13 @@
   --color-warning-subtle-text: var(--gray-100);
   --color-tooltip-bg: var(--gray-100);
   --color-tooltip-text: var(--gray-900);
+  --color-primary-subtle-text: var(--brand-400);
+  --color-primary-emphasis-text: var(--brand-400);
+  --color-danger-subtle-text: var(--red-400);
+  --color-danger-text: var(--red-400);
 }
 
+/* ---- Font family axis (data-font-family): default = sans ---- */
 :root,
 :root[data-font-family='sans'] {
   --font-family-active: var(--font-family-sans-raw);
@@ -100,6 +133,7 @@
   --font-family-active: var(--font-family-serif-raw);
 }
 
+/* ---- Font size axis (data-font-size): default = md ---- */
 :root,
 :root[data-font-size='md'] {
   --font-scale: 1;
@@ -120,6 +154,7 @@
   --font-size-xl: calc(var(--font-size-xl-base) * var(--font-scale));
 }
 
+/* ---- Layout tokens (not axis-dependent) ---- */
 :root {
   --sidebar-width: 220px;
   --sidebar-width-collapsed: 64px;

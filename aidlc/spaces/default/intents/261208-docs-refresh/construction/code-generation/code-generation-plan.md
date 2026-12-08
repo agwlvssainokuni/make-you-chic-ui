@@ -75,7 +75,7 @@
 
 ### HTML 版デモ(FR4)
 
-- [ ] Step 12: 色トークンと名称を直す(FR4.1・FR4.9)
+- [x] Step 12: 色トークンと名称を直す(FR4.1・FR4.9)
   - `html-demo/assets/semantic.css` に、不足している 10 個のトークンを、React 版の `semantic.css` と同じ値で加える。
   - primary ボタンなどの直書きの色(`#fff`)をトークンに置き換える。
   - 全ページのタイトルと見出しを `make-you-chic-ui` に変える。
