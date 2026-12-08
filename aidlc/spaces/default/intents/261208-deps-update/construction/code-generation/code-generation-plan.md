@@ -27,7 +27,7 @@
 
 ### 設定の整理
 
-- [ ] Step 3: lint・format の除外設定を整理する(FR6.1・FR6.2・FR6.3)
+- [x] Step 3: lint・format の除外設定を整理する(FR6.1・FR6.2・FR6.3)
   - `.prettierignore`: `.claude/`・`aidlc/`・`.obsolete/` を追加する。移動済みで存在しない `CLAUDE.md`・`.aidlc-rule-details/` の行と、その説明コメントを整理する。
   - `eslint.config.js`: `ignores` に `.claude`・`aidlc`・`.obsolete` を追加する。
   - `.oxlintrc.json`: `ignorePatterns` に `.claude`・`aidlc`・`.obsolete` を追加する。
