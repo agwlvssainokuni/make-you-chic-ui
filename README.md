@@ -2,7 +2,7 @@
 
 他プロジェクト(MasterMeister等)でWEB UIの部品として再利用できる、React + TypeScript製のデザインシステムです。
 
-> **本リポジトリの位置づけ**: 検証・サンプル用のプロトタイプです。将来的な本番リポジトリへの移植を前提としており、npm registryへの発行は行っていません。他プロジェクトへの組み込み手順は[docs/integration-guide.md](docs/integration-guide.md)を参照してください。詳しい要件は[.obsolete/aidlc-docs/inception/requirements/requirements.md](.obsolete/aidlc-docs/inception/requirements/requirements.md)にまとまっています。
+> **本リポジトリの位置づけ**: 検証・サンプル用のプロトタイプです。将来的な本番リポジトリへの移植を前提としており、npm registryへの発行は行っていません。他プロジェクトへの組み込み手順は[docs/integration-guide.md](docs/integration-guide.md)を参照してください。詳しい要件は[docs/requirements.md](docs/requirements.md)にまとまっています。
 
 ## 特徴
 
@@ -33,9 +33,8 @@ packages/
       pages/            コンポーネントカタログ・画面パターン操作フロー・テーマ設定の各ページ
       screen-patterns/  List/Detail View等の画面パターン参考実装
 html-demo/             Node.js不要のHTML+CSS静的デモ(配布パッケージには含まれない)
-docs/                  組み込みガイド等のドキュメント
+docs/                  要件・組み込みガイド・利用側向けSkill等のドキュメント
 aidlc/                  AI-DLCワークフローの記録(要件・設計・監査ログ・コード知識ベース)
-.obsolete/             旧AI-DLCワークフローの成果物(当初の要件・設計を含む、参照用)
 ```
 
 ## セットアップ

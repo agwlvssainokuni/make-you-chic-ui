@@ -2,7 +2,7 @@
 
 このガイドは、他プロジェクト(MasterMeister等)でこのデザインシステムをWEB UIの部品として利用する際の手順をまとめたものです。
 
-> **本リポジトリの位置づけ**: 本プロジェクトは検証・サンプル用のプロトタイプです(`.obsolete/aidlc-docs/inception/requirements/requirements.md`参照)。本番プロジェクトへの移植を前提としており、npm registryへの発行は行っていません。ライセンスはリポジトリ直下の`LICENSE`(Apache License 2.0)に従います。
+> **本リポジトリの位置づけ**: 本プロジェクトは検証・サンプル用のプロトタイプです(`docs/requirements.md`参照)。本番プロジェクトへの移植を前提としており、npm registryへの発行は行っていません。ライセンスはリポジトリ直下の`LICENSE`(Apache License 2.0)に従います。
 
 ## 1. インストール・セットアップ
 
@@ -126,7 +126,7 @@ import '@fontsource/noto-serif-jp/japanese-700.css'
 
 ## 2. コンポーネントのimportと基本的な使い方
 
-すべてのコンポーネントは単一のバレルエクスポートから利用できます(Application Design Question 9 = A)。
+すべてのコンポーネントは単一のバレルエクスポートから利用できます。
 
 ```tsx
 import { Button, FormField, TextInput, Table, AppShell } from '<パッケージ名>'
@@ -150,7 +150,7 @@ import { Button, FormField, TextInput, Table, AppShell } from '<パッケージ�
 
 ### Tableの例
 
-`data`propには**現在ページの行のみ**を渡してください(Unit 6 Functional Design Question 2 = B: 大量データ・サーバーサイドページネーション対応のため、外部スライス方式を採用しています)。
+`data`propには**現在ページの行のみ**を渡してください(大量データ・サーバーサイドページネーションに対応するため、ページの切り出しは呼び出し側で行う方式を採用しています)。
 
 ```tsx
 <Table
@@ -186,7 +186,7 @@ import { Button, FormField, TextInput, Table, AppShell } from '<パッケージ�
 </AppShell>
 ```
 
-> **注記**: `AppShell`は通知アイコン等の既製品は持ちません(Unit 5 Functional Designで廃止)。ただし`logo`(Topbar左端、折り畳みボタンの左。未指定なら何も描画されず従来の見た目のまま)/`topbarStart`(Topbar左寄せ領域、折り畳みボタンの右)/`topbarEnd`(Topbar右寄せ領域、ユーザーメニューの手前)の3つの拡張ポイントに任意の`ReactNode`を渡せます。通知アイコン等が必要な場合は、`Badge`/`Icon`/`Button`を組み合わせて`topbarEnd`に渡してください。
+> **注記**: `AppShell`は通知アイコン等の既製品は持ちません(FR1)。ただし`logo`(Topbar左端、折り畳みボタンの左。未指定なら何も描画されず従来の見た目のまま)/`topbarStart`(Topbar左寄せ領域、折り畳みボタンの右)/`topbarEnd`(Topbar右寄せ領域、ユーザーメニューの手前)の3つの拡張ポイントに任意の`ReactNode`を渡せます。通知アイコン等が必要な場合は、`Badge`/`Icon`/`Button`を組み合わせて`topbarEnd`に渡してください。
 
 #### サイドバーのN階層メニュー(`navSections`)
 
@@ -350,7 +350,7 @@ Button/Badgeのprimaryバリアント、Avatarの頭文字、Alertのdangerバ�
 
 ## 4. スタイルカスタマイズの指針
 
-全コンポーネントは`className`/`style`propsを受け付けます(Application Design Question 7 = A)。ただし、以下を推奨します。
+全コンポーネントは`className`/`style`propsを受け付けます。ただし、以下を推奨します。
 
 1. **まずは`variant`/`size`等の定義済みpropsを使う**。デザインシステムとしての一貫性が最も保たれます
 2. **レイアウト調整(margin、配置等)には`className`を使う**。トークンベースのCSS変数(`var(--space-*)`等)と組み合わせてください
@@ -358,7 +358,7 @@ Button/Badgeのprimaryバリアント、Avatarの頭文字、Alertのdangerバ�
 
 ### 画面レイアウトの実装方針
 
-複数要素の並び(flex/grid)を伴う画面固有のレイアウトについて、本デザインシステムは汎用レイアウトコンポーネント(`<Stack>`/`<Grid>`等)を意図的に提供しません。理由や具体的な書き方は[`.obsolete/.claude/skills/layout-css/SKILL.md`](../.obsolete/.claude/skills/layout-css/SKILL.md)にAI Coding Agent向けSkillとしてまとめてあります。利用側プロジェクトでAI(Claude Code等)にレイアウト実装を任せる場合は、このディレクトリを利用側プロジェクトの`.claude/skills/`にコピーしてください(Skillはプロジェクトスコープのため、自動的には共有されません)。
+複数要素の並び(flex/grid)を伴う画面固有のレイアウトについて、本デザインシステムは汎用レイアウトコンポーネント(`<Stack>`/`<Grid>`等)を意図的に提供しません。理由や具体的な書き方は[`docs/skills/layout-css/SKILL.md`](skills/layout-css/SKILL.md)にAI Coding Agent向けSkillとしてまとめてあります。利用側プロジェクトでAI(Claude Code等)にレイアウト実装を任せる場合は、`docs/skills/layout-css/`ディレクトリを利用側プロジェクトの`.claude/skills/`にコピーしてください(Skillはプロジェクトスコープのため、自動的には共有されません)。
 
 ## 5. Node.js不要のHTML版デモ / サンプルアプリケーション
 
