@@ -86,8 +86,12 @@ export interface ThemeProviderProps {
 /**
  * Owns the theme4-axis state (theme/brand/fontFamily/fontSize), persists it
  * to localStorage, reflects it onto <html> data-* attributes, and keeps
- * multiple tabs in sync via the `storage` event. See:
- * .obsolete/aidlc-docs/construction/unit1-foundation/functional-design/business-logic-model.md
+ * multiple tabs in sync via the `storage` event (FR3 in docs/requirements.md).
+ *
+ * Initial value per axis: the persisted localStorage value if any; otherwise
+ * `prefers-color-scheme` for the theme axis and a fixed default for the
+ * others. Changes received from another tab update state and <html> only and
+ * are not written back to localStorage, so tabs cannot ping-pong.
  */
 export function ThemeProvider({ children }: ThemeProviderProps): React.JSX.Element {
   const [state, setState] = useState<ThemeState>(readInitialState)

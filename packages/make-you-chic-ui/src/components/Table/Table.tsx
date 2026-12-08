@@ -90,8 +90,18 @@ export interface TableProps<T> {
 
 /**
  * Data grid with single-column sort, externally-paginated data, row
- * selection, drag-to-resize columns, and inline cell editing. See:
- * .obsolete/aidlc-docs/construction/unit6-table/functional-design/.
+ * selection, drag-to-resize columns, and inline cell editing (FR1 in
+ * docs/requirements.md).
+ *
+ * - Sorting cycles none -> asc -> desc -> none on one column at a time; the
+ *   Table only reports the new state via `onSortChange`, and the caller
+ *   supplies the sorted rows.
+ * - `data` holds the current page's rows only; the caller slices or fetches
+ *   pages on `onPageChange` (server-side pagination friendly).
+ * - Column widths are written to the DOM while dragging and committed to
+ *   state on mouseup, so dragging does not re-render the Table.
+ * - Inline edit: Enter, blur, or clicking another editable cell commits via
+ *   `onCellEdit`; Escape cancels without calling it.
  */
 export function Table<T>({
   columns,
