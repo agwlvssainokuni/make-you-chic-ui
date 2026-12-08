@@ -53,7 +53,7 @@ const VARIANT_ICON: Record<ToastVariant, IconName> = {
 
 let idCounter = 0
 
-/** Manages the Toast queue and renders it via a portal (business-logic-model.md). */
+/** Manages the Toast queue and renders it via a portal. */
 export function ToastProvider({ children }: { children: ReactNode }): React.JSX.Element {
   const [items, setItems] = useState<ToastItem[]>([])
   const timers = useRef(

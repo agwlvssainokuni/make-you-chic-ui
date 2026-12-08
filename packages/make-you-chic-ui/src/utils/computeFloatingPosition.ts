@@ -15,10 +15,9 @@
  */
 
 /**
- * Shared by Tooltip (Unit 4) and Dropdown (Unit 5): anchors a floating
+ * Shared by Tooltip and Dropdown: anchors a floating
  * element (viewport-fixed) relative to a trigger element, with a one-step
- * collision flip when the computed box would overflow the viewport
- * (Unit 4 Functional Design Question 5 = B).
+ * collision flip when the computed box would overflow the viewport.
  */
 export type FloatingPlacement = 'top' | 'bottom' | 'left' | 'right' | 'bottom-start' | 'bottom-end'
 

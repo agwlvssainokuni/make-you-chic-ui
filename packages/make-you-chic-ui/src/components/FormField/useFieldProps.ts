@@ -26,8 +26,7 @@ export interface FieldA11yProps {
  * Shared by TextInput/Textarea/Select/Checkbox/Switch/RadioGroup: returns
  * id/aria-describedby/aria-invalid, either sourced from the enclosing
  * <FormField> (Context) or, when used standalone, generated locally via
- * useId() with no aria-describedby/aria-invalid (Functional Design
- * Question 1 = A).
+ * useId() with no aria-describedby/aria-invalid.
  */
 export function useFieldProps(): FieldA11yProps {
   const ctx = useContext(FormFieldContext)

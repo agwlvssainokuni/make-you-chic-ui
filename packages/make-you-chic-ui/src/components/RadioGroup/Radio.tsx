@@ -27,8 +27,7 @@ export interface RadioProps extends Omit<
 
 /**
  * Internal single-radio primitive used by RadioGroup. Also exported for the
- * rare case of a single radio used directly inside <FormField>
- * (Application Design: components.md).
+ * rare case of a single radio used directly inside <FormField>.
  */
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   { label, lang, checked, onChange, disabled, className, ...rest },

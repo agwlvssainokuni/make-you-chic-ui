@@ -52,9 +52,8 @@ export interface DropdownProps {
 }
 
 /**
- * Data-driven menu (Application Design Question 1 = B) with click-to-toggle
- * opening and full WAI-ARIA menu keyboard support (Functional Design
- * Question 2 = A, Question 3 = A).
+ * Data-driven menu with click-to-toggle opening and full WAI-ARIA menu
+ * keyboard support.
  */
 export function Dropdown({
   trigger,

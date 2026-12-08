@@ -48,7 +48,7 @@ export interface ModalProps {
 /**
  * Dialog rendered via a portal into document.body, with focus trapping and
  * background inert-ing coordinated through ModalStackContext (supports
- * multiple stacked Modals; see Functional Design Question 2 = A).
+ * multiple stacked Modals).
  */
 export function Modal({
   open,

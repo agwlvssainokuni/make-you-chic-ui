@@ -120,7 +120,7 @@ const tableColumns: TableColumn<CatalogRow>[] = [
 /**
  * Component catalog: representative variations of every published
  * component, for live visual/behavioral verification of the React library
- * (Unit 9 — complements the HTML demo pages, which NFR3 already covers).
+ * (complements the HTML demo pages, which NFR3 already covers).
  */
 export function CatalogPage(): React.JSX.Element {
   const navigate = useNavigate()

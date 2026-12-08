@@ -50,7 +50,7 @@ export interface TopbarProps {
 }
 
 /**
- * Internal to AppShell — not part of the public API (requirements.md FR1:
+ * Internal to AppShell — not part of the public API (FR1:
  * Sidebar/Topbar are not standalone components). No breadcrumbs, per FR1.
  */
 export function Topbar({

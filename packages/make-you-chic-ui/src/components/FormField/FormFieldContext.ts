@@ -30,7 +30,6 @@ export interface FormFieldContextValue {
  * Provided by <FormField>; consumed by TextInput/Textarea/Select/Checkbox/
  * Switch/RadioGroup so they can automatically wire id/aria-describedby/
  * aria-invalid. Components used outside of <FormField> see `null` here and
- * fall back to generating their own id (fail-soft, see Functional Design
- * Question 1 = A).
+ * fall back to generating their own id (fail-soft).
  */
 export const FormFieldContext = createContext<FormFieldContextValue | null>(null)

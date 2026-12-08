@@ -13,8 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * Single barrel export (Application Design Question 9 = A). New components
- * generated in later units are added here as they are built.
+ * Single barrel export. New components are added here as they are built.
  */
 
 // Theme
@@ -33,7 +32,7 @@ export type {
 export { Icon } from './components/Icon'
 export type { IconProps, IconName } from './components/Icon'
 
-// Basic input components (Unit 2)
+// Basic input components
 export { Button } from './components/Button'
 export type { ButtonProps } from './components/Button'
 export { FormField } from './components/FormField'
@@ -51,7 +50,7 @@ export type { SwitchProps } from './components/Switch'
 export { RadioGroup, Radio } from './components/RadioGroup'
 export type { RadioGroupProps, RadioGroupOption, RadioProps } from './components/RadioGroup'
 
-// Static display components (Unit 3)
+// Static display components
 export { Avatar, getInitials } from './components/Avatar'
 export type { AvatarProps } from './components/Avatar'
 export { Badge } from './components/Badge'
@@ -59,7 +58,7 @@ export type { BadgeProps } from './components/Badge'
 export { Card } from './components/Card'
 export type { CardProps } from './components/Card'
 
-// Feedback components (Unit 4)
+// Feedback components
 export { Modal, ModalStackProvider } from './components/Modal'
 export type { ModalProps } from './components/Modal'
 export { ToastProvider, useToast } from './components/Toast'
@@ -74,7 +73,7 @@ export type { AlertProps, AlertVariant, AlertAction } from './components/Alert'
 export { Tooltip } from './components/Tooltip'
 export type { TooltipProps, TooltipPlacement } from './components/Tooltip'
 
-// Navigation / layout components (Unit 5)
+// Navigation / layout components
 export { Tabs } from './components/Tabs'
 export type { TabsProps, TabItem } from './components/Tabs'
 export { Dropdown } from './components/Dropdown'
@@ -90,7 +89,7 @@ export type {
   TopbarLabels,
 } from './components/AppShell'
 
-// Table (Unit 6)
+// Table
 export { Table, DefaultCellEditor } from './components/Table'
 export type {
   TableProps,
@@ -102,7 +101,7 @@ export type {
 } from './components/Table'
 
 // Global stylesheets — consuming apps must import these once at the root
-// (see docs/integration-guide.md, produced by Unit 8). Web fonts are not
+// (see docs/integration-guide.md). Web fonts are not
 // bundled here: see docs/integration-guide.md's font setup section — the
 // consuming app imports @fontsource/noto-sans-jp / @fontsource/noto-serif-jp
 // (this package's dependencies) directly.

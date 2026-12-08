@@ -39,8 +39,7 @@ const permissionColumns: TableColumn<TablePermission>[] = [
 
 /**
  * Detail View screen pattern: header (Avatar + name + role) + Tabs, with
- * dangerous actions isolated in their own tab (Functional Design:
- * business-rules.md). Reference implementation only (sample-app/screen-patterns/,
+ * dangerous actions isolated in their own tab. Reference implementation only (sample-app/screen-patterns/,
  * not exported from the package).
  */
 export function DetailView({ user, onDelete }: DetailViewProps): React.JSX.Element {

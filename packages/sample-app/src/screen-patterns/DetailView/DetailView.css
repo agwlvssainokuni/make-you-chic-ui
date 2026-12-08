@@ -15,7 +15,7 @@
  */
 
 /* Description List pattern (FR2) — CSS naming convention only, not a
-   standalone component (see requirements.md / Unit 3 discussion). */
+   standalone component. */
 .description-list {
   display: grid;
   grid-template-columns: 140px 1fr;

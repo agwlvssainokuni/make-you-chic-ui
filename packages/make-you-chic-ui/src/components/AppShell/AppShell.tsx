@@ -65,9 +65,9 @@ function readInitialCollapsed(): boolean {
 /**
  * Top-level layout shell (Sidebar + Topbar + Content) that every screen in
  * a consuming app renders inside of. Owns the Sidebar collapse state,
- * exposed via useAppShell() (see Unit 1 services.md, Unit 5 Functional
- * Design). Sidebar/Topbar are internal-only, not exported (requirements.md
- * FR1). No notification icon (Question 5 = X: discontinued).
+ * exposed via useAppShell(). Sidebar/Topbar are internal-only, not exported
+ * (FR1). No built-in notification icon; consumers add their own via the
+ * extension slots (FR1).
  */
 export function AppShell({
   navItems,

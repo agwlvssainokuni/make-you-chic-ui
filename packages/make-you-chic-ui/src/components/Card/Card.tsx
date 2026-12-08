@@ -18,7 +18,7 @@ import { forwardRef } from 'react'
 
 export type CardProps = React.HTMLAttributes<HTMLDivElement>
 
-/** Simple bordered/padded container for grouping related content (Functional Design Question 4 = A). */
+/** Simple bordered/padded container for grouping related content. */
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   { className, children, ...rest },
   ref,

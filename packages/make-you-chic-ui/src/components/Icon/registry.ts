@@ -40,9 +40,8 @@ import { ViewIconSvg } from './icons/view'
 import { FolderIconSvg } from './icons/folder'
 
 /**
- * Name → SVG component registry (Application Design Question 2 = B).
- * Add new entries here as later units require additional icons
- * (business-rules.md: kebab-case naming).
+ * Name → SVG component registry.
+ * Add new entries here as additional icons are needed (kebab-case naming).
  */
 export const iconRegistry = {
   menu: MenuIconSvg,

@@ -57,7 +57,7 @@ export interface TableColumn<T> {
   sortable?: boolean
   width?: number
   render?: (row: T) => ReactNode
-  /** Enables inline edit for this column (Functional Design Question 5). */
+  /** Enables inline edit for this column. */
   editable?: boolean
   /** Custom edit UI; defaults to a text-only editor when omitted. */
   editComponent?: React.ComponentType<CellEditComponentProps<unknown>>
@@ -67,7 +67,7 @@ export interface TableColumn<T> {
 
 export interface TableProps<T> {
   columns: TableColumn<T>[]
-  /** Current page's rows only (Functional Design Question 2 = B). */
+  /** Current page's rows only. */
   data: T[]
   totalCount: number
   getRowId: (row: T) => string
@@ -264,7 +264,7 @@ export function Table<T>({
     }
   }, [])
 
-  // Excel-like editing (business-rules.md): switching to a new editable
+  // Excel-like editing: switching to a new editable
   // cell relies on the outgoing editor committing itself via blur before
   // this click handler runs (true for DefaultCellEditor). A custom
   // editComponent that does not commit on blur will simply be unmounted

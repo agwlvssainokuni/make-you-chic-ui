@@ -23,8 +23,7 @@ export interface UseControllableStateOptions<T> {
 
 /**
  * Shared Controlled/Uncontrolled implementation for TextInput, Textarea,
- * Select, Checkbox, Switch, and RadioGroup (Application Design Question 2
- * = B; see Unit 2 Functional Design: business-logic-model.md).
+ * Select, Checkbox, Switch, and RadioGroup.
  *
  * - `value` provided (not undefined) -> Controlled: the returned value
  *   always mirrors `value`; `setValue` only calls `onChange`.

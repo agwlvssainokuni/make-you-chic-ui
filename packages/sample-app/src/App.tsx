@@ -56,7 +56,7 @@ function AppShellLayout(): React.JSX.Element {
 }
 
 /**
- * Sample application root (Unit 9, FR9): demonstrates the design system
+ * Sample application root (FR9): demonstrates the design system
  * wired into a real, running app — AppShell as the layout, react-router for
  * SPA navigation between the component catalog, the users list/detail
  * screen-pattern flow, and the theme settings panel. /login sits outside

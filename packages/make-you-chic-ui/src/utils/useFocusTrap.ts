@@ -34,8 +34,7 @@ export interface UseFocusTrapOptions {
 
 /**
  * Traps Tab/Shift+Tab navigation within a container and sets initial focus
- * when activated (Functional Design: business-logic-model.md, Question 1 =
- * B). Does not itself manage a modal stack — see ModalStackContext for
+ * when activated. Does not itself manage a modal stack — see ModalStackContext for
  * multi-modal coordination.
  */
 export function useFocusTrap({

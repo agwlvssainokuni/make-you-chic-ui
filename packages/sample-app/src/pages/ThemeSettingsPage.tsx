@@ -15,7 +15,7 @@
  */
 import { FormField, RadioGroup, useTheme } from 'make-you-chic-ui'
 
-/** Live theme-axis switcher panel, demonstrating useTheme() (Unit 9). */
+/** Live theme-axis switcher panel, demonstrating useTheme(). */
 export function ThemeSettingsPage(): React.JSX.Element {
   const { theme, brand, fontFamily, fontSize, setTheme, setBrand, setFontFamily, setFontSize } =
     useTheme()

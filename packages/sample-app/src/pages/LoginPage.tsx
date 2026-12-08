@@ -22,7 +22,7 @@ import './LoginPage.css'
  * Standalone login screen, deliberately outside AppShell's layout — see
  * App.tsx's AppShellLayout for the react-router "layout route" pattern that
  * keeps this route unwrapped. No real authentication: any non-empty
- * email/password navigates to /catalog (Unit 9 follow-up).
+ * email/password navigates to /catalog.
  */
 export function LoginPage(): React.JSX.Element {
   const navigate = useNavigate()

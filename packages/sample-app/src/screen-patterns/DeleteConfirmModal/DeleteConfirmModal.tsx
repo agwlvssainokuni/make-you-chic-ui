@@ -29,7 +29,7 @@ export interface DeleteConfirmModalProps {
 }
 
 /**
- * Two delete-confirmation flavors (Functional Design Question 4 = A):
+ * Two delete-confirmation flavors:
  * a simple Yes/No dialog for low-risk deletes, and a type-the-name dialog
  * for high-risk deletes.
  */

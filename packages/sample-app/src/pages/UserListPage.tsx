@@ -16,7 +16,7 @@
 import { useNavigate } from 'react-router'
 import { ListView } from '../screen-patterns/ListView/ListView'
 
-/** Wraps ListView with router-based navigation to the detail page (Unit 9). */
+/** Wraps ListView with router-based navigation to the detail page. */
 export function UserListPage(): React.JSX.Element {
   const navigate = useNavigate()
   return (

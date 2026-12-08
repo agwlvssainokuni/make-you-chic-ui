@@ -88,7 +88,7 @@ function containsCurrent(item: SidebarNavItem): boolean {
 }
 
 /**
- * Internal to AppShell — not part of the public API (requirements.md FR1:
+ * Internal to AppShell — not part of the public API (FR1:
  * Sidebar/Topbar are not standalone components).
  */
 export function Sidebar({
@@ -201,7 +201,7 @@ export function Sidebar({
 
     // A collapsed top-level group (with or without its own href): selecting
     // it opens the sidebar and expands the group, rather than navigating
-    // away, so its children become reachable (requirements.md 3.8). When
+    // away, so its children become reachable from the collapsed rail. When
     // the current page is among its (collapsed, hidden) descendants, show
     // the same non-color indicator as an actual current item, since there
     // is otherwise no way to tell from the collapsed rail alone.

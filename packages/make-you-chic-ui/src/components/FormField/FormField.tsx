@@ -35,7 +35,7 @@ export interface FormFieldProps {
 /**
  * Wraps a single form input with a label, helper text, and error message,
  * automatically wiring id/aria-describedby/aria-invalid onto the wrapped
- * input via FormFieldContext (see Functional Design: business-logic-model.md).
+ * input via FormFieldContext.
  */
 export function FormField({
   label,

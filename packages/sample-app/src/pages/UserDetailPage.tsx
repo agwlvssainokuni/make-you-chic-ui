@@ -19,7 +19,7 @@ import { initialSampleUsers } from '../screen-patterns/data/sampleUsers'
 
 /**
  * Looks up the routed :id against the static sample dataset and renders
- * DetailView (Unit 9). Edits made in UserListPage's local state are not
+ * DetailView. Edits made in UserListPage's local state are not
  * reflected here — both pages independently read the same static sample
  * data, which is an accepted limitation for a reference/demo app.
  */

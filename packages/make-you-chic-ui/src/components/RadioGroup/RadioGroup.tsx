@@ -40,7 +40,7 @@ export interface RadioGroupProps {
 }
 
 /**
- * Data-driven radio group (Application Design Question 1 = B): consumers
+ * Data-driven radio group: consumers
  * pass an `options` array rather than composing individual <Radio>
  * children. Internally renders one <Radio> per option, grouped by `name`
  * (native browser arrow-key navigation applies automatically).

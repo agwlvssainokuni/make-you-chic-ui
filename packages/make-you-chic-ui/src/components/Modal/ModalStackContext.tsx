@@ -39,9 +39,9 @@ const ModalStackContext = createContext<ModalStackContextValue | null>(null)
 
 /**
  * Tracks all currently-open <Modal> portal elements so that:
- * - only the topmost Modal traps focus (Functional Design Question 2 = A)
+ * - only the topmost Modal traps focus
  * - every element outside the topmost Modal's portal (the app root AND any
- *   lower Modal portals) gets `inert` applied, per requirements.md FR1
+ *   lower Modal portals) gets `inert` applied, per NFR6
  */
 export function ModalStackProvider({ children }: { children: React.ReactNode }): React.JSX.Element {
   const [entries, setEntries] = useState<ModalStackEntry[]>([])

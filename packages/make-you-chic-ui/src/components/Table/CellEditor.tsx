@@ -24,8 +24,8 @@ export interface CellEditComponentProps<V> {
 
 /**
  * Default inline editor used when a column is `editable` but does not
- * specify a custom `editComponent` (business-rules.md: text-only, caller
- * converts on commit).
+ * specify a custom `editComponent` (text-only; the caller converts the
+ * value on commit).
  */
 export function DefaultCellEditor({
   value,

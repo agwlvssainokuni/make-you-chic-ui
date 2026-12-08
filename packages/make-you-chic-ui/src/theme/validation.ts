@@ -15,7 +15,7 @@
  */
 import type { ThemeAxis, ThemeState } from './types'
 
-/** Valid values per theme axis (requirements: business-rules.md). */
+/** Valid values per theme axis (FR3). */
 export const THEME_VALID_VALUES: { [K in ThemeAxis]: ReadonlyArray<ThemeState[K]> } = {
   theme: ['light', 'dark'],
   brand: ['blue', 'green', 'purple', 'orange'],
@@ -23,7 +23,7 @@ export const THEME_VALID_VALUES: { [K in ThemeAxis]: ReadonlyArray<ThemeState[K]
   fontSize: ['sm', 'md', 'lg'],
 }
 
-/** Default value per axis when no persisted value exists (business-rules.md). */
+/** Default value per axis when no persisted value exists. */
 export const THEME_DEFAULTS: ThemeState = {
   theme: 'light',
   brand: 'blue',
@@ -34,7 +34,7 @@ export const THEME_DEFAULTS: ThemeState = {
 /**
  * Validates that `value` is one of the allowed values for `axis`.
  * Shared by both write-time (setters) and read-time (initial load from
- * localStorage) validation, per NFR Design decision.
+ * localStorage) validation.
  */
 export function isValidThemeValue<K extends ThemeAxis>(
   axis: K,

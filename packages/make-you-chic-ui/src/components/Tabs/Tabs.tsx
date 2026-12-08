@@ -31,9 +31,8 @@ export interface TabsProps {
 }
 
 /**
- * Data-driven tabs (Application Design Question 1 = B) with automatic
- * activation on arrow-key navigation and roving tabindex (Functional
- * Design Question 1 = A).
+ * Data-driven tabs with automatic activation on arrow-key navigation and
+ * roving tabindex.
  */
 export function Tabs({
   items,

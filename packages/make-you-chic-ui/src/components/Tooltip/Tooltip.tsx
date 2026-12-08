@@ -46,7 +46,7 @@ const SHOW_DELAY_MS = 300
 /**
  * Wraps a single trigger element with hover/focus-activated tooltip
  * content, positioned via manual viewport-relative calculation with a
- * one-step collision flip (Functional Design Question 5 = B).
+ * one-step collision flip.
  */
 export function Tooltip({ content, children, placement = 'top' }: TooltipProps): React.JSX.Element {
   const id = useId()

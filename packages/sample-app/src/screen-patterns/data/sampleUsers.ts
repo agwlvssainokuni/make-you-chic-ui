@@ -28,7 +28,7 @@ export interface SampleUser {
   tablePermissions: TablePermission[]
 }
 
-/** Mock data for sample-app/screen-patterns/ only — not part of the published package (Question 2 = A). */
+/** Mock data for sample-app/screen-patterns/ only — not part of the published package. */
 export const initialSampleUsers: SampleUser[] = [
   {
     id: '1',

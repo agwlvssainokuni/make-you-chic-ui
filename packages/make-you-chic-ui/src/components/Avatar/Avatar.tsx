@@ -27,7 +27,7 @@ export interface AvatarProps {
   style?: React.CSSProperties
 }
 
-/** Computes up to 2 uppercase initials from the first two words of `name` (business-rules.md). */
+/** Computes up to 2 uppercase initials from the first two words of `name`. */
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean)
   return words

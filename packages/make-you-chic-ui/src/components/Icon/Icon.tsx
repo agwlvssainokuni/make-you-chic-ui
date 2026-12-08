@@ -33,7 +33,7 @@ export interface IconProps {
 
 /**
  * Renders a bundled SVG icon by name. Unknown names render nothing and log
- * a dev-only warning (fail-soft, see Functional Design Question 3 = A).
+ * a dev-only warning (fail-soft).
  */
 export function Icon({
   name,

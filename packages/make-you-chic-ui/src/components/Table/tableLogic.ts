@@ -22,8 +22,8 @@ export interface SortState {
 }
 
 /**
- * 3-stage sort toggle: none -> asc -> desc -> none (business-rules.md).
- * Table does not sort the data itself (Question 2 = B); this only computes
+ * 3-stage sort toggle: none -> asc -> desc -> none.
+ * Table does not sort the data itself; this only computes
  * the next sort *state* to report via onSortChange.
  */
 export function nextSortState(current: SortState | null, clickedKey: string): SortState | null {
@@ -36,7 +36,7 @@ export function nextSortState(current: SortState | null, clickedKey: string): So
   return null
 }
 
-/** Total pages for external (server-side) pagination (Question 2 = B). */
+/** Total pages for external (server-side) pagination. */
 export function computeTotalPages(totalCount: number, pageSize: number): number {
   if (pageSize <= 0) return 1
   return Math.max(1, Math.ceil(totalCount / pageSize))

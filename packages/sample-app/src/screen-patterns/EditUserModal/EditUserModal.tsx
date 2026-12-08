@@ -43,7 +43,7 @@ function resolveInitialValues(mode: 'create' | 'edit', user?: SampleUser): EditU
   return { name: '', email: '', role: 'member' }
 }
 
-/** New-user / edit-user form, sharing one Modal (Functional Design: business-rules.md). */
+/** New-user / edit-user form, sharing one Modal. */
 export function EditUserModal({
   mode,
   user,

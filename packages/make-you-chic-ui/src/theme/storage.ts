@@ -18,8 +18,8 @@ import type { ThemeAxis } from './types'
 /**
  * localStorage key per theme axis. Kept as separate keys (rather than one
  * combined JSON blob) so that `storage` events can be resolved to a single
- * axis without re-parsing/diffing a combined payload (see NFR Design:
- * multi-tab sync, business-rules.md).
+ * axis without re-parsing/diffing a combined payload (used for multi-tab
+ * sync).
  */
 export const THEME_STORAGE_KEYS: Record<ThemeAxis, string> = {
   theme: 'design-system-theme',

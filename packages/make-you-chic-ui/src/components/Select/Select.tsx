@@ -35,7 +35,7 @@ export interface SelectProps extends Omit<
 }
 
 /**
- * Native <select>-based dropdown (Functional Design Question 2 = A). A
+ * Native <select>-based dropdown. A
  * custom chevron icon is overlaid; the browser's own dropdown list and
  * keyboard/touch handling are used as-is.
  */

@@ -36,15 +36,15 @@ const ROLE_FILTER_OPTIONS = [
 const PAGE_SIZE = 3
 
 export interface ListViewProps {
-  /** When provided, shows a "詳細" action per row that calls back with the row (Unit 9: List → Detail navigation). */
+  /** When provided, shows a "詳細" action per row that calls back with the row (List → Detail navigation). */
   onViewUser?: (user: SampleUser) => void
 }
 
 /**
  * List View screen pattern: filter bar + bulk-action bar (selection-only)
- * + Table + pagination (Functional Design: business-rules.md).
- * Reference implementation only — not exported from the package (Unit 5
- * decision: sample-app/screen-patterns/ is not part of the published API).
+ * + Table + pagination.
+ * Reference implementation only — not exported from the package
+ * (sample-app/screen-patterns/ is not part of the published API).
  */
 export function ListView({ onViewUser }: ListViewProps = {}): React.JSX.Element {
   const [users, setUsers] = useState<SampleUser[]>(initialSampleUsers)
