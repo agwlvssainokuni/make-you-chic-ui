@@ -75,25 +75,107 @@
         font-size: var(--font-size-sm);
         padding: var(--space-1) var(--space-3);
       }
+      /* Icon (mirrors components/Icon/Icon.css; stroke settings set here
+         instead of on each SVG shape, see components/icon-demo.html) */
+      .mycui-icon {
+        display: inline-block;
+        flex-shrink: 0;
+        color: currentcolor;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Table (mirrors components/Table/Table.css, the parts used here;
+         same as components/table-demo.html) */
       .mycui-table-wrapper {
         overflow-x: auto;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);
       }
       .mycui-table {
-        width: 100%;
+        width: auto;
+        min-width: 100%;
         border-collapse: collapse;
+        font-family: var(--font-family-active);
         font-size: var(--font-size-sm);
       }
       .mycui-table th,
       .mycui-table td {
+        box-sizing: border-box;
         padding: var(--space-2) var(--space-3);
         text-align: left;
         border-bottom: 1px solid var(--color-border);
       }
       .mycui-table th {
+        position: relative;
         background: var(--color-surface-hover);
         font-weight: var(--font-weight-semibold);
+        color: var(--color-text);
+        white-space: nowrap;
+        user-select: none;
+      }
+      .mycui-table-th-sortable {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        background: none;
+        border: none;
+        font: inherit;
+        font-weight: inherit;
+        color: inherit;
+        padding: 0;
+      }
+      .mycui-table-th-sortable:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-table-sort-icon-inactive {
+        visibility: hidden;
+      }
+      .mycui-table-resize-handle {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        cursor: col-resize;
+      }
+      .mycui-table-row:hover {
+        background: var(--color-surface-hover);
+      }
+
+      /* Checkbox (mirrors components/Checkbox/Checkbox.css) */
+      .mycui-checkbox-box {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-input-bg);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mycui-checkbox-input {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        cursor: inherit;
+      }
+      .mycui-checkbox-box:has(.mycui-checkbox-input:checked) {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+      }
+      .mycui-checkbox-box:has(.mycui-checkbox-input:focus-visible) {
+        box-shadow: var(--focus-ring);
       }
       .mycui-badge {
         display: inline-flex;
@@ -144,10 +226,39 @@
         <table class="mycui-table" aria-label="ユーザー一覧">
           <thead>
             <tr>
-              <th><input type="checkbox" id="select-all" aria-label="全ての行を選択" /></th>
-              <th>名前</th>
-              <th>メールアドレス</th>
-              <th>役割</th>
+              <th style="width: 40px">
+                <span class="mycui-checkbox-box">
+                  <input
+                    type="checkbox"
+                    class="mycui-checkbox-input"
+                    id="select-all"
+                    aria-label="全ての行を選択"
+                  />
+                </span>
+              </th>
+              <th aria-sort="none">
+                <button type="button" class="mycui-table-th-sortable" id="sort-name">
+                  名前
+                  <svg
+                    class="mycui-icon mycui-table-sort-icon-inactive"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <span class="mycui-table-resize-handle" role="presentation"></span>
+              </th>
+              <th>
+                メールアドレス
+                <span class="mycui-table-resize-handle" role="presentation"></span>
+              </th>
+              <th>
+                役割
+                <span class="mycui-table-resize-handle" role="presentation"></span>
+              </th>
             </tr>
           </thead>
           <tbody id="table-body"></tbody>
@@ -162,6 +273,43 @@
         { id: '3', name: '佐藤 次郎', email: 'sato@example.com', role: 'member' },
       ]
       var selected = new Set()
+      var sortDirection = null // null | 'asc' | 'desc' (name column only)
+      var visibleIds = []
+      var CHECK_ICON =
+        '<svg class="mycui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path d="M5 13l4 4L19 7" /></svg>'
+
+      function renderSortHeader() {
+        var button = document.getElementById('sort-name')
+        var th = button.closest('th')
+        th.setAttribute(
+          'aria-sort',
+          sortDirection === 'asc' ? 'ascending' : sortDirection === 'desc' ? 'descending' : 'none',
+        )
+        var svg = button.querySelector('svg')
+        svg.classList.toggle('mycui-table-sort-icon-inactive', !sortDirection)
+        svg
+          .querySelector('path')
+          .setAttribute('d', sortDirection === 'asc' ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6')
+      }
+
+      function renderSelectAll() {
+        var allSelected =
+          visibleIds.length > 0 &&
+          visibleIds.every(function (id) {
+            return selected.has(id)
+          })
+        var someSelected = visibleIds.some(function (id) {
+          return selected.has(id)
+        })
+        var selectAll = document.getElementById('select-all')
+        selectAll.checked = allSelected
+        selectAll.indeterminate = !allSelected && someSelected
+        var box = selectAll.parentElement
+        var icon = box.querySelector('svg')
+        if (icon) icon.remove()
+        if (allSelected) box.insertAdjacentHTML('beforeend', CHECK_ICON)
+      }
 
       function render() {
         var searchText = document.getElementById('search-input').value
@@ -172,19 +320,32 @@
           var matchesRole = !roleFilter || u.role === roleFilter
           return matchesText && matchesRole
         })
+        if (sortDirection) {
+          filtered.sort(function (a, b) {
+            return a.name.localeCompare(b.name)
+          })
+          if (sortDirection === 'desc') filtered.reverse()
+        }
+        visibleIds = filtered.map(function (u) {
+          return u.id
+        })
 
         var tbody = document.getElementById('table-body')
         tbody.innerHTML = ''
         filtered.forEach(function (u) {
           var tr = document.createElement('tr')
+          tr.className = 'mycui-table-row'
           var roleLabel = u.role === 'admin' ? '管理者' : '一般ユーザー'
           var roleVariant = u.role === 'admin' ? 'primary' : 'secondary'
+          var isSelected = selected.has(u.id)
           tr.innerHTML =
-            '<td><input type="checkbox" data-id="' +
+            '<td><span class="mycui-checkbox-box"><input type="checkbox" class="mycui-checkbox-input" data-id="' +
             u.id +
             '" aria-label="この行を選択" ' +
-            (selected.has(u.id) ? 'checked' : '') +
-            '></td>' +
+            (isSelected ? 'checked' : '') +
+            '>' +
+            (isSelected ? CHECK_ICON : '') +
+            '</span></td>' +
             '<td>' +
             u.name +
             '</td>' +
@@ -203,9 +364,13 @@
           cb.addEventListener('change', function () {
             if (cb.checked) selected.add(cb.getAttribute('data-id'))
             else selected.delete(cb.getAttribute('data-id'))
+            render()
             updateBulkBar()
           })
         })
+
+        renderSortHeader()
+        renderSelectAll()
       }
 
       function updateBulkBar() {
@@ -220,13 +385,21 @@
 
       document.getElementById('search-input').addEventListener('input', render)
       document.getElementById('role-filter').addEventListener('change', render)
-      document.getElementById('select-all').addEventListener('change', function (e) {
-        users.forEach(function (u) {
-          if (e.target.checked) selected.add(u.id)
-          else selected.delete(u.id)
+      // Like the React Table, select-all toggles only the rows currently shown.
+      document.getElementById('select-all').addEventListener('change', function () {
+        var allSelected = visibleIds.every(function (id) {
+          return selected.has(id)
+        })
+        visibleIds.forEach(function (id) {
+          if (allSelected) selected.delete(id)
+          else selected.add(id)
         })
         render()
         updateBulkBar()
+      })
+      document.getElementById('sort-name').addEventListener('click', function () {
+        sortDirection = sortDirection === null ? 'asc' : sortDirection === 'asc' ? 'desc' : null
+        render()
       })
 
       render()

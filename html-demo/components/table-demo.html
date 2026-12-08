@@ -24,33 +24,58 @@
     <link rel="stylesheet" href="../assets/fonts.css" />
     <style>
       .demo-wrap {
-        max-width: 720px;
+        max-width: 760px;
         margin: var(--space-6) auto;
         padding: 0 var(--space-4);
       }
+
+      /* Icon (mirrors components/Icon/Icon.css; stroke settings set here
+         instead of on each SVG shape, see icon-demo.html) */
+      .mycui-icon {
+        display: inline-block;
+        flex-shrink: 0;
+        color: currentcolor;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Table (mirrors components/Table/Table.css) */
       .mycui-table-wrapper {
         overflow-x: auto;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);
       }
       .mycui-table {
-        width: 100%;
+        width: auto;
+        min-width: 100%;
         border-collapse: collapse;
+        font-family: var(--font-family-active);
         font-size: var(--font-size-sm);
       }
       .mycui-table th,
       .mycui-table td {
+        box-sizing: border-box;
         padding: var(--space-2) var(--space-3);
         text-align: left;
         border-bottom: 1px solid var(--color-border);
       }
       .mycui-table th {
+        position: relative;
         background: var(--color-surface-hover);
         font-weight: var(--font-weight-semibold);
+        color: var(--color-text);
+        white-space: nowrap;
         user-select: none;
       }
       .mycui-table-th-sortable {
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
         background: none;
         border: none;
         font: inherit;
@@ -58,15 +83,76 @@
         color: inherit;
         padding: 0;
       }
+      .mycui-table-th-sortable:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-table-sort-icon-inactive {
+        visibility: hidden;
+      }
       .mycui-table-resize-handle {
-        position: relative;
-        display: inline-block;
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
         width: 6px;
         cursor: col-resize;
-        margin-left: var(--space-2);
+      }
+      .mycui-table-row:hover {
+        background: var(--color-surface-hover);
       }
       .mycui-table-cell-editable {
         cursor: text;
+      }
+      .mycui-table-cell-editing {
+        padding: 0;
+      }
+      .mycui-table-cell-editor {
+        display: contents;
+      }
+      .mycui-table-cell-editor .mycui-text-input {
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 0;
+        padding: var(--space-2) var(--space-3);
+        font-family: var(--font-family-active);
+        font-size: var(--font-size-sm);
+        color: var(--color-text);
+        background: transparent;
+      }
+      .mycui-table-cell-editor .mycui-text-input:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-table-visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      .mycui-table-expand-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        padding: var(--space-1);
+        cursor: pointer;
+        color: inherit;
+      }
+      .mycui-table-expand-toggle:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      .mycui-table-detail-row td {
+        background: var(--color-surface-hover);
       }
       .mycui-table-pagination {
         display: flex;
@@ -76,17 +162,73 @@
         padding: var(--space-3);
         border-top: 1px solid var(--color-border);
       }
-      .mycui-button {
+      .mycui-table-pagination-status {
         font-size: var(--font-size-sm);
-        padding: var(--space-1) var(--space-3);
-        border-radius: var(--radius-md);
+        color: var(--color-text-muted);
+        margin-right: var(--space-2);
+      }
+
+      /* Checkbox (mirrors components/Checkbox/Checkbox.css) */
+      .mycui-checkbox-box {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
         border: 1px solid var(--color-border);
-        background: var(--color-surface);
+        border-radius: var(--radius-sm);
+        background: var(--color-input-bg);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mycui-checkbox-input {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        cursor: inherit;
+      }
+      .mycui-checkbox-box:has(.mycui-checkbox-input:checked) {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+      }
+      .mycui-checkbox-box:has(.mycui-checkbox-input:focus-visible) {
+        box-shadow: var(--focus-ring);
+      }
+
+      /* Button (mirrors components/Button/Button.css, secondary/sm only) */
+      .mycui-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        font-family: var(--font-family-active);
+        font-weight: var(--font-weight-medium);
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
         cursor: pointer;
+        white-space: nowrap;
+      }
+      .mycui-button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
       }
       .mycui-button:disabled {
-        opacity: 0.5;
         cursor: not-allowed;
+        opacity: 0.6;
+      }
+      .mycui-button.size-sm {
+        font-size: var(--font-size-sm);
+        padding: var(--space-1) var(--space-3);
+      }
+      .mycui-button.variant-secondary {
+        background: var(--color-surface);
+        color: var(--color-text);
+        border-color: var(--color-border);
+      }
+      .mycui-button.variant-secondary:hover:not(:disabled) {
+        background: var(--color-surface-hover);
       }
     </style>
   </head>
@@ -95,50 +237,107 @@
       <h1 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold)">
         Table デモ
       </h1>
-      <p>ヘッダークリックでソート、セルクリックでインライン編集(名前列)ができます。</p>
+      <p>
+        見出しの「名前」「役割」を押すと並べ替え(なし → 昇順 →
+        降順)、先頭のチェックボックスで行の選択(見出しは現在のページの全選択)、2列目のボタンで行の詳細の開閉、名前のセルを押すとその場で編集ができます。見出しの右端には、列幅を調整するつまみ(カーソルが変わる部分)があります。
+      </p>
+      <p id="selection-status" style="color: var(--color-text-muted)"></p>
 
       <div class="mycui-table-wrapper">
-        <table class="mycui-table" id="demo-table" aria-label="ユーザー一覧">
+        <table class="mycui-table" aria-label="ユーザー一覧">
           <thead>
             <tr>
-              <th>
-                <button class="mycui-table-th-sortable" data-sort-key="name">
-                  名前 <span id="sort-indicator"></span>
-                </button>
+              <th style="width: 40px">
+                <span class="mycui-checkbox-box">
+                  <input
+                    type="checkbox"
+                    class="mycui-checkbox-input"
+                    id="select-all"
+                    aria-label="全ての行を選択"
+                  />
+                </span>
               </th>
-              <th>役割</th>
+              <th style="width: 40px">
+                <span class="mycui-table-visually-hidden">詳細</span>
+              </th>
+              <th aria-sort="none" data-column="name">
+                <button type="button" class="mycui-table-th-sortable" data-sort-key="name">
+                  名前
+                  <svg
+                    class="mycui-icon mycui-table-sort-icon-inactive"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <span class="mycui-table-resize-handle" role="presentation"></span>
+              </th>
+              <th aria-sort="none" data-column="role">
+                <button type="button" class="mycui-table-th-sortable" data-sort-key="role">
+                  役割
+                  <svg
+                    class="mycui-icon mycui-table-sort-icon-inactive"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <span class="mycui-table-resize-handle" role="presentation"></span>
+              </th>
+              <th>
+                メールアドレス
+                <span class="mycui-table-resize-handle" role="presentation"></span>
+              </th>
             </tr>
           </thead>
           <tbody id="demo-tbody"></tbody>
         </table>
-      </div>
-      <div class="mycui-table-pagination">
-        <span id="page-status"></span>
-        <button class="mycui-button" id="prev-page" type="button">前へ</button>
-        <button class="mycui-button" id="next-page" type="button">次へ</button>
+        <div class="mycui-table-pagination">
+          <span class="mycui-table-pagination-status" id="page-status"></span>
+          <button class="mycui-button variant-secondary size-sm" id="prev-page" type="button">
+            前へ
+          </button>
+          <button class="mycui-button variant-secondary size-sm" id="next-page" type="button">
+            次へ
+          </button>
+        </div>
       </div>
     </div>
 
     <script>
-      // Vanilla JS port of the pure logic in src/components/Table/tableLogic.ts
+      // Vanilla JS port of the pure logic in src/components/Table/tableLogic.ts,
+      // kept to what the demo needs (sort, selection, row detail, inline edit).
+      var CHEVRON_DOWN = 'M6 9l6 6 6-6'
+      var CHEVRON_UP = 'M6 15l6-6 6 6'
+      var SVG_NS = 'http://www.w3.org/2000/svg'
       var allRows = [
-        { id: '1', name: '山田 太郎', role: '管理者' },
-        { id: '2', name: '鈴木 花子', role: '一般ユーザー' },
-        { id: '3', name: '佐藤 次郎', role: '一般ユーザー' },
+        { id: '1', name: '山田 太郎', role: '管理者', email: 'yamada@example.com' },
+        { id: '2', name: '鈴木 花子', role: '一般ユーザー', email: 'suzuki@example.com' },
+        { id: '3', name: '佐藤 次郎', role: '一般ユーザー', email: 'sato@example.com' },
+        { id: '4', name: '高橋 美咲', role: '管理者', email: 'takahashi@example.com' },
+        { id: '5', name: '伊藤 健', role: '一般ユーザー', email: 'ito@example.com' },
       ]
-      var pageSize = 2
+      var pageSize = 3
       var page = 1
       var sortState = null // { key, direction }
+      var selected = new Set()
+      var expanded = new Set()
+      var editingRowId = null
 
       function nextSortState(current, clickedKey) {
         if (!current || current.key !== clickedKey) return { key: clickedKey, direction: 'asc' }
         if (current.direction === 'asc') return { key: clickedKey, direction: 'desc' }
         return null
       }
-      function computeTotalPages(totalCount, pageSize) {
-        return Math.max(1, Math.ceil(totalCount / pageSize))
+      function computeTotalPages(totalCount, size) {
+        return Math.max(1, Math.ceil(totalCount / size))
       }
-
       function getSortedRows() {
         if (!sortState) return allRows
         var sorted = allRows.slice().sort(function (a, b) {
@@ -148,58 +347,198 @@
         return sorted
       }
 
+      function createIcon(d, size) {
+        var svg = document.createElementNS(SVG_NS, 'svg')
+        svg.setAttribute('class', 'mycui-icon')
+        svg.setAttribute('width', String(size))
+        svg.setAttribute('height', String(size))
+        svg.setAttribute('viewBox', '0 0 24 24')
+        svg.setAttribute('aria-hidden', 'true')
+        var path = document.createElementNS(SVG_NS, 'path')
+        path.setAttribute('d', d)
+        svg.appendChild(path)
+        return svg
+      }
+
+      function createCheckbox(checked, label, onChange) {
+        var box = document.createElement('span')
+        box.className = 'mycui-checkbox-box'
+        var input = document.createElement('input')
+        input.type = 'checkbox'
+        input.className = 'mycui-checkbox-input'
+        input.checked = checked
+        input.setAttribute('aria-label', label)
+        input.addEventListener('change', onChange)
+        box.appendChild(input)
+        if (checked) box.appendChild(createIcon('M5 13l4 4L19 7', 14))
+        return box
+      }
+
+      function renderHeader(pageRowIds) {
+        document.querySelectorAll('[data-sort-key]').forEach(function (button) {
+          var key = button.getAttribute('data-sort-key')
+          var active = sortState && sortState.key === key
+          var th = button.closest('th')
+          th.setAttribute(
+            'aria-sort',
+            active ? (sortState.direction === 'asc' ? 'ascending' : 'descending') : 'none',
+          )
+          var svg = button.querySelector('svg')
+          svg
+            .querySelector('path')
+            .setAttribute('d', active && sortState.direction === 'asc' ? CHEVRON_UP : CHEVRON_DOWN)
+          svg.classList.toggle('mycui-table-sort-icon-inactive', !active)
+        })
+
+        var allOnPage =
+          pageRowIds.length > 0 &&
+          pageRowIds.every(function (id) {
+            return selected.has(id)
+          })
+        var someOnPage = pageRowIds.some(function (id) {
+          return selected.has(id)
+        })
+        var selectAll = document.getElementById('select-all')
+        selectAll.checked = allOnPage
+        selectAll.indeterminate = !allOnPage && someOnPage
+        var box = selectAll.parentElement
+        var existingIcon = box.querySelector('svg')
+        if (existingIcon) existingIcon.remove()
+        if (allOnPage) box.appendChild(createIcon('M5 13l4 4L19 7', 14))
+      }
+
       function render() {
         var sorted = getSortedRows()
         var totalPages = computeTotalPages(sorted.length, pageSize)
         var start = (page - 1) * pageSize
         var pageRows = sorted.slice(start, start + pageSize)
+        var pageRowIds = pageRows.map(function (row) {
+          return row.id
+        })
 
         var tbody = document.getElementById('demo-tbody')
         tbody.innerHTML = ''
         pageRows.forEach(function (row) {
           var tr = document.createElement('tr')
+          tr.className = 'mycui-table-row'
+
+          var selectTd = document.createElement('td')
+          selectTd.appendChild(
+            createCheckbox(selected.has(row.id), 'この行を選択', function () {
+              if (selected.has(row.id)) selected.delete(row.id)
+              else selected.add(row.id)
+              render()
+            }),
+          )
+          tr.appendChild(selectTd)
+
+          var isExpanded = expanded.has(row.id)
+          var expandTd = document.createElement('td')
+          var expandButton = document.createElement('button')
+          expandButton.type = 'button'
+          expandButton.className = 'mycui-table-expand-toggle'
+          expandButton.setAttribute('aria-expanded', String(isExpanded))
+          expandButton.setAttribute('aria-controls', 'table-detail-' + row.id)
+          expandButton.setAttribute('aria-label', '詳細')
+          expandButton.appendChild(createIcon(isExpanded ? CHEVRON_UP : CHEVRON_DOWN, 14))
+          expandButton.addEventListener('click', function () {
+            if (expanded.has(row.id)) expanded.delete(row.id)
+            else expanded.add(row.id)
+            render()
+          })
+          expandTd.appendChild(expandButton)
+          tr.appendChild(expandTd)
+
           var nameTd = document.createElement('td')
-          nameTd.className = 'mycui-table-cell-editable'
-          nameTd.textContent = row.name
-          nameTd.tabIndex = 0
-          nameTd.addEventListener('click', function () {
+          if (editingRowId === row.id) {
+            nameTd.className = 'mycui-table-cell-editable mycui-table-cell-editing'
+            var editor = document.createElement('div')
+            editor.className = 'mycui-table-cell-editor'
             var input = document.createElement('input')
+            input.type = 'text'
+            input.className = 'mycui-text-input'
             input.value = row.name
-            input.style.width = '100%'
-            nameTd.textContent = ''
-            nameTd.appendChild(input)
-            input.focus()
-            function commit() {
-              row.name = input.value
+            var finished = false
+            var finish = function (commit) {
+              if (finished) return
+              finished = true
+              if (commit) row.name = input.value
+              editingRowId = null
               render()
             }
             input.addEventListener('keydown', function (e) {
-              if (e.key === 'Enter') commit()
-              if (e.key === 'Escape') render()
+              if (e.isComposing) return
+              if (e.key === 'Enter') finish(true)
+              if (e.key === 'Escape') finish(false)
             })
-            input.addEventListener('blur', commit)
-          })
+            input.addEventListener('blur', function () {
+              finish(true)
+            })
+            editor.appendChild(input)
+            nameTd.appendChild(editor)
+            setTimeout(function () {
+              input.focus()
+            }, 0)
+          } else {
+            nameTd.className = 'mycui-table-cell-editable'
+            nameTd.textContent = row.name
+            nameTd.addEventListener('click', function () {
+              editingRowId = row.id
+              render()
+            })
+          }
+          tr.appendChild(nameTd)
+
           var roleTd = document.createElement('td')
           roleTd.textContent = row.role
-          tr.appendChild(nameTd)
           tr.appendChild(roleTd)
+          var emailTd = document.createElement('td')
+          emailTd.textContent = row.email
+          tr.appendChild(emailTd)
           tbody.appendChild(tr)
+
+          if (isExpanded) {
+            var detailTr = document.createElement('tr')
+            detailTr.className = 'mycui-table-detail-row'
+            var detailTd = document.createElement('td')
+            detailTd.id = 'table-detail-' + row.id
+            detailTd.colSpan = 5
+            detailTd.textContent =
+              row.name +
+              ' さんの詳細: 役割は「' +
+              row.role +
+              '」、連絡先は ' +
+              row.email +
+              ' です。'
+            detailTr.appendChild(detailTd)
+            tbody.appendChild(detailTr)
+          }
         })
 
+        renderHeader(pageRowIds)
+        document.getElementById('selection-status').textContent =
+          selected.size > 0 ? selected.size + '件選択中' : ''
         document.getElementById('page-status').textContent =
           page + ' / ' + totalPages + 'ページ(全' + sorted.length + '件)'
         document.getElementById('prev-page').disabled = page <= 1
         document.getElementById('next-page').disabled = page >= totalPages
-        document.getElementById('sort-indicator').textContent = sortState
-          ? sortState.direction === 'asc'
-            ? '▲'
-            : '▼'
-          : ''
+        document.getElementById('select-all').onchange = function () {
+          var allOnPage = pageRowIds.every(function (id) {
+            return selected.has(id)
+          })
+          pageRowIds.forEach(function (id) {
+            if (allOnPage) selected.delete(id)
+            else selected.add(id)
+          })
+          render()
+        }
       }
 
-      document.querySelector('[data-sort-key="name"]').addEventListener('click', function (e) {
-        sortState = nextSortState(sortState, e.currentTarget.getAttribute('data-sort-key'))
-        render()
+      document.querySelectorAll('[data-sort-key]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          sortState = nextSortState(sortState, button.getAttribute('data-sort-key'))
+          render()
+        })
       })
       document.getElementById('prev-page').addEventListener('click', function () {
         page -= 1
