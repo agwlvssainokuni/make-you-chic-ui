@@ -4,15 +4,15 @@
 
 ### System Overview
 
-npm workspaces のモノレポで、配布対象のコンポーネントライブラリ `packages/make-you-chic-ui` と、それを利用する動作確認用 SPA `packages/sample-app` の 2 パッケージから成る。これとは別に、ビルドチェーンを持たない静的デモ `html-demo/` がある。サーバー・バックエンド・データベースは存在せず、すべてブラウザ内で完結する。
+npm workspaces のモノレポで、配布対象のコンポーネントライブラリ `packages/make-you-chic-ui` と、それを利用する動作確認用 SPA `packages/sample-app` の 2 パッケージから成る。これとは別に、ビルドの仕組みを持たない静的デモ `html-demo/` がある。サーバー・バックエンド・データベースは存在せず、すべてブラウザ内で完結する。
 
 ### Architectural Style
 
 クライアントサイドのみのコンポーネントライブラリ(モジュラーモノリス)。根拠:
 
-- ライブラリは単一バレル `src/index.ts` から全 API を公開し、Vite library mode で ESM(`dist/index.js`)・CJS(`dist/index.cjs`)・CSS(`dist/index.css`)・型定義(`dist/index.d.ts`、vite-plugin-dts)を出力する。
-- `react` / `react-dom` / `react/jsx-runtime` は rollup の `external` 指定でバンドルせず、`peerDependencies` として利用側から受け取る。
-- 状態共有は React Context(Theme / Toast / ModalStack / AppShell / FormField)で行い、Provider がない場合は警告のみの no-op にフォールバックする(fail-soft 設計)。
+- ライブラリは単一バレル `src/index.ts` から全 API を公開し、Vite library mode で ESM(`dist/index.js`)・CJS(`dist/index.cjs`)・CSS(`dist/index.css`)・型定義(`dist/index.d.ts`、vite-plugin-dts)を出力する(`packages/make-you-chic-ui/vite.config.ts`)。
+- `react` / `react-dom` / `react/jsx-runtime` / `react/jsx-dev-runtime` は rollup の `external` 指定でバンドルせず、`peerDependencies` として利用側から受け取る。
+- 状態共有は React Context(Theme / Toast / ModalStack / AppShell / FormField)で行い、Provider がない場合は no-op にフォールバックする(fail-soft 設計。詳細は `code-structure.md`)。
 - スタイリングは Vanilla CSS(コンポーネントごとの `.css` を TSX から import)。クラス名は `mycui-` 接頭辞。
 
 ### Component Relationships
@@ -46,13 +46,13 @@ flowchart TD
   DEMO["html-demo 静的 HTML/CSS"] -.->|"CSS の手動コピー"| CSS
 ```
 
-テキスト代替: ライブラリはバレル `index.ts` から theme・CSS トークン・20 コンポーネントを公開し、コンポーネントは utils と theme を利用する。sample-app の `main.tsx` が Provider を組み、`App.tsx` のルーティング経由で pages と screen-patterns がライブラリを import する。sample-app は workspace 依存ではなく alias でライブラリの `src/index.ts` を直接参照する。html-demo はトークン CSS の手動コピーを持つだけで、ライブラリのコードには依存しない。
+テキスト代替: ライブラリはバレル `index.ts` から theme・CSS トークン・20 コンポーネントを公開し、コンポーネントは utils と theme を利用する。sample-app の `main.tsx` が Provider を組み、`App.tsx` のルーティング経由で pages と screen-patterns がライブラリを import する。sample-app は alias でライブラリの `src/index.ts` を直接参照する(`dependencies.md` §3)。html-demo はトークン CSS の手動コピーを持つだけで、ライブラリのコードには依存しない。
 
 ### Data Flow
 
-- **テーマ状態**: `ThemeProvider` が初期値を localStorage → `prefers-color-scheme` → 既定値の順で決定し、`<html>` の `data-theme`(light は属性なし)/ `data-brand` / `data-font-family` / `data-font-size` に反映する。CSS は `semantic.css` の属性セレクタでセマンティックトークンを切り替える。`storage` イベントで他タブの変更を取り込む。
-- **フォーム値**: 入力系コンポーネントは `useControllableState` で controlled / uncontrolled の両対応。`FormField` が Context で id・エラー・補助テキストの `aria-*` を子へ配る。
-- **Table**: データ取得は利用側の責務。Table は `page` / `sortState` / `selectedRowIds` などを props で受け、変更をコールバックで返す(状態は親が保持する制御型)。
+- **テーマ状態**: `ThemeProvider` が初期値を localStorage → `prefers-color-scheme` → 既定値の順で決定し(`resolveInitialThemeValue`)、`<html>` の `data-theme`(light は属性なし)/ `data-brand` / `data-font-family` / `data-font-size` に反映する。CSS は `semantic.css` の属性セレクタでセマンティックトークンを切り替える。`storage` イベントで他タブの変更を取り込む。
+- **フォーム値**: 入力系コンポーネントは `useControllableState` で controlled / uncontrolled の両方に対応する。`FormField` が Context で id・エラー・補助テキストの `aria-*` を子へ配る。
+- **Table**: データ取得は利用側の責務。Table は `page` / `sortState` / `selectedRowIds` などを props で受け、変更をコールバックで返す(状態は親が持つ制御型)。
 - **オーバーレイ**: Modal / Toast / Tooltip / Dropdown は `createPortal` で `document.body` に描画する。
 
 ### Key Design Decisions
@@ -60,15 +60,15 @@ flowchart TD
 | 判断 | 内容 | 検討された代替案(ソースのコメント・コミットより) |
 |---|---|---|
 | React を peerDependencies 化 | React の二重ロードによるフック/Context 不整合を防ぐ | dependencies に含める(abc640c で移行済み) |
-| フォントを同梱しない | 利用側が `@fontsource/*` を直接 import する | ライブラリ CSS に同梱 → base64 インライン化で CSS が約 30MB に肥大(11adb13) |
-| Lint をハイブリッド構成 | oxlint が大半、ESLint は react-hooks recommended のみ | ESLint 単独(速度)/ oxlint 単独(react-hooks の 14 ルールが未実装) |
+| フォントを同梱しない | 利用側が `@fontsource/*` を直接 import する | ライブラリ CSS に同梱 → base64 インライン化で CSS が肥大(11adb13) |
+| Lint をハイブリッド構成 | oxlint が大半、ESLint は react-hooks recommended のみ(`eslint.config.js` 冒頭コメント) | ESLint 単独(速度)/ oxlint 単独(react-hooks の 14 ルールが未実装) |
 | sample-app はソース alias 参照 | ライブラリの事前ビルドなしで dev / build / test が動く | `dist/` 参照(ビルド順序の依存が生じる) |
-| 浮動要素の位置計算を自前実装 | 1 段階のフリップ + ビューポート内クランプ | 外部ライブラリ(Floating UI 等)を採用しない |
+| 浮動要素の位置計算を自前実装 | 1 段階のフリップ + ビューポート内クランプ(`computeFloatingPosition`) | 外部ライブラリ(Floating UI 等)を採用しない |
 
 ### Improvement Opportunities
 
 - `forwardRef` から React 19 の「ref を通常 prop として受け取る」形への移行(`code-quality-assessment.md` 参照)。
-- html-demo のトークン CSS をライブラリ版から生成する仕組み(現在は内容が乖離)。
+- html-demo のトークン CSS をライブラリ版から生成する仕組み(現在は手動コピーで内容が乖離)。
 - CI パイプラインの不在(docs でスコープ外と明記)。
 
 ## Interaction Diagrams
@@ -93,7 +93,7 @@ sequenceDiagram
   T2->>T2: resolveInitialThemeValue で検証し state 更新
 ```
 
-テキスト代替: テーマ設定画面での選択が `useTheme().setTheme` を経て `ThemeProvider` の state と localStorage を更新し、effect で `<html>` の属性を書き換える。別タブは `storage` イベントで値を受け取り、検証後に自身の state を更新する(localStorage へは書き戻さない)。
+テキスト代替: テーマ設定画面での選択が `useTheme().setTheme` を経て `ThemeProvider` の state と localStorage を更新し、effect で `<html>` の属性を書き換える。別タブは `storage` イベントで値を受け取り、検証してから自身の state を更新する(localStorage へは書き戻さない)。
 
 ### 一覧から編集 Modal を開いて保存する
 
@@ -118,7 +118,7 @@ sequenceDiagram
   MS->>MS: inert を解除し、保留していたフォーカスを復元
 ```
 
-テキスト代替: ListView は Table の列 `render` で描画した編集ボタンの操作を受けて `editingUser` を設定し、編集 Modal をマウントする。Modal は ModalStackProvider に登録され、背景に `inert` が付き、フォーカストラップが有効になる。保存で `onSave` が呼ばれ、親が行データを更新して Modal をアンマウントすると、スタックから外れて `inert` が解除され、フォーカスが元の要素へ戻る。Toast 通知は CatalogPage で `useToast().show` を使う例のみ。
+テキスト代替: ListView は Table の列 `render` で描画した編集ボタンの操作を受けて `editingUser` を設定し、編集 Modal をマウントする。Modal は ModalStackProvider に登録され、背景に `inert` が付き、フォーカストラップが有効になる。保存で `onSave` が呼ばれ、親が行データを更新して Modal をアンマウントすると、スタックから外れて `inert` が解除され、フォーカスが元の要素へ戻る。削除は同じ流れで `deleteTarget` と DeleteConfirmModal を使う。Toast 通知は CatalogPage で `useToast().show` を使う例のみ。
 
 ### ライブラリのビルドと利用側への取り込み
 

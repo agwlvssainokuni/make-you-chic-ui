@@ -1,17 +1,17 @@
 # コンポーネント一覧 — make-you-chic-ui
 
-見出し名は `reverse-engineering-timestamp.md` の Scope of Analysis の `components` と一致させている。props の詳細は `api-documentation.md` を参照。
+見出し名は `reverse-engineering-timestamp.md` の Scope of Analysis の `components` と一致させている。props の詳細は `api-documentation.md`、外部依存は `dependencies.md` を参照。
 
 ## パッケージ / トップレベル
 
 ### make-you-chic-ui
 - **場所**: `packages/make-you-chic-ui/`
 - **責務**: デザインシステム本体。`src/index.ts` から全コンポーネント・フック・型を公開し、Vite library mode で `dist/` を出力する。
-- **依存**: peer `react` / `react-dom`。内部に下記の theme・utils・各コンポーネントを含む。
+- **依存**: peer `react` / `react-dom`。ランタイムの `dependencies` はない。内部に下記の theme・utils・各コンポーネントを含む。
 
 ### sample-app
 - **場所**: `packages/sample-app/`
-- **責務**: ライブラリの動作確認用 SPA。`main.tsx` で `ThemeProvider` → `ToastProvider` → `ModalStackProvider` → `BrowserRouter` を構成し、`App.tsx` で 6 ルートを定義(`/login` 以外は AppShell レイアウト)。
+- **責務**: ライブラリの動作確認用 SPA。`main.tsx` で `ThemeProvider` → `ToastProvider` → `ModalStackProvider` → `BrowserRouter` を構成し、`App.tsx` で 6 ルートを定義する(`/login` 以外は AppShell レイアウト)。
 - **依存**: make-you-chic-ui(ソース alias)、react-router、@fontsource/noto-sans-jp・noto-serif-jp(japanese サブセット 400〜700)。
 
 ### screen-patterns
@@ -21,12 +21,12 @@
 
 ### html-demo
 - **場所**: `html-demo/`
-- **責務**: Node.js 不要の静的デモ(トップ、7 コンポーネントデモ、2 画面パターン)。自前の `tokens.css` / `semantic.css` / `fonts.css` と Noto woff2 + OFL ライセンスを同梱。
+- **責務**: Node.js 不要の静的デモ(トップ、7 コンポーネントデモ、2 画面パターン)。自前の `tokens.css` / `semantic.css` / `fonts.css` と Noto の woff2 + OFL ライセンスを同梱。
 - **依存**: なし(ライブラリの CSS の手動コピー。内容は乖離している)。
 
 ### docs
 - **場所**: `README.md`、`docs/integration-guide.md`
-- **責務**: 組み込み手順(submodule / npm pack)、必須 Provider、フォント、テーマ、スタイルカスタマイズ指針、既知の制約。
+- **責務**: 組み込み手順(submodule / npm pack)、必須 Provider、フォント、テーマ、スタイルカスタマイズの指針、既知の制約。古いリンクがある(`code-quality-assessment.md` の技術的負債)。
 
 ## ライブラリ内部モジュール
 
@@ -37,7 +37,7 @@
 
 ### utils
 - **場所**: `src/utils/`
-- **責務**: `useControllableState`(入力系 6 種で共有)、`useFocusTrap` + `getFocusableElements`(Modal)、`computeFloatingPosition`(Tooltip / Dropdown の配置・フリップ・クランプ)。
+- **責務**: `useControllableState`(入力系で共有)、`useFocusTrap` + `getFocusableElements`(Modal)、`computeFloatingPosition`(Tooltip / Dropdown の配置・フリップ・クランプ)。
 - **依存**: react。
 
 ## UI コンポーネント(`src/components/`)
@@ -55,22 +55,22 @@ SVG アイコン 24 種のレジストリ(`registry.ts` + `icons/*.tsx`)。未�
 単一行入力。`useControllableState`、`useFieldProps`。forwardRef。
 
 ### Textarea
-複数行入力。TextInput と同構成。
+複数行入力。TextInput と同じ構成。
 
 ### Select
-ネイティブ `<select>` ベース。Icon(chevron)を使用。
+ネイティブ `<select>` ベース。Icon(chevron)を使う。
 
 ### Checkbox
-チェックボックス。`useControllableState`。
+チェックボックス。`useControllableState`、`useFieldProps`。依存: Icon(チェック印)。
 
 ### Switch
 `role="switch"` + `aria-checked` のトグル。
 
 ### RadioGroup
-`RadioGroup` と単体 `Radio`。fieldset / legend 構成。
+`RadioGroup` と単体の `Radio`。fieldset / legend 構成。
 
 ### Avatar
-画像または `getInitials` によるイニシャル表示。画像読み込み失敗時にイニシャルへ切り替え(prop 変更時の state リセットはレンダー中に実施)。
+画像または `getInitials` によるイニシャル表示。画像の読み込みに失敗したらイニシャルへ切り替える。
 
 ### Badge
 ラベルまたは件数(`maxCount` 超過は `+` 表記)。
@@ -82,22 +82,22 @@ div ラッパー。forwardRef。
 ポータル描画のダイアログ。`ModalStackProvider` / `useModalStack`(スタック管理・z-index・背景 `inert`・フォーカス復元)、`useFocusTrap`、Escape / 背景クリックで閉じる。依存: utils、Icon。
 
 ### Toast
-`ToastProvider`(キュー・自動消去・ホバーで一時停止、`role="status"` のポータル)と `useToast`。依存: Icon。
+`ToastProvider`(キュー・自動消去・ホバーで一時停止、ポータル描画)と `useToast`。依存: Icon。
 
 ### Alert
 インライン通知。閉じる操作・アクションボタン。依存: Icon。
 
 ### Tooltip
-ホバー/フォーカス 300ms 遅延で表示、`cloneElement` で子に `aria-describedby` を付与。依存: utils(computeFloatingPosition)。
+ホバー/フォーカスから 300ms 遅れて表示し、`cloneElement` で子に `aria-describedby` とイベントハンドラを付ける。依存: utils(computeFloatingPosition)。
 
 ### Tabs
 タブリスト + パネル。controlled / uncontrolled。
 
 ### Dropdown
-トリガー要素 + メニュー(キーボード操作、href / onClick 項目)。依存: utils(computeFloatingPosition)。
+トリガー要素 + メニュー(キーボード操作、href / onClick 項目、disabled / description 付き項目)。依存: utils(computeFloatingPosition)。
 
 ### AppShell
-Sidebar(フラット `navItems` または N 階層 `navSections`、折り畳み)+ Topbar(ロゴ・ユーザーメニュー)+ コンテンツ。`AppShellContext` / `useAppShell`、折り畳み状態を localStorage に保存。依存: Icon、Avatar、Dropdown。
+Sidebar(フラットな `navItems` または N 階層の `navSections`、折り畳み)+ Topbar(ロゴ・ユーザーメニュー)+ コンテンツ。`AppShellContext` / `useAppShell`、折り畳み状態を localStorage に保存。依存: Icon、Avatar、Dropdown。
 
 ### Table
-並べ替え・行選択(全選択)・ページング・セル編集(`DefaultCellEditor` / `editComponent`)・行詳細展開。純粋ロジックは `tableLogic.ts` に分離(fast-check によるプロパティテストあり)。依存: Checkbox、Button、Icon。
+並べ替え・行選択(全選択)・ページング・セル編集(`DefaultCellEditor` / `editComponent`)・行詳細の展開。純粋ロジックは `tableLogic.ts` に分離(fast-check によるプロパティテストあり)。依存: Checkbox、Button、Icon、TextInput(`CellEditor.tsx`)。

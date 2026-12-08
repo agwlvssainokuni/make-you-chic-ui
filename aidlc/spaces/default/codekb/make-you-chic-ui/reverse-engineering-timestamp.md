@@ -2,9 +2,9 @@
 
 ## Run Record
 
-- Date: 2026-12-08
-- Commit: 83f7a561acbd37c52b77746f96380c94e2b20f46
-- 実施内容: リポジトリ全体(`./`)のフルスキャン(初回、既存ストアなし)。`node_modules/`・`dist/`・`coverage/`・`reference/` などのビルド出力・依存、および AI-DLC 自身の `.claude/`・`aidlc/` は開いていない。`.obsolete/`・`.idea/`・`html-demo/` は概観のみ。
+- Date: 2026-12-09
+- Commit: a4b6e3bc6232cfd2225cfa26fec94fc288afbcd8
+- 実施内容: 依存ライブラリ最新化(deps-update)の完了後、古くなった知識ベースを作り直すためのリポジトリ全体(`./`)のフルリスキャン。9 ファイルをすべて置き換え、範囲は今回のスキャンだけから記録した。`node_modules/`・`dist/`・`coverage/`・`reference/` などのビルド出力・依存、および AI-DLC 自身の `.claude/`・`aidlc/` は開いていない。`html-demo/`・`.idea/`・`.obsolete/` は概観のみ。テスト・ビルド・lint は実行せず、deps-update の Build and Test の記録を引用した。
 
 ## Scope of Analysis
 
@@ -12,7 +12,7 @@
 scope_version: 1
 kind: full
 intent: deps-update
-fingerprint: 20e12bd4c4190bbe49be2869b7a8768bc4eee90e
+fingerprint: 1e9d582bbc380c7dbadb4f9e68d00464b8fe8b19
 analyzed:
   paths:
     - ./
