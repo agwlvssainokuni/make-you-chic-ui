@@ -28,7 +28,7 @@
 
 ### ソースコメント(FR5)
 
-- [ ] Step 3: 古いソースコメント 2 か所を直す(FR5.1・FR5.2)
+- [x] Step 3: 古いソースコメント 2 か所を直す(FR5.1・FR5.2)
   - `src/index.ts`: @fontsource は利用側が依存に加えるものだと書く(FR8 と一致させる)。
   - `src/theme/useTheme.ts`: 「NFR Requirements: fail-soft」への参照を外し、Provider がないときの振る舞いを本文で説明する。
   - 変更後、`npm test -w make-you-chic-ui` と `npm run build` を実行する。

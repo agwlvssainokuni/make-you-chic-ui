@@ -36,8 +36,10 @@ const fallbackValue: ThemeContextValue = {
 
 /**
  * Returns the current theme state and setters. Safe to call outside of
- * `<ThemeProvider>`: in that case it logs a dev-only warning and returns a
- * no-op fallback rather than throwing (see NFR Requirements: fail-soft).
+ * `<ThemeProvider>`: in that case it does not throw. It logs a dev-only
+ * warning and returns the default theme values, whose setters are no-ops
+ * (each setter call is ignored and logs a dev-only warning), so a component
+ * rendered without a provider still works with the default theme.
  */
 export function useTheme(): ThemeContextValue {
   const ctx = useContext(ThemeContext)

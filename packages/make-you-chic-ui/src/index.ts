@@ -103,7 +103,7 @@ export type {
 // Global stylesheets — consuming apps must import these once at the root
 // (see docs/integration-guide.md). Web fonts are not
 // bundled here: see docs/integration-guide.md's font setup section — the
-// consuming app imports @fontsource/noto-sans-jp / @fontsource/noto-serif-jp
-// (this package's dependencies) directly.
+// consuming app adds @fontsource/noto-sans-jp / @fontsource/noto-serif-jp to
+// its own dependencies and imports them directly.
 import './theme/tokens.css'
 import './theme/semantic.css'
