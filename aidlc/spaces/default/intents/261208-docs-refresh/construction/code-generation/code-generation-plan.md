@@ -100,7 +100,7 @@
 
 ### 全体の検証
 
-- [ ] Step 18: 全体を検証する(NFR2〜NFR5)
+- [x] Step 18: 全体を検証する(NFR2〜NFR5)
   - 次のコマンドがすべて成功し、テストは 308 件すべてが通ること: `npm run format:check`、`npm run lint`、`npm run lint:css`、`npm test`、`npm run build`、`npm run sample-app:build`。
   - ドキュメント(`README.md`・`docs/`)内の相対リンクが、すべて実在するファイルを指す。
   - `.obsolete` への参照がない。
