@@ -213,8 +213,9 @@
         gap: var(--space-2);
       }
 
-      /* Tooltip */
-      .mycui-tooltip-wrap {
+      /* Tooltip. Demo-only anchor: the React version positions the tooltip
+         with a computed position in a portal instead. */
+      .demo-tooltip-anchor {
         position: relative;
         display: inline-block;
       }
@@ -231,8 +232,8 @@
         white-space: nowrap;
         display: none;
       }
-      .mycui-tooltip-wrap:hover .mycui-tooltip,
-      .mycui-tooltip-wrap:focus-within .mycui-tooltip {
+      .demo-tooltip-anchor:hover .mycui-tooltip,
+      .demo-tooltip-anchor:focus-within .mycui-tooltip {
         display: block;
       }
     </style>
@@ -342,7 +343,7 @@
 
       <section>
         <h2 style="font-size: var(--font-size-md); color: var(--color-text-muted)">Tooltip</h2>
-        <span class="mycui-tooltip-wrap">
+        <span class="demo-tooltip-anchor">
           <button
             class="mycui-button variant-secondary"
             type="button"
