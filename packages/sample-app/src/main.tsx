@@ -19,16 +19,25 @@ import { BrowserRouter } from 'react-router'
 import { ModalStackProvider, ThemeProvider, ToastProvider } from 'make-you-chic-ui'
 // Web fonts are not bundled by the design system itself (see
 // docs/integration-guide.md's font setup section); the consuming app
-// imports the @fontsource packages directly. Only the `japanese` subset is
-// needed (NFR7: UI is Japanese-only).
+// imports the @fontsource packages directly. The UI is Japanese-only (NFR7),
+// but `latin` is needed as well: since @fontsource v6 the `japanese` subset no
+// longer contains ASCII letters, digits, or punctuation.
 import '@fontsource/noto-sans-jp/japanese-400.css'
 import '@fontsource/noto-sans-jp/japanese-500.css'
 import '@fontsource/noto-sans-jp/japanese-600.css'
 import '@fontsource/noto-sans-jp/japanese-700.css'
+import '@fontsource/noto-sans-jp/latin-400.css'
+import '@fontsource/noto-sans-jp/latin-500.css'
+import '@fontsource/noto-sans-jp/latin-600.css'
+import '@fontsource/noto-sans-jp/latin-700.css'
 import '@fontsource/noto-serif-jp/japanese-400.css'
 import '@fontsource/noto-serif-jp/japanese-500.css'
 import '@fontsource/noto-serif-jp/japanese-600.css'
 import '@fontsource/noto-serif-jp/japanese-700.css'
+import '@fontsource/noto-serif-jp/latin-400.css'
+import '@fontsource/noto-serif-jp/latin-500.css'
+import '@fontsource/noto-serif-jp/latin-600.css'
+import '@fontsource/noto-serif-jp/latin-700.css'
 import { App } from './App'
 
 const rootElement = document.getElementById('root')

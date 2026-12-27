@@ -114,17 +114,25 @@ function App() {
 npm install @fontsource/noto-sans-jp @fontsource/noto-serif-jp
 ```
 
-追加後、利用側プロジェクトのエントリポイントで直接importしてください(NFR7: UIは日本語のみが対象のため`japanese`サブセットのみで十分です)。
+追加後、利用側プロジェクトのエントリポイントで直接importしてください(NFR7: UIは日本語のみが対象のため、`japanese`と`latin`の2サブセットで十分です)。`@fontsource`の6系では`japanese`サブセットに英数字・記号が含まれないため、`latin`を省略すると英数字だけがシステムフォントで表示されます。
 
 ```tsx
 import '@fontsource/noto-sans-jp/japanese-400.css'
 import '@fontsource/noto-sans-jp/japanese-500.css'
 import '@fontsource/noto-sans-jp/japanese-600.css'
 import '@fontsource/noto-sans-jp/japanese-700.css'
+import '@fontsource/noto-sans-jp/latin-400.css'
+import '@fontsource/noto-sans-jp/latin-500.css'
+import '@fontsource/noto-sans-jp/latin-600.css'
+import '@fontsource/noto-sans-jp/latin-700.css'
 import '@fontsource/noto-serif-jp/japanese-400.css'
 import '@fontsource/noto-serif-jp/japanese-500.css'
 import '@fontsource/noto-serif-jp/japanese-600.css'
 import '@fontsource/noto-serif-jp/japanese-700.css'
+import '@fontsource/noto-serif-jp/latin-400.css'
+import '@fontsource/noto-serif-jp/latin-500.css'
+import '@fontsource/noto-serif-jp/latin-600.css'
+import '@fontsource/noto-serif-jp/latin-700.css'
 ```
 
 `@fontsource`はGoogle FontsのフォントをOFL(SIL Open Font License 1.1)のもとnpmパッケージとして再配布したもので、CDNへのランタイム依存なしに自己ホスティングできます(ライセンス全文もパッケージに同梱されています)。上記のimportを省略した場合はシステムフォント(`--font-family-sans-raw`/`--font-family-serif-raw`のフォールバック)で表示されます。`packages/sample-app/src/main.tsx`が実装例です。
