@@ -220,20 +220,23 @@ import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
 
 `RadioGroup`は、選択肢を配列(`options`)で受け取って、ラジオボタンの組を描画します。
 
-| prop           | 型                        | 既定 | 説明                                                                             |
-| -------------- | ------------------------- | ---- | -------------------------------------------------------------------------------- |
-| `name`         | `string`                  | 必須 | 各ラジオの`name`(ブラウザ標準の矢印キーでの移動に使われます)                     |
-| `options`      | `RadioGroupOption[]`      | 必須 | 選択肢。`RadioGroupOption`は`{ label: ReactNode; value: string; lang?: string }` |
-| `value`        | `string`                  | —    | 指定すると制御コンポーネント                                                     |
-| `defaultValue` | `string`                  | `''` | 非制御のときの初期値                                                             |
-| `onChange`     | `(value: string) => void` | —    | 選ばれた選択肢の`value`を通知します                                              |
-| `disabled`     | `boolean`                 | —    | すべての選択肢を押せなくします                                                   |
-| `legend`       | `ReactNode`               | —    | 組の名前。指定すると`<fieldset>` + `<legend>`で描画します                        |
+| prop            | 型                        | 既定 | 説明                                                                             |
+| --------------- | ------------------------- | ---- | -------------------------------------------------------------------------------- |
+| `name`          | `string`                  | 必須 | 各ラジオの`name`(ブラウザ標準の矢印キーでの移動に使われます)                     |
+| `options`       | `RadioGroupOption[]`      | 必須 | 選択肢。`RadioGroupOption`は`{ label: ReactNode; value: string; lang?: string }` |
+| `value`         | `string`                  | —    | 指定すると制御コンポーネント                                                     |
+| `defaultValue`  | `string`                  | `''` | 非制御のときの初期値                                                             |
+| `onChange`      | `(value: string) => void` | —    | 選ばれた選択肢の`value`を通知します                                              |
+| `disabled`      | `boolean`                 | —    | すべての選択肢を押せなくします                                                   |
+| `legend`        | `ReactNode`               | —    | 組の名前。指定すると`<fieldset>` + `<legend>`で描画します                        |
+| `aria-required` | `boolean`                 | —    | 必須の選択であることを支援技術に伝えます(見た目の印や入力値の検証は付きません)   |
 
 `legend`の有無で、使う場面を分けてください。
 
 - **単独で使う場合**: `legend`を指定します。組の名前は`<fieldset>`/`<legend>`で読み上げられます。
 - **`FormField`の中で使う場合**: `legend`は指定しません。`role="radiogroup"`の`<div>`で描画され、`FormField`の`label`・エラー文言と紐付きます。
+
+必須の選択肢では、`aria-required`を指定してください。`FormField`の`required`は見た目の印だけで、中の入力には伝わらないためです。`aria-required`は各ラジオではなく組の要素に付きます。`legend`がある場合は、指定したときだけ`<fieldset>`に`role="radiogroup"`も付きます(`<fieldset>`の既定のroleである`group`は`aria-required`を持てないため)。
 
 選択肢の`lang`には、そのラベルの言語タグ(BCP 47)を指定できます。周りと異なる言語のラベル(例: 言語の選択肢で、各言語の名前をその言語で書く場合)を、スクリーンリーダーが正しい発音で読み上げられるようにするためのものです。
 
@@ -249,9 +252,10 @@ import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
   onChange={setLanguage}
 />
 
-<FormField label="優先度" error={errors.priority}>
+<FormField label="優先度" required error={errors.priority}>
   <RadioGroup
     name="priority"
+    aria-required
     options={[
       { label: '高', value: 'high' },
       { label: '低', value: 'low' },

@@ -83,4 +83,55 @@ describe('RadioGroup', () => {
     )
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  describe('aria-required', () => {
+    it('is set on the radiogroup div without a legend', async () => {
+      const { container } = render(<RadioGroup name="perm" options={options} aria-required />)
+      const group = screen.getByRole('radiogroup')
+      expect(group.tagName).toBe('DIV')
+      expect(group).toHaveAttribute('aria-required', 'true')
+      expect(await axe(container)).toHaveNoViolations()
+    })
+
+    it('turns the fieldset into a radiogroup, still named by the legend', async () => {
+      const { container } = render(
+        <RadioGroup name="perm" options={options} legend="アクセス権限" aria-required />,
+      )
+      const group = screen.getByRole('radiogroup', { name: 'アクセス権限' })
+      expect(group.tagName).toBe('FIELDSET')
+      expect(group).toHaveAttribute('aria-required', 'true')
+      expect(screen.queryByRole('group')).not.toBeInTheDocument()
+      expect(await axe(container)).toHaveNoViolations()
+    })
+
+    it('keeps role="radiogroup" on the fieldset when explicitly false', () => {
+      render(
+        <RadioGroup name="perm" options={options} legend="アクセス権限" aria-required={false} />,
+      )
+      expect(screen.getByRole('radiogroup', { name: 'アクセス権限' })).toHaveAttribute(
+        'aria-required',
+        'false',
+      )
+    })
+
+    it('leaves the markup unchanged when not specified', () => {
+      const { rerender } = render(
+        <RadioGroup name="perm" options={options} legend="アクセス権限" />,
+      )
+      const fieldset = screen.getByRole('group', { name: 'アクセス権限' })
+      expect(fieldset).not.toHaveAttribute('role')
+      expect(fieldset).not.toHaveAttribute('aria-required')
+
+      rerender(<RadioGroup name="perm" options={options} />)
+      expect(screen.getByRole('radiogroup')).not.toHaveAttribute('aria-required')
+    })
+
+    it('is never put on the individual radios, nor turned into native required', () => {
+      render(<RadioGroup name="perm" options={options} legend="アクセス権限" aria-required />)
+      for (const radio of screen.getAllByRole('radio')) {
+        expect(radio).not.toHaveAttribute('aria-required')
+        expect(radio).not.toBeRequired()
+      }
+    })
+  })
 })

@@ -37,6 +37,11 @@ export interface RadioGroupProps {
   style?: React.CSSProperties
   /** Group name, rendered as a <legend>. When omitted, renders a plain role="radiogroup" div (e.g. for use inside <FormField>). */
   legend?: ReactNode
+  /**
+   * Tells assistive technology that a choice is required (no visual mark, no
+   * validation). Applied to the group element, not to the individual radios.
+   */
+  'aria-required'?: boolean
 }
 
 /**
@@ -55,6 +60,7 @@ export function RadioGroup({
   className,
   style,
   legend,
+  'aria-required': ariaRequired,
 }: RadioGroupProps): React.JSX.Element {
   const fieldProps = useFieldProps()
   const [currentValue, setValue] = useControllableState({ value, defaultValue, onChange })
@@ -79,14 +85,20 @@ export function RadioGroup({
   // radios are real <input type="radio"> elements, already correctly
   // grouped by `name` without any ARIA). Without one (e.g. nested inside
   // <FormField>), keep the previous role="radiogroup" div as-is.
+  //
+  // Exception: a fieldset's implicit role (group) does not support
+  // aria-required, so role="radiogroup" is added only when it is specified.
+  // The legend still provides the accessible name.
   if (legend !== undefined) {
     return (
       <fieldset
+        role={ariaRequired === undefined ? undefined : 'radiogroup'}
         id={fieldProps.id}
         className={className ? `mycui-radio-group ${className}` : 'mycui-radio-group'}
         style={style}
         aria-describedby={fieldProps['aria-describedby']}
         aria-invalid={fieldProps['aria-invalid']}
+        aria-required={ariaRequired}
         data-testid="radio-group"
       >
         <legend className="mycui-radio-group-legend">{legend}</legend>
@@ -103,6 +115,7 @@ export function RadioGroup({
       style={style}
       aria-describedby={fieldProps['aria-describedby']}
       aria-invalid={fieldProps['aria-invalid']}
+      aria-required={ariaRequired}
       data-testid="radio-group"
     >
       {radios}

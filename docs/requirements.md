@@ -13,7 +13,7 @@
 - **FR1 コンポーネント一式**: 以下のコンポーネントをReactで実装する。
   - Button(variant: primary/secondary/danger/ghost、size: sm/md/lg、loading状態は`aria-busy`。loading中は`disabled`にせず`aria-disabled`を付け、フォーカスを保ったままクリックを無視する)
   - FormField + TextInput / Textarea / Select / Checkbox / Radio・RadioGroup / Switch(`forwardRef`対応)
-    - RadioGroup: `legend`を指定すると`<fieldset>` + `<legend>`で描画する(省略時はFormField内での利用向けの`role="radiogroup"`)。選択肢ごとに、ラベルの言語タグ(`lang`)を指定できる
+    - RadioGroup: `legend`を指定すると`<fieldset>` + `<legend>`で描画する(省略時はFormField内での利用向けの`role="radiogroup"`)。選択肢ごとに、ラベルの言語タグ(`lang`)を指定できる。必須であることを`aria-required`で支援技術に伝えられる
   - Table(3段階トグルソート、ページネーション、行選択(`Set`で管理する制御コンポーネント)、列幅調整(ドラッグ終了時のみstateを更新)、セルクリックによるインライン編集)
     - セル編集のエディタは列ごとに差し替えられる(`editComponent`。省略時は文字列用の`DefaultCellEditor`)
     - 行の開閉: 行の下に詳細(`renderDetail`)を表示する。展開中の行も`Set`で管理する制御コンポーネント
