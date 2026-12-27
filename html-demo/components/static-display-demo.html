@@ -47,10 +47,12 @@
         font-weight: var(--font-weight-semibold);
         overflow: hidden;
       }
+      /* Fixed size, not a --font-size-* token: the circle does not follow the font
+         size setting, and two full-width initials have to fit inside 24px. */
       .mycui-avatar.size-sm {
         width: 24px;
         height: 24px;
-        font-size: var(--font-size-sm);
+        font-size: 10px;
       }
       .mycui-avatar.size-md {
         width: 36px;
