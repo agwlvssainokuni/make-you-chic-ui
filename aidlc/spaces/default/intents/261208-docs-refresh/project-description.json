@@ -1,1 +1,0 @@
-"ドキュメント最新化: 初回構築後に追加した機能(Modal/Alert/RadioGroup/Table/Dropdown/Button/AppShell/Icon/sample-appログイン画面)を docs/requirements.md・docs/integration-guide.md・README.md に反映し、HTML版デモ(html-demo/)には見た目に関わるもの(アイコン24種、Dropdownの押せない項目と説明文、N階層サイドバー、Tableの行の開閉など)だけを移す。コードの動作は変えない。"

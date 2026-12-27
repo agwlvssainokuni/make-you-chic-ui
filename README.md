@@ -39,7 +39,6 @@ packages/
       screen-patterns/  List/Detail View等の画面パターン参考実装
 html-demo/             Node.js不要のHTML+CSS静的デモ(配布パッケージには含まれない)
 docs/                  要件・組み込みガイド・利用側向けSkill等のドキュメント
-aidlc/                  AI-DLCワークフローの記録(要件・設計・監査ログ・コード知識ベース)
 ```
 
 ## セットアップ

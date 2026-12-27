@@ -4,7 +4,7 @@
   "categories": {
     "correctness": "error"
   },
-  "ignorePatterns": ["dist", "node_modules", "html-demo", ".claude", "aidlc", ".obsolete"],
+  "ignorePatterns": ["dist", "node_modules", "html-demo"],
   "rules": {
     // Not part of jsx-a11y/recommended; enabled by the default "correctness"
     // category. Its suggestion (swap role="dialog"/role="status" for native
