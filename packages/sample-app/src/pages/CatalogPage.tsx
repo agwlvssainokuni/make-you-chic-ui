@@ -210,6 +210,7 @@ export function CatalogPage(): React.JSX.Element {
         <div className="catalog-row">
           <RadioGroup
             name="catalog-radio"
+            legend="選択肢"
             value={radioValue}
             onChange={setRadioValue}
             options={[
