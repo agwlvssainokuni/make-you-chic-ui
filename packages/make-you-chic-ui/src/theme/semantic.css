@@ -94,6 +94,12 @@
   --color-text: var(--gray-700);
   --color-text-muted: var(--gray-500);
   --color-border: var(--gray-300);
+
+  /* Outline of controls (text fields, Select, Checkbox/Radio, secondary
+     Button, Switch's off track). Separate from --color-border, which also
+     draws dividers: in the dark theme a divider may stay faint, but a
+     control's outline is what tells the user where the control is. */
+  --color-control-border: var(--color-border);
   --color-surface: #fff;
   --color-surface-disabled: var(--gray-100);
   --color-surface-hover: var(--gray-100);
@@ -158,6 +164,11 @@
   --color-text: var(--gray-100);
   --color-text-muted: var(--gray-300);
   --color-border: var(--gray-750);
+
+  /* gray-750 on --color-surface/--color-input-bg (gray-800) is only ~1.1:1,
+     so controls were practically borderless. gray-500 clears the 3:1
+     non-text contrast minimum on both --color-surface and --color-bg. */
+  --color-control-border: var(--gray-500);
   --color-surface: var(--gray-800);
   --color-surface-disabled: var(--gray-750);
   --color-surface-hover: var(--gray-750);

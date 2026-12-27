@@ -43,6 +43,7 @@ const BRANDS = {
 const SIDEBAR_BG_LIGHT = GRAY_900
 const SIDEBAR_BG_DARK = COLOR_BG_DARK // --gray-950, reused as --color-sidebar-bg in dark theme
 const GRAY_100 = '#f3f4f6'
+const GRAY_500 = '#6b7280'
 
 const AA_TEXT = 4.5
 const AA_NON_TEXT = 3
@@ -148,5 +149,14 @@ describe('Sidebar N-level menu: --color-sidebar-text-muted on --color-sidebar-bg
   it('dark meets AA', () => {
     const textColor = mixSrgb(GRAY_100, 60, SIDEBAR_BG_DARK)
     expect(contrastRatio(SIDEBAR_BG_DARK, textColor)).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+})
+
+describe('dark theme: --color-control-border (gray-500) around controls (non-text 3:1)', () => {
+  it.each([
+    ['--color-surface / --color-input-bg', SURFACE_DARK],
+    ['--color-bg', COLOR_BG_DARK],
+  ])('on %s meets 3:1', (_name, background) => {
+    expect(contrastRatio(background, GRAY_500)).toBeGreaterThanOrEqual(AA_NON_TEXT)
   })
 })

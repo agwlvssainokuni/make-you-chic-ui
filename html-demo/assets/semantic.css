@@ -74,6 +74,7 @@
   --color-text: var(--gray-700);
   --color-text-muted: var(--gray-500);
   --color-border: var(--gray-300);
+  --color-control-border: var(--color-border);
   --color-surface: #fff;
   --color-surface-disabled: var(--gray-100);
   --color-surface-hover: var(--gray-100);
@@ -105,6 +106,9 @@
   --color-text: var(--gray-100);
   --color-text-muted: var(--gray-300);
   --color-border: var(--gray-750);
+
+  /* Outline of controls: 3:1 against the dark surface (non-text contrast). */
+  --color-control-border: var(--gray-500);
   --color-surface: var(--gray-800);
   --color-surface-disabled: var(--gray-750);
   --color-surface-hover: var(--gray-750);
