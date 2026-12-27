@@ -234,7 +234,7 @@ import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
 `legend`の有無で、使う場面を分けてください。
 
 - **単独で使う場合**: `legend`を指定します。組の名前は`<fieldset>`/`<legend>`で読み上げられます。
-- **`FormField`の中で使う場合**: `legend`は指定しません。`role="radiogroup"`の`<div>`で描画され、`FormField`の`label`・エラー文言と紐付きます。
+- **`FormField`の中で使う場合**: `legend`は指定しません。`role="radiogroup"`の`<div>`で描画され、`FormField`の`label`が組の名前になります(`aria-labelledby`)。補助テキスト・エラー文言とも紐付きます。
 
 必須の選択肢では、`aria-required`を指定してください。`FormField`の`required`は見た目の印だけで、中の入力には伝わらないためです。`aria-required`は各ラジオではなく組の要素に付きます。`legend`がある場合は、指定したときだけ`<fieldset>`に`role="radiogroup"`も付きます(`<fieldset>`の既定のroleである`group`は`aria-required`を持てないため)。
 

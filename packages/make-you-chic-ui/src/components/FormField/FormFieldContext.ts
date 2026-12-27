@@ -18,6 +18,11 @@ import { createContext } from 'react'
 export interface FormFieldContextValue {
   /** id to apply to the wrapped input element. */
   fieldId: string
+  /**
+   * id of the <label>. Only for wrapped elements that <label for> cannot name
+   * (i.e. RadioGroup's role="radiogroup" div), via aria-labelledby.
+   */
+  labelId: string
   /** id of the error message element, referenced via aria-describedby. */
   errorId: string | undefined
   /** id of the helper text element, referenced via aria-describedby. */

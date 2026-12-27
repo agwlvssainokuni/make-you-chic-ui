@@ -47,11 +47,13 @@ export function FormField({
   style,
 }: FormFieldProps): React.JSX.Element {
   const fieldId = useId()
+  const labelId = `${fieldId}-label`
   const errorId = error ? `${fieldId}-error` : undefined
   const helperTextId = !error && helperText ? `${fieldId}-helper` : undefined
 
   const contextValue: FormFieldContextValue = {
     fieldId,
+    labelId,
     errorId,
     helperTextId,
     hasError: Boolean(error),
@@ -59,7 +61,7 @@ export function FormField({
 
   return (
     <div className={className ? `mycui-form-field ${className}` : 'mycui-form-field'} style={style}>
-      <label className="mycui-form-field-label" htmlFor={fieldId}>
+      <label id={labelId} className="mycui-form-field-label" htmlFor={fieldId}>
         {label}
         {required && (
           <span className="mycui-form-field-required-mark" aria-hidden="true">

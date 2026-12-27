@@ -17,6 +17,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
+import { FormField } from '../FormField'
 import { RadioGroup } from './RadioGroup'
 
 const options = [
@@ -133,5 +134,34 @@ describe('RadioGroup', () => {
         expect(radio).not.toBeRequired()
       }
     })
+  })
+
+  // A <label for> does not name a role="radiogroup" div (not a labelable
+  // element), so the FormField label has to be referenced explicitly.
+  describe('inside FormField', () => {
+    it('is named by the FormField label, without the required mark', async () => {
+      const { container } = render(
+        <FormField label="アクセス権限" required>
+          <RadioGroup name="perm" options={options} aria-required />
+        </FormField>,
+      )
+      expect(screen.getByRole('radiogroup', { name: 'アクセス権限' })).toBeInTheDocument()
+      expect(await axe(container)).toHaveNoViolations()
+    })
+
+    it('keeps the legend as the name when a legend is provided', () => {
+      render(
+        <FormField label="権限の設定">
+          <RadioGroup name="perm" options={options} legend="アクセス権限" />
+        </FormField>,
+      )
+      const group = screen.getByRole('group', { name: 'アクセス権限' })
+      expect(group).not.toHaveAttribute('aria-labelledby')
+    })
+  })
+
+  it('has no aria-labelledby outside of FormField', () => {
+    render(<RadioGroup name="perm" options={options} />)
+    expect(screen.getByRole('radiogroup')).not.toHaveAttribute('aria-labelledby')
   })
 })

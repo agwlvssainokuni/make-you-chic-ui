@@ -14,7 +14,8 @@
  * limitations under the License.
  */
 import './RadioGroup.css'
-import type { ReactNode } from 'react'
+import { useContext, type ReactNode } from 'react'
+import { FormFieldContext } from '../FormField/FormFieldContext'
 import { useFieldProps } from '../FormField/useFieldProps'
 import { useControllableState } from '../../utils/useControllableState'
 import { Radio } from './Radio'
@@ -63,6 +64,7 @@ export function RadioGroup({
   'aria-required': ariaRequired,
 }: RadioGroupProps): React.JSX.Element {
   const fieldProps = useFieldProps()
+  const labelId = useContext(FormFieldContext)?.labelId
   const [currentValue, setValue] = useControllableState({ value, defaultValue, onChange })
 
   const radios = options.map((option) => (
@@ -107,9 +109,12 @@ export function RadioGroup({
     )
   }
 
+  // <FormField>'s <label for> cannot name a div, so reference the label
+  // explicitly.
   return (
     <div
       role="radiogroup"
+      aria-labelledby={labelId}
       id={fieldProps.id}
       className={className ? `mycui-radio-group ${className}` : 'mycui-radio-group'}
       style={style}
