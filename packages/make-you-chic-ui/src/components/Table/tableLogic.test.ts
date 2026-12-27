@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 import { describe, it, expect } from 'vitest'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import {
   nextSortState,
   computeTotalPages,
@@ -39,8 +39,8 @@ describe('nextSortState', () => {
 
   // PBT-03 (Invariant): a full 3-click cycle on the same key always returns
   // to null, regardless of the key.
-  it('property: three consecutive clicks on the same key always cycle back to null', () => {
-    fc.assert(
+  it('property: three consecutive clicks on the same key always cycle back to null', async () => {
+    await fc.assert(
       fc.property(fc.string(), (key) => {
         const s1 = nextSortState(null, key)
         const s2 = nextSortState(s1, key)
@@ -51,8 +51,8 @@ describe('nextSortState', () => {
   })
 
   // PBT-03: clicking any different key always yields { key, direction: 'asc' }.
-  it('property: clicking a different key from any current state always yields asc', () => {
-    fc.assert(
+  it('property: clicking a different key from any current state always yields asc', async () => {
+    await fc.assert(
       fc.property(
         fc.option(
           fc.record({
@@ -86,8 +86,8 @@ describe('computeTotalPages', () => {
 
   // PBT-03 (Invariant): result is always >= 1, and totalCount never exceeds
   // totalPages * pageSize (the pages fully cover the count).
-  it('property: totalPages is always at least 1 and always covers totalCount', () => {
-    fc.assert(
+  it('property: totalPages is always at least 1 and always covers totalCount', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1_000_000 }),
         fc.integer({ min: 1, max: 1000 }),
@@ -111,8 +111,8 @@ describe('toggleRowSelection', () => {
   })
 
   // PBT-03 (Invariant): toggling the same id twice returns to the original set.
-  it('property: toggling the same id twice is a no-op', () => {
-    fc.assert(
+  it('property: toggling the same id twice is a no-op', async () => {
+    await fc.assert(
       fc.property(fc.array(fc.string()), fc.string(), (ids, targetId) => {
         const original = new Set(ids)
         const twice = toggleRowSelection(toggleRowSelection(original, targetId), targetId)
@@ -122,8 +122,8 @@ describe('toggleRowSelection', () => {
   })
 
   // PBT-03: the result always differs from the input by exactly one element.
-  it('property: the resulting set size always differs from the input by exactly 1', () => {
-    fc.assert(
+  it('property: the resulting set size always differs from the input by exactly 1', async () => {
+    await fc.assert(
       fc.property(fc.array(fc.string()), fc.string(), (ids, targetId) => {
         const original = new Set(ids)
         const result = toggleRowSelection(original, targetId)
@@ -152,8 +152,8 @@ describe('toggleAllSelection', () => {
   // PBT-03 (Invariant): after the call, the page's rows are either all
   // present in the result or all absent from it (never a mix), and rows
   // outside the page are left untouched.
-  it('property: page rows end up either all selected or all deselected, and other rows are untouched', () => {
-    fc.assert(
+  it('property: page rows end up either all selected or all deselected, and other rows are untouched', async () => {
+    await fc.assert(
       fc.property(fc.array(fc.string()), fc.uniqueArray(fc.string()), (selectedIds, pageRowIds) => {
         const original = new Set(selectedIds)
         const result = toggleAllSelection(original, pageRowIds)

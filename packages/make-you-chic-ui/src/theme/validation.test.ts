@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 import { describe, it, expect } from 'vitest'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import {
   isValidThemeValue,
   resolveInitialThemeValue,
@@ -38,8 +38,8 @@ describe('isValidThemeValue', () => {
 
   // PBT-03 (Invariant Properties): every value drawn from the documented
   // valid-value list for an axis must be accepted, for all axes.
-  it('property: every documented valid value is accepted for its axis', () => {
-    fc.assert(
+  it('property: every documented valid value is accepted for its axis', async () => {
+    await fc.assert(
       fc.property(
         axisArb.chain((axis) =>
           fc.constantFrom(...THEME_VALID_VALUES[axis]).map((value) => ({ axis, value })),
@@ -53,8 +53,8 @@ describe('isValidThemeValue', () => {
 
   // PBT-03: any string that is not in the axis's valid-value list must be
   // rejected, for all axes and a wide range of generated strings.
-  it('property: any string outside the valid-value list is rejected', () => {
-    fc.assert(
+  it('property: any string outside the valid-value list is rejected', async () => {
+    await fc.assert(
       fc.property(axisArb, fc.string(), (axis, candidate) => {
         fc.pre(!(THEME_VALID_VALUES[axis] as readonly string[]).includes(candidate))
         expect(isValidThemeValue(axis, candidate)).toBe(false)
@@ -62,8 +62,8 @@ describe('isValidThemeValue', () => {
     )
   })
 
-  it('property: non-string values are always rejected', () => {
-    fc.assert(
+  it('property: non-string values are always rejected', async () => {
+    await fc.assert(
       fc.property(
         axisArb,
         fc.oneof(fc.integer(), fc.boolean(), fc.constant(null), fc.constant(undefined)),
@@ -93,8 +93,8 @@ describe('resolveInitialThemeValue', () => {
 
   // PBT-03: an invalid persisted value must never be returned as-is; the
   // result must always be a documented valid value for the axis.
-  it('property: the resolved value is always a documented valid value for the axis, regardless of corrupt input', () => {
-    fc.assert(
+  it('property: the resolved value is always a documented valid value for the axis, regardless of corrupt input', async () => {
+    await fc.assert(
       fc.property(
         axisArb,
         fc.option(fc.string(), { nil: null }),
