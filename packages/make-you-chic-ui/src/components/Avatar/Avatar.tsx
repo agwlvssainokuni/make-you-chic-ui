@@ -37,7 +37,7 @@ export function getInitials(name: string): string {
 }
 
 /** Circular avatar: shows an image, falling back to initials on missing/broken `src`. */
-export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
+export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   { src, name, size = 'md', className, style },
   ref,
 ) {
@@ -57,7 +57,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
   const showImage = Boolean(src) && !imageError
 
   return (
-    <div
+    <span
       ref={ref}
       className={classes}
       style={style}
@@ -76,6 +76,6 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
       ) : (
         getInitials(name)
       )}
-    </div>
+    </span>
   )
 })

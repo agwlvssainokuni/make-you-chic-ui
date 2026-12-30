@@ -59,9 +59,11 @@ describe('Avatar', () => {
   })
 
   it('forwards the ref to the root element', () => {
-    const ref = { current: null as HTMLDivElement | null }
+    const ref = { current: null as HTMLSpanElement | null }
     render(<Avatar ref={ref} name="山田 太郎" />)
-    expect(ref.current).toBeInstanceOf(HTMLDivElement)
+    // A <span>, not a <div>: Topbar puts an Avatar inside a <button>, which
+    // only allows phrasing content.
+    expect(ref.current).toBeInstanceOf(HTMLSpanElement)
   })
 
   it('has no detectable accessibility violations', async () => {

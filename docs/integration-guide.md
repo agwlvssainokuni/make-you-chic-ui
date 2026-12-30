@@ -269,7 +269,7 @@ import { Button, FormField, TextInput, Table, AppShell } from 'make-you-chic-ui'
 
 ### Avatar / getInitials
 
-`Avatar`は、人の画像を円形に表示します。`src`が未指定のとき、または画像を読み込めなかったときは、`name`から作ったイニシャルに切り替わります(このときは`role="img"`と`aria-label={name}`が付きます)。
+`Avatar`は、人の画像を円形に表示します。`src`が未指定のとき、または画像を読み込めなかったときは、`name`から作ったイニシャルに切り替わります(このときは`role="img"`と`aria-label={name}`が付きます)。`ref`はルートの`<span>`に渡ります。
 
 | prop   | 型                     | 既定   | 説明                                      |
 | ------ | ---------------------- | ------ | ----------------------------------------- |
