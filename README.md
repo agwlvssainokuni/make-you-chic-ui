@@ -1,5 +1,10 @@
 # make-you-chic-ui
 
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js 22.22.2+ | 24.15+ | 26+](https://img.shields.io/badge/Node.js-22.22.2%2B%20%7C%2024.15%2B%20%7C%2026%2B-417e38?logo=nodedotjs&logoColor=white)](#セットアップ)
+
 他プロジェクト(MasterMeister等)でWEB UIの部品として再利用できる、React + TypeScript製のデザインシステムです。
 
 > **本リポジトリの位置づけ**: 検証・サンプル用のプロトタイプです。将来的な本番リポジトリへの移植を前提としており、npm registryへの発行は行っていません。他プロジェクトへの組み込み手順は[docs/integration-guide.md](docs/integration-guide.md)を参照してください。詳しい要件は[docs/requirements.md](docs/requirements.md)にまとまっています。
