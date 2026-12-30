@@ -26,7 +26,7 @@ import tsParser from '@typescript-eslint/parser'
 import reactHooks from 'eslint-plugin-react-hooks'
 
 export default [
-  { ignores: ['dist', 'node_modules', 'html-demo'] },
+  { ignores: ['**/dist/', '**/node_modules/', 'html-demo/'] },
   {
     files: ['**/*.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks },
