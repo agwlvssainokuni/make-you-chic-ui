@@ -31,7 +31,7 @@ export function LoginPage(): React.JSX.Element {
 
   const isValid = email.trim() !== '' && password.trim() !== ''
 
-  function handleSubmit(event: React.FormEvent): void {
+  function handleSubmit(event: React.SubmitEvent): void {
     event.preventDefault()
     if (!isValid) return
     navigate('/catalog')
