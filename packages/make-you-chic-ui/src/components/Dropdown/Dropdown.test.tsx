@@ -100,16 +100,17 @@ describe('Dropdown', () => {
     render(
       <Dropdown
         trigger={<button>メニュー</button>}
-        items={[{ label: 'プロフィール', href: '/profile', onClick }]}
+        items={[{ label: 'プロフィール', href: '#profile', onClick }]}
       />,
     )
     await userEvent.click(screen.getByTestId('dropdown-trigger'))
     const item = screen.getByTestId('dropdown-item-0')
     expect(item.tagName).toBe('A')
-    expect(item).toHaveAttribute('href', '/profile')
+    expect(item).toHaveAttribute('href', '#profile')
 
     await userEvent.click(item)
     expect(onClick).toHaveBeenCalledTimes(1)
+    expect(window.location.hash).toBe('#profile')
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   })
 
@@ -118,12 +119,13 @@ describe('Dropdown', () => {
     render(
       <Dropdown
         trigger={<button>メニュー</button>}
-        items={[{ label: 'プロフィール', href: '/profile', onClick }]}
+        items={[{ label: 'プロフィール', href: '#profile', onClick }]}
       />,
     )
     await userEvent.click(screen.getByTestId('dropdown-trigger'))
     await userEvent.keyboard(' ')
     expect(onClick).toHaveBeenCalledTimes(1)
+    expect(window.location.hash).toBe('#profile')
   })
 
   it('merges menuClassName and menuStyle onto the menu element', async () => {
@@ -239,6 +241,9 @@ describe('Dropdown', () => {
     )
   })
 
+  // Also guards the description's position: moved inside the menuitem, it would
+  // fail axe-core's label-content-name-mismatch rule (WCAG 2.5.3), which runs
+  // here thanks to the canvas stand-in in vitest.setup.ts.
   it('has no detectable accessibility violations with disabled items and descriptions', async () => {
     render(
       <Dropdown
@@ -282,17 +287,4 @@ describe('Dropdown', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   })
-
-  // axe-core's label-content-name-mismatch check (WCAG 2.5.3) is
-  // experimental in the installed axe-core version and becomes default-on
-  // from axe-core 4.14. It can't be meaningfully unit-tested here: its
-  // evaluate function calls HTMLCanvasElement.getContext() (to detect icon
-  // ligatures), which jsdom doesn't implement, so it always reports
-  // "incomplete" rather than a real pass/fail in this environment (verified
-  // directly: forcing the rule to run via runOnly reports status
-  // "incomplete" with a canvas TypeError, for both the old and new
-  // structure — never a real pass/fail either way). The structural test
-  // above (description is a sibling, not a descendant, of the menuitem) is
-  // what actually guards this regression; the rule itself was verified
-  // against a real browser instead.
 })

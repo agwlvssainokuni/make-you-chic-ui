@@ -16,10 +16,34 @@
 import '@testing-library/jest-dom/vitest'
 import 'vitest-axe/extend-expect'
 import { afterEach, expect } from 'vitest'
+import { configureAxe } from 'vitest-axe'
 import * as matchers from 'vitest-axe/matchers'
 import { cleanup } from '@testing-library/react'
 
 expect.extend(matchers)
+
+// jsdom has no canvas, and axe's label-content-name-mismatch rule draws text
+// on one to recognize icon-font ligatures. Without a context the rule throws,
+// and axe then skips it silently ("incomplete", so toHaveNoViolations still
+// passes). This stand-in answers "not a ligature" for any text, which is right
+// for this library (icons are SVG), so the rule really runs.
+Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+  configurable: true,
+  writable: true,
+  value(this: HTMLCanvasElement) {
+    return {
+      canvas: this,
+      measureText: (text: string) => ({ width: 30 * text.length }),
+      getImageData: () => ({ data: new Uint8ClampedArray(4).fill(255) }),
+      fillText() {},
+      clearRect() {},
+    }
+  },
+})
+
+// color-contrast needs real layout, which jsdom lacks, so it can never report
+// a violation here. Contrast is covered by src/theme/contrast.test.ts instead.
+configureAxe({ globalOptions: { rules: [{ id: 'color-contrast', enabled: false }] } })
 
 afterEach(() => {
   cleanup()
