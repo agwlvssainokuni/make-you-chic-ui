@@ -10,6 +10,7 @@ dist/
 coverage/
 
 # editor / OS
+.idea/
 .DS_Store
 .claude/settings.local.json
 
